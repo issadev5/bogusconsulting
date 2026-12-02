@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+  html, body { margin: 0; background: #fff; }
+  .sheet-b { width: 1600px; padding: 64px; box-sizing: border-box; font-family: var(--font); color: #000; display: grid; gap: 20px;
+    grid-template-columns: repeat(12, 1fr); }
+  .b { border-radius: 28px; padding: 32px; background: #f4f4f4; display: flex; flex-direction: column; gap: 18px; }
+  .b h3 { font-size: 14px; font-weight: 500; color: #6b6b6b; margin: 0; }
+  .dark { background: #000; color: #fff; }
+  .dark h3 { color: #8c8c8c; }
+  .c12 { grid-column: span 12; } .c8 { grid-column: span 8; } .c4 { grid-column: span 4; } .c6 { grid-column: span 6; } .c3 { grid-column: span 3; }
+  .title { display: flex; justify-content: space-between; align-items: end; padding: 8px 4px 20px; }
+  .title h1 { font-size: 56px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; margin: 0; }
+  .title p { color: #6b6b6b; font-size: 18px; margin: 0; max-width: 46ch; text-align: right; }
+  .logo-big { height: 70px; width: auto; aspect-ratio: 884.44 / 105.95; }
+  .center { flex: 1; display: grid; place-items: center; min-height: 220px; }
+  .mark-big { width: 150px; height: auto; }
+  .app { width: 170px; height: 170px; border-radius: 38px; background: #000; display: grid; place-items: center; }
+  .app svg { width: 92px; height: auto; color: #fff; }
+  .sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .sw div { border-radius: 16px; height: 120px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 13px; font-weight: 500; }
+  .type-big { font-size: 88px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+  .type-sub { font-size: 18px; color: #6b6b6b; }
+  .demo { font-size: 48px; font-weight: 600; letter-spacing: -0.045em; line-height: 1.1; }
+  .demo .hl__bar { background: #000; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .note { font-size: 15px; color: #6b6b6b; line-height: 1.5; margin: 0; }
+  .dark .note { color: #a3a3a3; }
+</style></head>
+<body>
+<!--ICON-SPRITE-->
+<div class="sheet-b">
+  <div class="title c12">
+    <h1>BogusConsulting<br>Markenübersicht</h1>
+    <p>Zwei Balken bilden das B und stehen für messbares Wachstum. Der Punkt ist das Signal: eine neue Anfrage.</p>
+  </div>
+  <div class="b c8"><h3>Logo</h3><div class="center"><svg class="logo-big" viewBox="0 0 884.44 105.95"><use href="#logo-full"/></svg></div></div>
+  <div class="b c4 dark"><h3>Bildmarke</h3><div class="center"><svg class="mark-big" viewBox="12 12 69 76" style="color:#fff"><use href="#logo-mark"/></svg></div></div>
+  <div class="b c8 dark"><h3>Logo negativ</h3><div class="center"><svg class="logo-big" viewBox="0 0 884.44 105.95" style="color:#fff"><use href="#logo-full"/></svg></div></div>
+  <div class="b c4"><h3>App-Icon und Favicon</h3><div class="center"><div class="app"><svg viewBox="12 12 69 76"><use href="#logo-mark"/></svg></div></div></div>
+  <div class="b c6"><h3>Farben</h3>
+    <div class="sw">
+      <div style="background:#000;color:#fff">Schwarz<br>#000000</div>
+      <div style="background:#fff;border:1px solid #e3e3e3">Weiß<br>#FFFFFF</div>
+      <div style="background:#f4f4f4;border:1px solid #e3e3e3">Hellgrau<br>#F4F4F4</div>
+      <div style="background:#a3a3a3">Grau<br>#A3A3A3</div>
+      <div style="background:#3d3d3d;color:#fff">Text<br>#3D3D3D</div>
+    </div>
+    <p class="note">Nur Schwarz, Weiß und neutrale Grautöne. Keine Akzentfarbe: Kontrast und Flächen tragen die Marke.</p>
+  </div>
+  <div class="b c6"><h3>Schrift</h3>
+    <div class="type-big">Geist Aa</div>
+    <p class="type-sub">Überschriften Semibold, eng gesetzt. Fließtext Regular. Selbst gehostet, frei nutzbar (SIL Open Font License).</p>
+  </div>
+  <div class="b c12"><h3>Markenelemente</h3>
+    <div class="row" style="gap:40px">
+      <p class="demo">Planbar neue <span class="hl"><span class="hl__bar"></span><span class="hl__text">Kunden</span></span></p>
+      <span class="btn btn--dark"><span class="btn__dot"></span>Kostenloses Erstgespräch</span>
+      <span class="badge" style="background:#000;color:#fff"><span class="badge__dot"></span>Neue Anfrage</span>
+    </div>
+    <p class="note">Der Balken (flach links, rund rechts) hebt Schlüsselwörter hervor und taucht in Fortschrittsbalken und Diagrammen wieder auf. Der Signal-Punkt sitzt in Buttons, Badges und Benachrichtigungen.</p>
+  </div>
+</div>
+</body></html>
