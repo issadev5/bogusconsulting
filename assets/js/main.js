@@ -208,7 +208,10 @@
     const count = $('[data-funnel-count]', funnel);
     const bar = $('[data-funnel-progress]', funnel);
     const err = $('[data-funnel-error]', funnel);
+    const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
+    const isContact = (v) => EMAIL.test(v) || (/^[+0-9 ()/.-]+$/.test(v) && v.replace(/\D/g, '').length >= 6);
     let step = 0;
+    let sending = false;
     function show(i, dir = 1) {
       const from = panes[step], to = panes[i];
       if (from !== to) {
@@ -240,18 +243,66 @@
           missing[0].focus();
           return false;
         }
+        const kontakt = $('input[name="kontakt"]', pane);
+        if (!isContact(kontakt.value.trim())) {
+          kontakt.setAttribute('aria-invalid', 'true');
+          err.textContent = 'Bitte geben Sie eine gültige Telefonnummer oder E-Mail-Adresse an.';
+          kontakt.focus();
+          return false;
+        }
       }
       return true;
     }
-    function submit() {
+    function fields() {
       const f = new FormData(funnel);
-      const v = (k) => (f.get(k) || '').toString().trim() || '–';
+      const v = (k) => (f.get(k) || '').toString().trim();
+      return { anliegen: v('anliegen'), details: v('details'), ort: v('ort'), name: v('name'), kontakt: v('kontakt'), website: v('website'), datenschutz: f.get('datenschutz') !== null };
+    }
+    // Ausweichweg, falls der Versand scheitert: vorbereitete E-Mail
+    function mailtoHref(data) {
       const body = [
         'Hallo,', '', 'ich interessiere mich für ein kostenloses Erstgespräch.', '',
-        `Anliegen: ${v('anliegen')}`, `Details: ${v('details')}`, `Ort des Betriebs: ${v('ort')}`,
-        `Name: ${v('name')}`, `Kontakt: ${v('kontakt')}`, '', 'Viele Grüße', v('name'),
+        `Anliegen: ${data.anliegen || '–'}`, `Details: ${data.details || '–'}`, `Ort des Betriebs: ${data.ort || '–'}`,
+        `Name: ${data.name || '–'}`, `Kontakt: ${data.kontakt || '–'}`, '', 'Viele Grüße', data.name,
       ].join('\n');
-      location.href = `mailto:issabogus5@gmail.com?subject=${encodeURIComponent(`Anfrage Erstgespräch – ${v('name')}`)}&body=${encodeURIComponent(body)}`;
+      return `mailto:issabogus5@gmail.com?subject=${encodeURIComponent(`Anfrage Erstgespräch – ${data.name}`)}&body=${encodeURIComponent(body)}`;
+    }
+    function setBusy(on) {
+      sending = on;
+      funnel.setAttribute('aria-busy', String(on));
+      next.disabled = on;
+      back.disabled = on;
+      next.textContent = on ? 'Wird gesendet …' : 'Anfrage senden';
+    }
+    function sendFailed(data) {
+      const mail = d.createElement('a');
+      mail.href = mailtoHref(data);
+      mail.textContent = 'per E-Mail';
+      const tel = d.createElement('a');
+      tel.href = 'tel:+4915170651866';
+      tel.textContent = '+49 1517 0651866';
+      err.replaceChildren('Das Senden hat leider nicht geklappt. Bitte versuchen Sie es noch einmal, schicken Sie uns Ihre Anfrage ', mail, ' oder rufen Sie an: ', tel, '.');
+    }
+    async function submit() {
+      if (sending) return;
+      const data = fields();
+      err.textContent = '';
+      setBusy(true);
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+          signal: 'timeout' in AbortSignal ? AbortSignal.timeout(20000) : undefined,
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || `HTTP ${res.status}`);
+      } catch {
+        setBusy(false);
+        sendFailed(data);
+        return;
+      }
+      setBusy(false);
       panes[step].hidden = true;
       done.hidden = false;
       $('.funnel__nav', funnel).hidden = true;
@@ -261,7 +312,7 @@
       done.focus();
       refresh();
     }
-    next.addEventListener('click', () => { if (!validate()) return; if (step < panes.length - 1) show(step + 1, 1); else submit(); });
+    next.addEventListener('click', () => { if (sending || !validate()) return; if (step < panes.length - 1) show(step + 1, 1); else submit(); });
     back.addEventListener('click', () => { if (step > 0) show(step - 1, -1); });
     funnel.addEventListener('submit', (e) => { e.preventDefault(); next.click(); });
     $$('input[name="anliegen"]', funnel).forEach((r) => r.addEventListener('change', () => { setTimeout(() => { if (step === 0) next.click(); }, 260); }));

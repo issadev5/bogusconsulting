@@ -116,7 +116,7 @@ legal('datenschutz.html', 'Datenschutz', 'Datenschutzerklärung von BogusConsult
       <h2>Keine Cookies, kein Tracking</h2>
       <p>Diese Website setzt keine Cookies, speichert keine Informationen auf Ihrem Gerät und verwendet keine Analyse- oder Marketing-Tools. Schriften, Skripte und Grafiken werden vom Server dieser Website geladen; dabei werden keine Daten an Dritte übertragen.</p>
       <h2>Anfrageformular</h2>
-      <p>Das Formular „Erstgespräch anfragen“ sendet keine Daten an unseren Server. Beim Absenden öffnet sich Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Ihre Angaben werden erst übertragen, wenn Sie diese E-Mail selbst abschicken.</p>
+      <p>Wenn Sie das Formular „Erstgespräch anfragen“ absenden, werden Ihre Angaben (Anliegen, Beschreibung, Ort, Name sowie Telefonnummer oder E-Mail-Adresse) über unseren Hosting-Anbieter Vercel per E-Mail an unser Postfach bei Google (Gmail) übermittelt. Auf der Website selbst werden sie nicht gespeichert. Wir nutzen die Angaben nur, um Ihre Anfrage zu bearbeiten und Sie zu kontaktieren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die E-Mail löschen wir, sobald sie dafür nicht mehr erforderlich ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
       <h2>Kontaktaufnahme</h2>
       <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO). Die Daten werden gelöscht, sobald sie dafür nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
       <h2>Ihre Rechte</h2>

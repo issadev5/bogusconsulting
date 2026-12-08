@@ -93,6 +93,7 @@ svg { width: 1em; height: 1em; flex: none; }
   -webkit-tap-highlight-color: transparent;
 }
 .btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.6; cursor: progress; transform: none; }
 .btn svg { font-size: 18px; }
 .btn--sm { min-height: 44px; padding: 0 20px; font-size: 15px; }
 .btn--dark { background: var(--black); color: var(--white); }
@@ -367,6 +368,8 @@ svg { width: 1em; height: 1em; flex: none; }
 .consent a { text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
 .funnel__error { font-size: 14px; font-weight: 500; color: var(--ink); }
 .funnel__error:empty { display: none; }
+.funnel__error a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.funnel a[href^="tel:"] { white-space: nowrap; }
 .funnel__nav { display: flex; justify-content: space-between; gap: 10px; }
 .funnel__nav [data-funnel-next] { margin-left: auto; }
 .funnel__done { display: grid; justify-items: start; gap: 10px; }

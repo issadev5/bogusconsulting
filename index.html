@@ -419,10 +419,14 @@
             <label class="consent"><input type="checkbox" name="datenschutz" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
           </fieldset>
 
+          <div class="visually-hidden" aria-hidden="true">
+            <label>Bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
           <div class="funnel__done" data-pane="done" hidden tabindex="-1">
             <span class="funnel__check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
-            <p class="funnel__done-title">Fast geschafft.</p>
-            <p>Ihr E-Mail-Programm hat sich mit Ihrer vorbereiteten Anfrage geöffnet. Bitte senden Sie die Nachricht ab. Lieber direkt sprechen? <a href="tel:+4915170651866">+49 1517 0651866</a></p>
+            <p class="funnel__done-title">Vielen Dank! Ihre Anfrage wurde verschickt.</p>
+            <p>Wir melden uns so schnell wie möglich bei Ihnen, um das Erstgespräch zu vereinbaren. Lieber direkt sprechen? <a href="tel:+4915170651866">+49 1517 0651866</a></p>
           </div>
 
           <p class="funnel__error" data-funnel-error role="alert"></p>

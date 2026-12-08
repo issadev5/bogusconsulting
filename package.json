@@ -1,0 +1,8 @@
+{
+  "name": "bogusconsulting",
+  "private": true,
+  "description": "Website von BogusConsulting: statische Seiten plus Vercel-Funktion für das Anfrageformular",
+  "dependencies": {
+    "nodemailer": "^10.6.4"
+  }
+}

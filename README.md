@@ -1,6 +1,6 @@
 # BogusConsulting – Website
 
-Statische Website (HTML, CSS, JavaScript) – kein Build-Schritt für das Hosting nötig.
+Statische Website (HTML, CSS, JavaScript) – kein Build-Schritt für das Hosting nötig. Dazu kommt eine Vercel-Funktion, die Anfragen aus dem Formular per E-Mail zustellt.
 Positionierung: externe Marketingabteilung für Unternehmen – „Qualifizierte Fachkräfte und lukrative Aufträge aus Ihrer Region.“ Module für Mitarbeitergewinnung, Neukundengewinnung, Websites und Social Media. Aufbau angelehnt an hps-agency.de, in Schwarz/Weiß.
 Animationen mit GSAP (ScrollTrigger, SplitText, ScrollSmoother).
 
@@ -9,6 +9,7 @@ Animationen mit GSAP (ScrollTrigger, SplitText, ScrollSmoother).
 - `impressum.html`, `datenschutz.html`, `404.html` – Unterseiten
 - `assets/css/main.css` – Design-System (Schwarz/Weiß, Schrift Geist, Balken + Signal-Punkt als Markenelemente)
 - `assets/js/main.js` – Interaktionen und GSAP-Animationen
+- `api/contact.js` – Vercel-Funktion: prüft Anfragen aus dem Funnel und schickt sie per E-Mail (Paket `nodemailer`, siehe `package.json`)
 - `assets/img/map-dots.svg` – Deutschlandkarte als Punktraster (Grundlage: SVG Maps, CC BY 4.0, Nachweis im Impressum)
 - `assets/js/vendor/` – GSAP 3.15.1 (lokal, keine CDN-Abhängigkeit)
 - `assets/fonts/geist.woff2` – Schrift (selbst gehostet, keine Daten an Google)
@@ -17,6 +18,18 @@ Animationen mit GSAP (ScrollTrigger, SplitText, ScrollSmoother).
 ## Deployment mit Vercel
 Repository in Vercel importieren → Framework „Other“ → kein Build-Befehl → Deploy.
 Jeder Push auf `main` wird danach automatisch veröffentlicht.
+
+## Anfrageformular einrichten
+Das Formular schickt Anfragen an `/api/contact`. Die Funktion sendet sie per SMTP an das eigene Postfach. Damit das klappt, einmalig:
+1. Im Google-Konto die Bestätigung in zwei Schritten aktivieren und unter https://myaccount.google.com/apppasswords ein App-Passwort erstellen (Name z. B. „BogusConsulting Website“).
+2. In Vercel unter Project → Settings → Environment Variables eintragen:
+   - `SMTP_USER` = Gmail-Adresse
+   - `SMTP_PASS` = App-Passwort (ohne Leerzeichen)
+3. Unter Deployments das letzte Deployment neu starten („Redeploy“), damit die Variablen greifen.
+4. Eine Testanfrage über das Formular schicken.
+
+Optional: `MAIL_TO` (anderer Empfänger), `SMTP_HOST` und `SMTP_PORT` (anderer E-Mail-Anbieter, Standard `smtp.gmail.com` und `465`).
+Ohne diese Variablen zeigt das Formular eine Fehlermeldung mit Ausweichweg (E-Mail oder Telefon).
 
 ## Werkzeuge (nur bei Änderungen nötig)
 Die Skripte in `tools/` brauchen Node.js und diese npm-Pakete in einem Ordner: `opentype.js`, `geist`, `lucide-static`, `three`, `esbuild`.
@@ -29,5 +42,5 @@ Die Skripte in `tools/` brauchen Node.js und diese npm-Pakete in einem Ordner: `
 ## Vor dem offiziellen Launch
 - In allen HTML-Dateien `<meta name="robots" content="noindex, nofollow">` entfernen.
 - Impressum und Datenschutz prüfen (ab 01.01.2027 entfällt der Hinweis auf § 19 UStG).
-- Für Anfragen ohne E-Mail-Programm einen Formular-Dienst anbinden (aktuell öffnet der Funnel eine vorbereitete E-Mail).
+- Anfrageformular einrichten (siehe oben) und einmal testen.
 - Vorschaubild für Link-Vorschauen (`assets/img/og.png`) stammt aus `tools/og.html` (Sprite einbetten, im Browser mit 1200×630 abfotografieren).
