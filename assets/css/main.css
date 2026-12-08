@@ -147,7 +147,6 @@ svg { width: 1em; height: 1em; flex: none; }
   pointer-events: none;
 }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4vw; align-items: center; }
-.hero__pill { margin-bottom: 22px; }
 .hero__title { max-width: 15ch; margin-bottom: 24px; }
 .hero__lead { margin-bottom: 36px; max-width: 52ch; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
