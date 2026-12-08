@@ -1,7 +1,7 @@
 # BogusConsulting – Website
 
 Statische Website (HTML, CSS, JavaScript) – kein Build-Schritt für das Hosting nötig.
-Positionierung: Wachstumspartner für regionale Betriebe – Schwerpunkt „offene Stellen schnell und effizient besetzen“, dazu Module für Neukundengewinnung, Websites und Social Media. Aufbau angelehnt an hps-agency.de, in Schwarz/Weiß.
+Positionierung: externe Marketingabteilung für Unternehmen – „Qualifizierte Fachkräfte und lukrative Aufträge aus Ihrer Region.“ Module für Mitarbeitergewinnung, Neukundengewinnung, Websites und Social Media. Aufbau angelehnt an hps-agency.de, in Schwarz/Weiß.
 Animationen mit GSAP (ScrollTrigger, SplitText, ScrollSmoother).
 
 ## Struktur
