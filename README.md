@@ -1,14 +1,15 @@
 # BogusConsulting – Website
 
 Statische Website (HTML, CSS, JavaScript) – kein Build-Schritt für das Hosting nötig.
-Animationen mit GSAP (ScrollTrigger, SplitText, ScrollSmoother), 3D-Logo im Hero mit Three.js.
+Positionierung: Social Recruiting für regionale Betriebe. Gestaltung angelehnt an akmedia-recruiting.com, in Schwarz/Weiß.
+Animationen mit GSAP (ScrollTrigger, SplitText, ScrollSmoother).
 
 ## Struktur
-- `index.html` – Startseite (Hero, Problem, Leistungen, System, Vergleich, Ablauf, Über uns, FAQ, Anfrage-Funnel)
+- `index.html` – Startseite (Hero mit Punkt-Karte, Branchen, Probleme, Leistungs-Tabs, Kreislauf, Vergleich, Ablauf, Anfrage-Funnel, FAQ)
 - `impressum.html`, `datenschutz.html`, `404.html` – Unterseiten
 - `assets/css/main.css` – Design-System (Schwarz/Weiß, Schrift Geist, Balken + Signal-Punkt als Markenelemente)
 - `assets/js/main.js` – Interaktionen und GSAP-Animationen
-- `assets/js/hero3d.js` – gebündeltes 3D-Modul (Quelle: `tools/hero3d.src.js`)
+- `assets/img/map-dots.svg` – Deutschlandkarte als Punktraster (Grundlage: SVG Maps, CC BY 4.0, Nachweis im Impressum)
 - `assets/js/vendor/` – GSAP 3.15.1 (lokal, keine CDN-Abhängigkeit)
 - `assets/fonts/geist.woff2` – Schrift (selbst gehostet, keine Daten an Google)
 - `brand/` – Logo-Dateien (SVG/PNG), 3D-Render und Markenübersicht
@@ -23,7 +24,7 @@ Die Skripte in `tools/` brauchen Node.js und diese npm-Pakete in einem Ordner: `
 - Icons neu erzeugen: `node tools/build-icons.js <node_modules>`
 - Unterseiten neu erzeugen: `python3 tools/build-pages.py`
 - Icon-/Logo-Sprite in alle Seiten einbetten: `node tools/build-html.js`
-- 3D-Modul neu bündeln: `node tools/build-js.js <node_modules>`
+- 3D-Logo für Markenbilder neu bündeln (nicht Teil der Website): `node tools/build-js.js <node_modules>`
 
 ## Vor dem offiziellen Launch
 - In allen HTML-Dateien `<meta name="robots" content="noindex, nofollow">` entfernen.

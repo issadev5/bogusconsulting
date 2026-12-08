@@ -12,7 +12,7 @@ def head(title, desc):
 <title>{title} – BogusConsulting</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,12 +28,11 @@ NAV = '''<!--ICON-SPRITE-->
   </a>
   <nav class="nav__links" aria-label="Hauptnavigation">
     <a href="index.html#leistungen">Leistungen</a>
-    <a href="index.html#system">System</a>
+    <a href="index.html#system">So funktioniert's</a>
     <a href="index.html#ablauf">Ablauf</a>
-    <a href="index.html#ueber">Über uns</a>
     <a href="index.html#faq">FAQ</a>
   </nav>
-  <a class="btn btn--light btn--sm nav__cta" href="index.html#kontakt"><span class="btn__dot" aria-hidden="true"></span>Erstgespräch</a>
+  <a class="btn btn--dark btn--sm nav__cta" href="index.html#kontakt">Erstgespräch vereinbaren</a>
   <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen">
     <span class="nav__toggle-lines" aria-hidden="true"><i></i><i></i></span>
   </button>
@@ -41,13 +40,12 @@ NAV = '''<!--ICON-SPRITE-->
 <div class="menu" id="menu" hidden>
   <nav class="menu__links" aria-label="Mobile Navigation">
     <a href="index.html#leistungen">Leistungen</a>
-    <a href="index.html#system">System</a>
+    <a href="index.html#system">So funktioniert's</a>
     <a href="index.html#ablauf">Ablauf</a>
-    <a href="index.html#ueber">Über uns</a>
     <a href="index.html#faq">FAQ</a>
   </nav>
   <div class="menu__foot">
-    <a class="btn btn--light" href="index.html#kontakt"><span class="btn__dot" aria-hidden="true"></span>Kostenloses Erstgespräch</a>
+    <a class="btn btn--dark" href="index.html#kontakt">Kostenloses Erstgespräch</a>
     <p><a href="tel:+4915170651866">+49 1517 0651866</a><br><a href="mailto:issabogus5@gmail.com">issabogus5@gmail.com</a></p>
   </div>
 </div>
@@ -58,37 +56,25 @@ FOOTER = '''<footer class="footer">
     <div class="footer__grid">
       <div class="footer__brand">
         <svg class="logo" viewBox="0 0 884.44 105.95" aria-label="BogusConsulting" role="img"><use href="#logo-full"/></svg>
-        <p>Lokaler Partner für digitales Wachstum und Performance Marketing in Mönchengladbach.</p>
+        <p>Social Recruiting für regionale Betriebe.</p>
       </div>
-      <nav class="footer__col" aria-label="Leistungen">
-        <p class="footer__head">Leistungen</p>
-        <a href="index.html#leistungen">Lead-Generierung</a>
-        <a href="index.html#leistungen">Recruiting</a>
-        <a href="index.html#leistungen">Meta Ads &amp; Google Ads</a>
-        <a href="index.html#leistungen">Social Media</a>
-        <a href="index.html#leistungen">Websites</a>
-      </nav>
-      <nav class="footer__col" aria-label="Unternehmen">
-        <p class="footer__head">Unternehmen</p>
-        <a href="index.html#system">Unser System</a>
+      <nav class="footer__col" aria-label="Nützliche Links">
+        <p class="footer__head">Nützliche Links</p>
+        <a href="index.html#leistungen">Leistungen</a>
+        <a href="index.html#system">So funktioniert's</a>
         <a href="index.html#ablauf">Ablauf</a>
-        <a href="index.html#ueber">Über uns</a>
-        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#kontakt">Kostenloses Erstgespräch</a>
       </nav>
       <div class="footer__col">
         <p class="footer__head">Kontakt</p>
-        <a href="tel:+4915170651866">+49 1517 0651866</a>
-        <a href="mailto:issabogus5@gmail.com">issabogus5@gmail.com</a>
-        <span>41238 Mönchengladbach</span>
+        <a href="mailto:issabogus5@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>issabogus5@gmail.com</a>
+        <a href="tel:+4915170651866"><svg aria-hidden="true"><use href="#i-phone"/></svg>+49 1517 0651866</a>
       </div>
     </div>
     <div class="footer__bottom">
-      <p>© 2026 BogusConsulting</p>
+      <p>© 2026 BogusConsulting. Alle Rechte vorbehalten.</p>
       <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     </div>
-  </div>
-  <div class="footer__giant" aria-hidden="true">
-    <svg viewBox="0 0 884.44 105.95"><use href="#logo-full"/></svg>
   </div>
 </footer>
 <script src="assets/js/page.js"></script>
@@ -97,12 +83,12 @@ FOOTER = '''<footer class="footer">
 '''
 
 def legal(fname, title, desc, body):
-    html = head(title, desc) + '<body class="legal-page">\n' + NAV + f'''<main id="main" class="legal">
+    html = head(title, desc) + '<body>\n' + NAV + f'''<main id="main" class="legal">
   <div class="wrap">
     <div class="legal__inner">
       <h1 class="display">{title}</h1>
 {body}
-      <p class="legal__back"><a class="btn btn--dark" href="index.html"><span class="btn__dot" aria-hidden="true"></span>Zur Startseite</a></p>
+      <p class="legal__back"><a class="btn btn--dark" href="index.html">Zur Startseite</a></p>
     </div>
   </div>
 </main>
@@ -118,14 +104,16 @@ legal('impressum.html', 'Impressum', 'Impressum von BogusConsulting, Mönchengla
       <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
       <p>Issa Bogus, Anschrift wie oben</p>
       <h2>Verbraucherstreitbeilegung</h2>
-      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>''')
+      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <h2>Bildnachweise</h2>
+      <p>Kartengrundlage Deutschland: „Germany“ von SVG Maps (Victor Cazanave), lizenziert unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, in ein Punktraster umgewandelt. Icons: Lucide (ISC-Lizenz) und Simple Icons (CC0).</p>''')
 
 legal('datenschutz.html', 'Datenschutz', 'Datenschutzerklärung von BogusConsulting.', '''      <h2>Verantwortlicher</h2>
       <p>Issa Bogus, BogusConsulting, Ritterstr. 148, 41238 Mönchengladbach<br>E-Mail: <a href="mailto:issabogus5@gmail.com">issabogus5@gmail.com</a>, Telefon: <a href="tel:+4915170651866">+49 1517 0651866</a></p>
       <h2>Hosting</h2>
       <p>Diese Website wird bei Vercel Inc. gehostet. Beim Aufruf der Website verarbeitet der Hoster technisch notwendige Daten (zum Beispiel IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite, Browsertyp) in Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im sicheren und stabilen Betrieb der Website.</p>
       <h2>Keine Cookies, kein Tracking</h2>
-      <p>Diese Website setzt keine Cookies, speichert keine Informationen auf Ihrem Gerät und verwendet keine Analyse- oder Marketing-Tools. Schriften, Skripte und Grafiken werden von unserem eigenen Server geladen; dabei werden keine Daten an Dritte übertragen.</p>
+      <p>Diese Website setzt keine Cookies, speichert keine Informationen auf Ihrem Gerät und verwendet keine Analyse- oder Marketing-Tools. Schriften, Skripte und Grafiken werden vom Server dieser Website geladen; dabei werden keine Daten an Dritte übertragen.</p>
       <h2>Anfrageformular</h2>
       <p>Das Formular „Erstgespräch anfragen“ sendet keine Daten an unseren Server. Beim Absenden öffnet sich Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Ihre Angaben werden erst übertragen, wenn Sie diese E-Mail selbst abschicken.</p>
       <h2>Kontaktaufnahme</h2>
@@ -144,8 +132,8 @@ notfound = head('Seite nicht gefunden', 'Diese Seite gibt es nicht.') + '<body>\
   <div>
     <svg class="mark" viewBox="12 12 69 76" aria-hidden="true"><use href="#logo-mark"/></svg>
     <h1 class="display">Diese Seite gibt es nicht.</h1>
-    <p class="lead lead--dark">Vielleicht wurde sie verschoben. Auf der Startseite finden Sie alles über unsere Leistungen.</p>
-    <a class="btn btn--light" href="index.html"><span class="btn__dot" aria-hidden="true"></span>Zur Startseite</a>
+    <p class="lead">Vielleicht wurde sie verschoben. Auf der Startseite finden Sie alles über unsere Leistungen.</p>
+    <a class="btn btn--dark" href="index.html">Zur Startseite</a>
   </div>
 </main>
 ''' + FOOTER
