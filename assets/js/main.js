@@ -14,6 +14,8 @@
   let stackST = null;
   const mcards = $$('.mcard');
   const refresh = () => { if (hasGsap) ScrollTrigger.refresh(); };
+  // Auf schmalen Bildschirmen passt nur das Beispiel in das Suchfeld
+  const hintPrefix = (el) => (el.clientWidth < 340 ? 'z. B. ' : 'Wonach suchen Sie? z. B. ');
 
   /* ---------- Anker ---------- */
   // Im Kartenstapel liegen alle Module übereinander: Ziel ist dann die Scrollposition, an der die Karte vorne liegt
@@ -97,6 +99,7 @@
   if (finder) {
     const input = $('input', finder);
     const list = $('.finder__list', finder);
+    input.placeholder = `${hintPrefix(input)}Fachkräfte finden`;
     const modules = $$('[data-module]').map((li, i) => {
       const card = li.closest('.mcard');
       li.id = li.id || `modul-item-${i}`;
@@ -323,8 +326,9 @@
     const typeNext = () => {
       if (d.activeElement === finderInput || finderInput.value) { gsap.delayedCall(2, typeNext); return; }
       const word = examples[ei++ % examples.length];
+      const prefix = hintPrefix(finderInput);
       gsap.timeline({ onComplete: () => gsap.delayedCall(1.6, typeNext) })
-        .fromTo(state, { n: 0 }, { n: word.length, duration: word.length * 0.055, ease: 'none', onUpdate: () => { finderInput.placeholder = `Wonach suchen Sie? z. B. ${word.slice(0, Math.round(state.n))}`; } });
+        .fromTo(state, { n: 0 }, { n: word.length, duration: word.length * 0.055, ease: 'none', onUpdate: () => { finderInput.placeholder = `${prefix}${word.slice(0, Math.round(state.n))}`; } });
     };
     gsap.delayedCall(2.4, typeNext);
   }
