@@ -1,11 +1,11 @@
 # BogusConsulting – Website
 
 Statische Website (HTML, CSS, JavaScript) – kein Build-Schritt für das Hosting nötig.
-Positionierung: Social Recruiting für regionale Betriebe. Gestaltung angelehnt an akmedia-recruiting.com, in Schwarz/Weiß.
+Positionierung: Wachstumspartner für regionale Betriebe – Schwerpunkt „offene Stellen schnell und effizient besetzen“, dazu Module für Neukundengewinnung, Websites und Social Media. Aufbau angelehnt an hps-agency.de, in Schwarz/Weiß.
 Animationen mit GSAP (ScrollTrigger, SplitText, ScrollSmoother).
 
 ## Struktur
-- `index.html` – Startseite (Hero mit Punkt-Karte, Branchen, Probleme, Leistungs-Tabs, Kreislauf, Vergleich, Ablauf, Anfrage-Funnel, FAQ)
+- `index.html` – Startseite (Hero mit Modul-Suche und Punkt-Karte, Branchen, Probleme, Module als Kartenstapel, vier Phasen, Vergleichstabelle, Ablauf, Anfrage-Funnel, FAQ)
 - `impressum.html`, `datenschutz.html`, `404.html` – Unterseiten
 - `assets/css/main.css` – Design-System (Schwarz/Weiß, Schrift Geist, Balken + Signal-Punkt als Markenelemente)
 - `assets/js/main.js` – Interaktionen und GSAP-Animationen
@@ -30,3 +30,4 @@ Die Skripte in `tools/` brauchen Node.js und diese npm-Pakete in einem Ordner: `
 - In allen HTML-Dateien `<meta name="robots" content="noindex, nofollow">` entfernen.
 - Impressum und Datenschutz prüfen (ab 01.01.2027 entfällt der Hinweis auf § 19 UStG).
 - Für Anfragen ohne E-Mail-Programm einen Formular-Dienst anbinden (aktuell öffnet der Funnel eine vorbereitete E-Mail).
+- Vorschaubild für Link-Vorschauen (`assets/img/og.png`) stammt aus `tools/og.html` (Sprite einbetten, im Browser mit 1200×630 abfotografieren).

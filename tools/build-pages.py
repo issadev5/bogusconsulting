@@ -27,9 +27,9 @@ NAV = '''<!--ICON-SPRITE-->
     <svg class="logo" viewBox="0 0 884.44 105.95" aria-hidden="true"><use href="#logo-full"/></svg>
   </a>
   <nav class="nav__links" aria-label="Hauptnavigation">
-    <a href="index.html#leistungen">Leistungen</a>
+    <a href="index.html#module">Module</a>
     <a href="index.html#system">So funktioniert's</a>
-    <a href="index.html#ablauf">Ablauf</a>
+    <a href="index.html#vergleich">Warum wir</a>
     <a href="index.html#faq">FAQ</a>
   </nav>
   <a class="btn btn--dark btn--sm nav__cta" href="index.html#kontakt">Erstgespräch vereinbaren</a>
@@ -39,9 +39,9 @@ NAV = '''<!--ICON-SPRITE-->
 </header>
 <div class="menu" id="menu" hidden>
   <nav class="menu__links" aria-label="Mobile Navigation">
-    <a href="index.html#leistungen">Leistungen</a>
+    <a href="index.html#module">Module</a>
     <a href="index.html#system">So funktioniert's</a>
-    <a href="index.html#ablauf">Ablauf</a>
+    <a href="index.html#vergleich">Warum wir</a>
     <a href="index.html#faq">FAQ</a>
   </nav>
   <div class="menu__foot">
@@ -56,19 +56,20 @@ FOOTER = '''<footer class="footer">
     <div class="footer__grid">
       <div class="footer__brand">
         <svg class="logo" viewBox="0 0 884.44 105.95" aria-label="BogusConsulting" role="img"><use href="#logo-full"/></svg>
-        <p>Social Recruiting für regionale Betriebe.</p>
+        <p>Ihr Wachstumspartner für regionale Betriebe.</p>
       </div>
-      <nav class="footer__col" aria-label="Nützliche Links">
-        <p class="footer__head">Nützliche Links</p>
-        <a href="index.html#leistungen">Leistungen</a>
-        <a href="index.html#system">So funktioniert's</a>
-        <a href="index.html#ablauf">Ablauf</a>
-        <a href="index.html#kontakt">Kostenloses Erstgespräch</a>
+      <nav class="footer__col" aria-label="Module">
+        <p class="footer__head">Module</p>
+        <a href="index.html#modul-mitarbeiter">Mitarbeitergewinnung</a>
+        <a href="index.html#modul-kunden">Neukundengewinnung</a>
+        <a href="index.html#modul-websites">Websites &amp; Landingpages</a>
+        <a href="index.html#modul-social">Social Media &amp; Content</a>
       </nav>
       <div class="footer__col">
         <p class="footer__head">Kontakt</p>
         <a href="mailto:issabogus5@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>issabogus5@gmail.com</a>
         <a href="tel:+4915170651866"><svg aria-hidden="true"><use href="#i-phone"/></svg>+49 1517 0651866</a>
+        <a href="index.html#kontakt">Kostenloses Erstgespräch</a>
       </div>
     </div>
     <div class="footer__bottom">
