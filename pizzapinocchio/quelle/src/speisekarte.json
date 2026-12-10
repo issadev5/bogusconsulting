@@ -1,0 +1,242 @@
+{
+  "_hinweis": "Quelle: Speisekarte-PDF von pizza-pinocchio2.de (Stand der Datei: August 2026). Preise in Euro. 'ex': true = rote Nummer in der Original-Karte (nicht in den Lieferangeboten wählbar). 'single' = nur ein Preis.",
+  "kategorien": [
+    {
+      "id": "pizza",
+      "titel": "Pizza",
+      "untertitel": "Aus dem Steinofen",
+      "spalten": ["Ø 25 cm", "Ø 30 cm"],
+      "hinweise": [
+        "Salami = Rindfleisch, Schinken = Putenfleisch",
+        "Jede weitere Zutat 1,00–2,00 €",
+        "Extra Knoblauch oder scharf 0,50 €"
+      ],
+      "zeigeEx": true,
+      "gerichte": [
+        {"nr": "01", "name": "Margherita", "preise": [5.50, 7.20]},
+        {"nr": "02", "name": "Napoli", "codes": "3", "desc": "Frische Tomaten, Oliven, Knoblauch", "preise": [6.00, 8.70]},
+        {"nr": "03", "name": "Uova", "codes": "C", "desc": "Ei, Knoblauch", "preise": [6.00, 8.70]},
+        {"nr": "04", "name": "Cipolle", "desc": "Zwiebeln", "preise": [6.00, 8.70]},
+        {"nr": "05", "name": "Vesuvio", "desc": "Paprika, Zwiebeln", "preise": [6.50, 9.00]},
+        {"nr": "06", "name": "Salami", "codes": "3,4,J", "preise": [6.50, 9.00]},
+        {"nr": "07", "name": "Vulcano", "desc": "Frische Paprika, scharf", "preise": [7.00, 9.00]},
+        {"nr": "08", "name": "Spinaci", "desc": "Spinat, Knoblauch", "preise": [6.50, 9.00]},
+        {"nr": "09", "name": "Funghi", "desc": "Champignons", "preise": [6.50, 9.00]},
+        {"nr": "10", "name": "Alter Markt", "desc": "Champignons, Paprika, Zwiebeln, scharf", "preise": [6.50, 9.00]},
+        {"nr": "11", "name": "Italia", "codes": "3,4,J", "desc": "Paprika, Zwiebeln, Spinat", "preise": [6.50, 9.00]},
+        {"nr": "12", "name": "Diavolo", "desc": "Salami, scharf", "preise": [6.80, 9.00]},
+        {"nr": "13", "name": "Pizza Deniz", "desc": "Tomaten, Oliven, Mais", "preise": [6.50, 9.00]},
+        {"nr": "14", "name": "Pizza à la Turka", "codes": "3,4,5", "desc": "Mit Knoblauchwurst türkischer Art und Ei", "preise": [6.50, 9.00]},
+        {"nr": "15", "name": "Prosciutto", "codes": "3,5", "desc": "Gekochter Schinken", "preise": [6.50, 9.00]},
+        {"nr": "16", "name": "4 Formaggi", "desc": "Vier Käsesorten", "preise": [6.50, 9.00]},
+        {"nr": "17", "name": "4 Stagioni", "codes": "3,5,D", "desc": "Thunfisch, Schinken, Champignons, Paprika", "preise": [6.50, 9.00]},
+        {"nr": "18", "name": "Hawaii", "codes": "3,5", "desc": "Schinken, Ananas", "preise": [6.50, 9.00]},
+        {"nr": "19", "name": "Regina", "codes": "3,5", "desc": "Schinken, Champignons", "preise": [6.50, 9.00]},
+        {"nr": "20", "name": "Mozzarella", "desc": "Mozzarella, frische Tomaten, Knoblauch", "preise": [6.50, 9.00]},
+        {"nr": "21", "name": "Grandiosa", "codes": "D", "desc": "Thunfisch, Paprika, Zwiebeln, Oliven", "preise": [7.00, 9.50]},
+        {"nr": "22", "name": "Pizza Rucola", "codes": "3,5", "desc": "Frische Tomaten, Rucola, Parmesan, Schinken", "preise": [7.00, 9.50]},
+        {"nr": "23", "name": "Roma", "codes": "D", "desc": "Thunfisch, Paprika", "preise": [6.70, 9.20]},
+        {"nr": "24", "name": "Calabrese", "codes": "D", "desc": "Thunfisch, Zwiebeln", "preise": [6.70, 9.00]},
+        {"nr": "25", "name": "Hawaii Spezial", "codes": "3,5", "desc": "Schinken, Ananas, Mais", "preise": [6.80, 9.00]},
+        {"nr": "26", "name": "Inferno", "codes": "3,4,J", "desc": "Champignons, Salami, scharf", "preise": [6.80, 9.00]},
+        {"nr": "27", "name": "Rustica", "codes": "3,5", "desc": "Champignons, Schinken, Paprika", "preise": [6.80, 9.00]},
+        {"nr": "28", "name": "Tonno", "codes": "D", "desc": "Thunfisch", "preise": [6.80, 9.00]},
+        {"nr": "29", "name": "Pizza Nafo", "desc": "Champignons, Oliven, Tomaten", "preise": [7.00, 9.00]},
+        {"nr": "30", "name": "Pizza Pazza", "codes": "D", "desc": "Thunfisch, Spinat, Zwiebeln", "preise": [7.00, 9.00]},
+        {"nr": "31", "name": "Mista", "codes": "3,4,5,D,J", "desc": "Thunfisch, Champignons, Schinken, Salami", "preise": [7.00, 9.70]},
+        {"nr": "32", "name": "Capricciosa", "codes": "D,3,5", "desc": "Thunfisch, Champignons, Artischocken, Schinken", "preise": [7.00, 9.70]},
+        {"nr": "33", "name": "Borussia", "codes": "D,3,5", "desc": "Thunfisch, Champignons, Schinken, Paprika, Oliven", "preise": [7.50, 9.70], "ex": true},
+        {"nr": "34", "name": "Merdo", "codes": "D,3,5", "desc": "Thunfisch, Schinken, Ananas", "preise": [6.80, 9.00]},
+        {"nr": "35", "name": "Cemo", "codes": "3,5,J", "desc": "Salami, Zwiebeln, Ananas", "preise": [6.80, 9.00]},
+        {"nr": "36", "name": "Erdo", "codes": "D", "desc": "Champignons, Thunfisch, Ananas", "preise": [6.80, 9.00]},
+        {"nr": "37", "name": "El Figo", "desc": "Champignons, Spinat, Broccoli", "preise": [6.80, 9.00]},
+        {"nr": "38", "name": "Te Aso", "codes": "C,D", "desc": "Spinat, Thunfisch, Ei", "preise": [7.00, 9.20]},
+        {"nr": "39", "name": "Pizza Fiorella", "codes": "3,5", "desc": "Schinken, Zwiebeln, Spinat, Champignons", "preise": [7.00, 9.20], "ex": true},
+        {"nr": "40", "name": "Dugo Dugo", "codes": "3,4,5,D", "desc": "Thunfisch, Knoblauchwurst türkischer Art, Ananas", "preise": [7.00, 9.20]},
+        {"nr": "41", "name": "Verdura", "codes": "3,4,5,D,J", "desc": "Spinat, Broccoli, Paprika, Artischocken, Zwiebeln, Knoblauch", "preise": [7.50, 9.70], "ex": true},
+        {"nr": "42", "name": "Calzone", "desc": "Gefüllte Pizza mit Thunfisch, Champignons, Schinken, Salami", "single": {"label": "", "preis": 10.00}, "ex": true},
+        {"nr": "43", "name": "Zingara", "codes": "3,5,D", "desc": "Thunfisch, Champignons, Paprika, Schinken, Artischocken", "preise": [7.50, 9.70]},
+        {"nr": "44", "name": "Montanara", "codes": "3,5", "desc": "Schinken, Champignons, Spinat, Zwiebeln, Knoblauch", "preise": [7.50, 9.70], "ex": true},
+        {"nr": "45", "name": "Bomba", "codes": "3,5,D", "desc": "Gefüllt mit Schinken, Thunfisch, Champignons, Zwiebeln, Salami", "single": {"label": "", "preis": 11.00}, "ex": true},
+        {"nr": "46", "name": "Pinocchio I", "codes": "3,4,5,C,D,J", "desc": "Thunfisch, Schinken, Ei, Zwiebeln, Salami", "preise": [7.50, 9.70], "ex": true},
+        {"nr": "47", "name": "Pinocchio II", "codes": "3,5", "desc": "Schinken, Champignons, Spinat, Paprika, Zwiebeln, Knoblauch", "preise": [7.50, 10.00], "ex": true},
+        {"nr": "48", "name": "Pinocchio Spezial", "codes": "3,5,D", "desc": "Thunfisch, Krabben, Spinat, Zwiebeln, doppelt Käse, scharf, Knoblauch", "preise": [8.00, 10.70], "ex": true},
+        {"nr": "49", "name": "Calzone Pinocchio", "desc": "Gefüllt mit Thunfisch, Schinken, Champignons, Spinat, Paprika, Knoblauch, Zwiebeln", "single": {"label": "", "preis": 11.80}, "ex": true},
+        {"nr": "50", "name": "Pizza Completa", "desc": "Frische Tomaten, Schinken, Paprika, Peperoni", "preise": [7.50, 9.70], "ex": true},
+        {"nr": "51", "name": "Bomba Pinocchio", "desc": "Schinken, Thunfisch, Champignons, Spinat, Paprika, Zwiebeln, Knoblauch", "single": {"label": "", "preis": 11.90}, "ex": true},
+        {"nr": "52", "name": "Genovese", "desc": "Thunfisch, Scampis, Knoblauch, scharf", "preise": [7.50, 10.70], "ex": true},
+        {"nr": "53", "name": "Pescatore", "desc": "Krabben, Sardellen, Knoblauch, Babymuscheln", "preise": [7.50, 10.70], "ex": true},
+        {"nr": "54", "name": "Scampi", "desc": "Krabben, Knoblauch", "preise": [7.50, 10.70], "ex": true},
+        {"nr": "55", "name": "Frutti di Mare", "desc": "Meeresfrüchte, Knoblauch", "preise": [7.50, 10.70], "ex": true},
+        {"nr": "56", "name": "Spezial", "desc": "Mit allem drauf außer Krabben und Frutti di Mare", "preise": [8.00, 10.70], "ex": true},
+        {"nr": "57", "name": "Familia", "desc": "Riesenpizza Ø 40 cm, 2 Zutaten nach Wahl", "single": {"label": "Ø 40 cm", "preis": 16.00}, "ex": true},
+        {"nr": "58", "name": "Familia Spezial", "desc": "Ø 40 cm, mit allem drauf außer Krabben und Frutti di Mare", "single": {"label": "Ø 40 cm", "preis": 26.00}, "ex": true},
+        {"nr": "59", "name": "Pizza Döner", "desc": "Mit Dönerfleisch", "preise": [8.00, 10.50], "ex": true},
+        {"nr": "60", "name": "Pizza Pute", "desc": "Mit Putenstreifen, Mais, Currysauce", "preise": [7.50, 10.70], "ex": true},
+        {"nr": "61", "name": "Pizza Duri", "desc": "Thunfisch, Krabben, Spinat, Zwiebeln, Schafskäse", "preise": [8.50, 10.70], "ex": true},
+        {"nr": "62", "name": "Pizza Bongiorno", "desc": "Lachsschinken, Scampis, Broccoli, Sauce Hollandaise", "preise": [8.50, 10.70], "ex": true},
+        {"nr": "63", "name": "Pizza Buonaserà", "desc": "Schafskäse, Spinat, Zwiebeln, frische Tomaten", "preise": [8.50, 9.70], "ex": true},
+        {"nr": "64", "name": "Pizza Gebeto", "desc": "Spinat, Champignons, 4 Formaggi", "preise": [7.50, 9.70], "ex": true}
+      ]
+    },
+    {
+      "id": "drehspiess",
+      "titel": "Drehspieß",
+      "untertitel": "Kalb oder Hähnchen",
+      "spalten": [],
+      "hinweise": ["Preise bei Lieferung", "Halal"],
+      "gerichte": [
+        {"nr": "800", "name": "Drehspieß Tasche normal", "preis": 7.90},
+        {"nr": "801", "name": "Drehspieß Tasche groß", "preis": 9.50},
+        {"nr": "802", "name": "Salat Tasche", "desc": "Vegetarisch, mit Salat und Sauce nach Wunsch", "preis": 5.50},
+        {"nr": "803", "name": "Drehspieß Teller", "desc": "Mit Salat und Pommes", "preis": 12.00},
+        {"nr": "804", "name": "Drehspieß überbacken", "desc": "Mit Salat und Pommes", "preis": 13.00},
+        {"nr": "805", "name": "Drehspieß Dürüm", "preis": 8.00},
+        {"nr": "806", "name": "Lahmacun mit Drehspieß", "preis": 8.50},
+        {"nr": "807", "name": "Lahmacun mit Salat", "preis": 6.50},
+        {"nr": "810", "name": "Drehspieß Box", "preis": 5.00},
+        {"nr": "811", "name": "Dürüm Salat", "desc": "Vegetarisch, mit Salat und Sauce nach Wunsch", "preis": 5.50}
+      ]
+    },
+    {
+      "id": "pizzabroetchen",
+      "titel": "Gefüllte Pizzabrötchen",
+      "spalten": [],
+      "hinweise": [],
+      "gerichte": [
+        {"nr": "600", "name": "Pizzabrötchen + Kräuterbutter", "preis": 2.50},
+        {"nr": "601", "name": "Salami, Käse", "preis": 4.50},
+        {"nr": "602", "name": "Schinken, Käse", "preis": 4.50},
+        {"nr": "603", "name": "Thunfisch, Käse", "preis": 4.50},
+        {"nr": "604", "name": "Thunfisch, Ananas, Käse", "preis": 5.00},
+        {"nr": "605", "name": "Schinken, Ananas, Käse", "preis": 5.00},
+        {"nr": "606", "name": "Thunfisch, Krabben, Käse", "preis": 6.30},
+        {"nr": "607", "name": "Drehspieß, Käse", "preis": 5.80},
+        {"nr": "608", "name": "Sucuk, Käse", "preis": 5.00},
+        {"nr": "609", "name": "Spinat, Schafskäse", "preis": 5.50},
+        {"nr": "610", "name": "Spinat, Mais", "preis": 5.30}
+      ]
+    },
+    {
+      "id": "ciabatta",
+      "titel": "Ofenfrische Ciabatta",
+      "spalten": [],
+      "hinweise": ["Italienische Baguettes, belegt mit grünem Salat, Tomaten, Gurken, Zwiebeln, Paprika und Sauce"],
+      "gerichte": [
+        {"nr": "500", "name": "Käse", "preis": 6.00},
+        {"nr": "501", "name": "Salami", "preis": 6.00},
+        {"nr": "502", "name": "Schinken", "preis": 6.00},
+        {"nr": "503", "name": "Thunfisch", "preis": 6.00},
+        {"nr": "504", "name": "Käse, Salami, Ei", "preis": 6.50},
+        {"nr": "505", "name": "Käse, Schinken, Ei", "preis": 6.50},
+        {"nr": "506", "name": "Käse, Thunfisch, Ei", "preis": 6.50},
+        {"nr": "507", "name": "Käse, Schinken, Ananas", "preis": 7.00},
+        {"nr": "508", "name": "Käse, Thunfisch, Ananas, Mais", "preis": 7.50},
+        {"nr": "509", "name": "Pinocchio-Baguette", "desc": "Schafskäse, Oliven, Salami, Ei, Mais", "preis": 8.00},
+        {"nr": "510", "name": "Putenbrust", "desc": "Mit Putenbrust und Mais", "preis": 8.00},
+        {"nr": "511", "name": "Sucuk, Käse, Ei", "preis": 8.00}
+      ]
+    },
+    {
+      "id": "salate",
+      "titel": "Frische Salate",
+      "spalten": [],
+      "hinweise": [
+        "Alle Salate ab 7,00 € mit Pizzabrötchen und Kräuterbutter",
+        "Dressing: Mayo, Balsamico-Essig oder Essig-Öl"
+      ],
+      "gerichte": [
+        {"nr": "200", "name": "Insalata Verde", "desc": "Grüner Salat", "preis": 4.50},
+        {"nr": "201", "name": "Insalata Pomodore", "desc": "Tomatensalat", "preis": 4.50},
+        {"nr": "202", "name": "Insalata di Cetrioli", "desc": "Gurkensalat", "preis": 4.50},
+        {"nr": "203", "name": "Insalata Mista", "desc": "Gemischter Salat mit Tomaten, Salten, Zwiebeln, Paprika", "preis": 5.50},
+        {"nr": "204", "name": "Insalata Broccoli", "preis": 5.50},
+        {"nr": "205", "name": "Insalata Tonno", "desc": "Thunfisch, Zwiebeln, Öl, Essig", "preis": 6.00},
+        {"nr": "206", "name": "Insalata Hawaii", "desc": "Gemischter Salat, Schinken, Ananas", "preis": 6.50},
+        {"nr": "207", "name": "Insalata Nicoise", "desc": "Gemischter Salat mit Thunfisch, Mais, Ei", "preise": [7.50, 4.50]},
+        {"nr": "208", "name": "Insalata Capricciosa", "desc": "Gemischter Salat mit Thunfisch, Schinken, Käse", "preise": [8.50, 4.50]},
+        {"nr": "209", "name": "Insalata Pinocchio I", "desc": "Gemischter Salat mit Thunfisch, Schinken, Mais, Ei", "preise": [9.00, 4.50]},
+        {"nr": "210", "name": "Insalata EURO", "desc": "Gemischter Salat mit Schinken, Oliven, Zwiebeln, Öl-Essig", "preise": [9.00, 4.50]},
+        {"nr": "211", "name": "Insalata Pinocchio II", "desc": "Gemischter Salat mit Spinat, Broccoli, Krabben, Mais, Käse", "preise": [9.00, 4.50]},
+        {"nr": "212", "name": "Insalata Frutti di Mare", "desc": "Gemischter Salat mit Meeresfrüchten, Öl, Essig", "preise": [8.00, 4.00]},
+        {"nr": "213", "name": "Mozzarella Salat", "desc": "Gemischter Salat, Tomaten, Gurken, Zwiebeln, Paprika", "preise": [8.00, 4.50]},
+        {"nr": "214", "name": "Salat Spezial", "desc": "Gemischter Salat, Schafskäse, Tomaten, Gurken, Zwiebeln, Oliven, Paprika", "preise": [8.50, 4.50]},
+        {"nr": "215", "name": "Insalata Mediterano", "desc": "Krabben, Artischocken, Öl und Essig", "preise": [8.00, 4.50]},
+        {"nr": "216", "name": "Insalata Putenstreifen", "desc": "Gemischter Salat, frisch gebratene Putenbruststreifen, Rucola und Parmesan", "preise": [9.00, 5.00]},
+        {"nr": "217", "name": "Insalata Cemo", "desc": "Gemischter Salat, frische Champignons, Ananas, Mais, Thunfisch", "preise": [9.00, 5.50]}
+      ]
+    },
+    {
+      "id": "schnitzel",
+      "titel": "Schnitzel",
+      "untertitel": "Nur Putenfleisch",
+      "spalten": [],
+      "hinweise": ["Als Beilage Salat und nach Wahl Pommes oder ca. 6 Kartoffelkroketten"],
+      "gerichte": [
+        {"nr": "298", "name": "Schnitzel Hollandaise", "preis": 9.50},
+        {"nr": "299", "name": "Schnitzel Bernaise", "preis": 9.50},
+        {"nr": "300", "name": "Zigeunerschnitzel", "preis": 9.50},
+        {"nr": "301", "name": "Jägerschnitzel", "preis": 9.50},
+        {"nr": "302", "name": "Schnitzel Bolognese", "preis": 9.50},
+        {"nr": "303", "name": "Schnitzel Spinat", "desc": "Mit Spinat überbacken", "preis": 10.50},
+        {"nr": "304", "name": "Schnitzel Broccoli", "desc": "Mit Broccoli überbacken", "preis": 10.50},
+        {"nr": "305", "name": "Schnitzel Hawaii", "desc": "Mit Schinken und Ananas überbacken", "preis": 10.50},
+        {"nr": "306", "name": "Schnitzel El Greco", "desc": "Mit Schafskäse überbacken", "preis": 10.50},
+        {"nr": "307", "name": "Schnitzel Melba", "desc": "Mit Schinken, Oliven, Schafskäse überbacken", "preis": 11.00},
+        {"nr": "308", "name": "Schnitzel Frutti di Mare", "desc": "Mit Meeresfrüchten überbacken", "preis": 11.00},
+        {"nr": "309", "name": "Schnitzel Finkenweder", "desc": "Mit Krabben und Schinken überbacken", "preis": 11.00}
+      ]
+    },
+    {
+      "id": "chicken",
+      "titel": "Chicken",
+      "spalten": [],
+      "hinweise": [],
+      "gerichte": [
+        {"nr": "400", "name": "Chicken Nuggets, 9 Stück", "desc": "Mit Pommes, Salat und Curry-Sauce", "preis": 8.50},
+        {"nr": "405", "name": "Chicken Nuggets, 8 Stück", "desc": "Mit 2 Saucen", "preis": 4.80},
+        {"nr": "406", "name": "Chicken Nuggets, 6 Stück", "desc": "Mit 1 Sauce", "preis": 3.80}
+      ]
+    },
+    {
+      "id": "pommes",
+      "titel": "Wurst & Pommes",
+      "spalten": [],
+      "hinweise": [],
+      "gerichte": [
+        {"nr": "808", "name": "Pommes", "preis": 3.50},
+        {"nr": "809", "name": "Kroketten, 6 Stück", "preis": 3.50},
+        {"nr": "817", "name": "Currywurst mit Pommes", "preis": 6.90},
+        {"nr": "819", "name": "Jägerwurst mit Pommes", "preis": 6.90},
+        {"nr": "820", "name": "Zigeunerwurst mit Pommes", "preis": 6.90},
+        {"nr": "", "name": "Süß-Sauer oder Currysauce", "preis": 0.50},
+        {"nr": "", "name": "Mayo oder Ketchup", "preis": 0.50}
+      ]
+    },
+    {
+      "id": "getraenke",
+      "titel": "Getränke",
+      "spalten": [],
+      "hinweise": ["Flaschen à 1,0 l"],
+      "gerichte": [
+        {"nr": "701", "name": "Cola, Fanta, Sprite, Mezzo", "preis": 3.50},
+        {"nr": "702", "name": "Mineralwasser", "preis": 2.50},
+        {"nr": "704", "name": "Pils, Alt", "preis": 2.50}
+      ]
+    }
+  ],
+  "angebote": [
+    {"id": "a1", "titel": "Angebot 1", "inhalt": ["Familia la Mista, Ø 40 cm, mit 2 Zutaten", "Insalata Mista", "Pizzabrötchen", "Kräuterbutter", "1 Flasche Cola, 1 l"], "preis": 25.00},
+    {"id": "a2", "titel": "Angebot 2", "inhalt": ["2 Drehspieß-Teller", "3 Pizzabrötchen", "3 Kräuterbutter", "1 Flasche Cola, 1 l"], "preis": 28.00},
+    {"id": "a3", "titel": "Angebot 3", "inhalt": ["Insalata Mista", "2 Pizzen", "Pizzabrötchen", "Kräuterbutter", "1 Flasche Cola, 1 l"], "preis": 23.00},
+    {"id": "a4", "titel": "Teller & Pizza", "inhalt": ["2 Drehspieß-Teller", "1 Pizza, ca. 30 cm, mit 3 Zutaten"], "preis": 30.00}
+  ],
+  "zusatzstoffe": {
+    "1": "mit Farbstoff", "2": "mit Konservierungsstoff", "3": "mit Antioxidationsmittel", "4": "mit Geschmacksverstärker", "5": "mit Phosphat",
+    "6": "mit Milcheiweiß", "7": "mit Süßungsmittel", "8": "mit Stärke", "9": "Kartoffelstärke", "10": "Sojaeiweiß"
+  },
+  "allergene": {
+    "A": "Glutenhaltiges Getreide (Weizen)", "B": "Krebstiere", "C": "Eier", "D": "Fische", "E": "Erdnüsse", "F": "Soja", "G": "Milch (einschl. Laktose)",
+    "H": "Schalenfrüchte (Nüsse)", "I": "Sellerie", "J": "Senf", "K": "Sesamsamen", "L": "Schwefeldioxid", "M": "Lupinen", "N": "Weichtiere"
+  }
+}
