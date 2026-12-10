@@ -1,18 +1,5 @@
 {
   "cleanUrls": true,
-  "redirects": [
-    {
-      "source": "/((?!pizzapinocchio(?:/|$)).*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "pizzapinocchio.vercel.app"
-        }
-      ],
-      "destination": "/pizzapinocchio/",
-      "permanent": false
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
