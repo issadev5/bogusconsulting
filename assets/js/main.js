@@ -14,8 +14,6 @@
   let stackST = null;
   const mcards = $$('.mcard');
   const refresh = () => { if (hasGsap) ScrollTrigger.refresh(); };
-  // Auf schmalen Bildschirmen passt nur das Beispiel in das Suchfeld
-  const hintPrefix = (el) => (el.clientWidth < 340 ? 'z. B. ' : 'Wonach suchen Sie? z. B. ');
 
   /* ---------- Anker ---------- */
   // Im Kartenstapel liegen alle Module übereinander: Ziel ist dann die Scrollposition, an der die Karte vorne liegt
@@ -93,89 +91,6 @@
       } else { panel.hidden = true; refresh(); }
     });
   });
-
-  /* ---------- Modul-Suche im Hero ---------- */
-  const finder = $('[data-finder]');
-  if (finder) {
-    const input = $('input', finder);
-    const list = $('.finder__list', finder);
-    input.placeholder = `${hintPrefix(input)}Fachkräfte finden`;
-    const modules = $$('[data-module]').map((li, i) => {
-      const card = li.closest('.mcard');
-      li.id = li.id || `modul-item-${i}`;
-      return {
-        li, card,
-        title: $('b', li).textContent,
-        text: $('small', li).textContent,
-        cat: $('.mcard__tag', card).textContent.replace(/^\d+\s*\/\s*/, ''),
-      };
-    });
-    const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
-    const synonyms = { fachkraft: 'recruiting mitarbeiter stelle personal bewerb', mitarbeiter: 'recruiting stelle personal bewerb', personal: 'recruiting stelle bewerb', kunden: 'lead anfrage auftrag google', auftrag: 'lead anfrage kunden', website: 'webseite homepage landingpage', homepage: 'website unternehmenswebsite', werbung: 'kampagne anzeigen ads', instagram: 'social facebook kampagne', facebook: 'social instagram kampagne' };
-    let results = [], active = -1;
-    function render(q) {
-      const nq = norm(q.trim());
-      const words = nq.split(/\s+/).filter(Boolean);
-      const expanded = words.flatMap((w) => [w, ...Object.entries(synonyms).filter(([k]) => w.startsWith(k.slice(0, Math.max(4, Math.min(w.length, k.length))))).flatMap(([, v]) => v.split(' '))]);
-      results = !words.length ? modules : modules.filter((m) => {
-        const hay = norm(`${m.title} ${m.text} ${m.cat}`);
-        return expanded.some((w) => w.length > 2 && hay.includes(w));
-      });
-      active = -1;
-      list.innerHTML = '';
-      if (!results.length) {
-        const li = d.createElement('li');
-        li.className = 'finder__empty';
-        li.textContent = 'Kein passendes Modul gefunden. Fragen Sie uns einfach im Erstgespräch.';
-        list.appendChild(li);
-      }
-      results.forEach((m, i) => {
-        const li = d.createElement('li');
-        li.id = `finder-opt-${i}`;
-        li.setAttribute('role', 'option');
-        li.setAttribute('aria-selected', 'false');
-        li.innerHTML = '<span></span><small></small>';
-        li.firstChild.textContent = m.title;
-        li.lastChild.textContent = m.cat;
-        li.addEventListener('mousedown', (e) => { e.preventDefault(); choose(i); });
-        list.appendChild(li);
-      });
-      open(true);
-    }
-    function open(state) {
-      list.hidden = !state;
-      input.setAttribute('aria-expanded', String(state));
-      if (!state) input.removeAttribute('aria-activedescendant');
-    }
-    function highlight(i) {
-      const opts = $$('[role="option"]', list);
-      if (!opts.length) return;
-      active = (i + opts.length) % opts.length;
-      opts.forEach((o, k) => o.setAttribute('aria-selected', String(k === active)));
-      input.setAttribute('aria-activedescendant', opts[active].id);
-      opts[active].scrollIntoView({ block: 'nearest' });
-    }
-    function choose(i) {
-      const m = results[i];
-      if (!m) return;
-      input.value = m.title;
-      open(false);
-      $$('[data-module]').forEach((li) => li.classList.remove('is-found'));
-      m.li.classList.add('is-found');
-      scrollToTarget(m.card, false);
-      if (anim) gsap.fromTo(m.li, { scale: 0.97 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.5)', delay: 0.9 });
-      setTimeout(() => m.li.classList.remove('is-found'), 4000);
-    }
-    input.addEventListener('input', () => render(input.value));
-    input.addEventListener('focus', () => render(input.value));
-    input.addEventListener('blur', () => setTimeout(() => open(false), 120));
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) render(input.value); highlight(active + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(active - 1); }
-      else if (e.key === 'Enter') { e.preventDefault(); choose(active >= 0 ? active : 0); }
-      else if (e.key === 'Escape') { open(false); }
-    });
-  }
 
   /* ---------- Phasen ---------- */
   const phases = $$('.phase');
@@ -335,9 +250,7 @@
 
   /* ---------- Hero ---------- */
   const title = $('[data-hero-title]');
-  const map = $('[data-map]');
-  const pins = $$('.map__pin', map);
-  const chips = $$('.chip__in', map);
+  const feed = $('[data-feed]');
   SplitText.create(title, {
     type: 'lines', mask: 'lines', autoSplit: true,
     onSplit: (self) => {
@@ -345,51 +258,59 @@
       return gsap.from(self.lines, { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: 0.1, delay: 0.15 });
     },
   });
-  gsap.timeline({ delay: 0.15 })
-    .fromTo('[data-hero-in]', { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: 'expo.out', stagger: 0.08 }, 0.1)
-    .fromTo(map, { autoAlpha: 0, clipPath: 'circle(0% at 45% 50%)' }, { autoAlpha: 1, clipPath: 'circle(80% at 45% 50%)', duration: 1.6, ease: 'expo.inOut' }, 0.2)
-    .fromTo(pins, { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'back.out(3)', stagger: 0.08 }, 1.1)
-    .add(() => showChip(), 1.5);
+  const heroTl = gsap.timeline({ delay: 0.15 })
+    .fromTo('[data-hero-in]', { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: 'expo.out', stagger: 0.07 }, 0.1);
 
-  // Benachrichtigungen erscheinen nacheinander auf der Karte
-  let chipIndex = 0, heroVisible = true;
-  const visible = [];
-  function showChip() {
-    if (!heroVisible || d.hidden) { gsap.delayedCall(1, showChip); return; }
-    const chip = chips[chipIndex % chips.length];
-    const pin = pins[chipIndex % pins.length];
-    chipIndex++;
-    gsap.fromTo(chip, { autoAlpha: 0, y: 10, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: 'expo.out' });
-    gsap.fromTo(pin, { scale: 1.8 }, { scale: 1, duration: 0.8, ease: 'elastic.out(1, 0.4)' });
-    visible.push(chip);
-    if (visible.length > 2) gsap.to(visible.shift(), { autoAlpha: 0, y: -8, scale: 0.97, duration: 0.35, ease: 'power2.in' });
-    gsap.delayedCall(1.9, showChip);
+  // Posteingang: alle paar Sekunden läuft eine neue Bewerbung oder Anfrage ein (Beispiel)
+  let heroVisible = true;
+  if (feed) {
+    const list = $('[data-feed-list]', feed);
+    const pool = [...$('[data-feed-pool]', feed).content.children];
+    const times = list.dataset.feedTimes.split('|');
+    const toggle = $('[data-feed-toggle]', feed);
+    let poolIndex = 0, paused = false, hover = false;
+    heroTl
+      .fromTo(feed, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.3, ease: 'expo.out' }, 0.3)
+      .fromTo(list.children, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'expo.out', stagger: 0.09 }, 0.55);
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      $('use', toggle).setAttribute('href', paused ? '#i-play' : '#i-pause');
+      $('.visually-hidden', toggle).textContent = paused ? 'Beispiel-Animation fortsetzen' : 'Beispiel-Animation anhalten';
+    });
+    if (fine) {
+      feed.addEventListener('pointerenter', () => { hover = true; });
+      feed.addEventListener('pointerleave', () => { hover = false; });
+    }
+    const addItem = () => {
+      const rows = parseInt(getComputedStyle(list.parentElement).getPropertyValue('--rows'), 10) || 4;
+      const older = [...list.children];
+      const item = pool[poolIndex++ % pool.length].cloneNode(true);
+      list.prepend(item);
+      [item, ...older].forEach((el, i) => {
+        $('.feed__time', el).textContent = times[i] || '';
+        el.classList.toggle('is-new', i === 0);
+      });
+      // Ältere Einträge rutschen nach unten, der neue erscheint oben (nur transform/opacity)
+      const shift = item.offsetHeight + (parseFloat(getComputedStyle(list).rowGap) || 0);
+      gsap.fromTo(older, { y: -shift }, { y: 0, duration: 0.8, ease: 'expo.out', onComplete: () => older.slice(rows - 1).forEach((el) => el.remove()) });
+      gsap.fromTo(item, { autoAlpha: 0, scale: 0.94, y: -10 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.7, ease: 'back.out(1.6)', delay: 0.12 });
+    };
+    const tick = () => {
+      if (!paused && !hover && heroVisible && !d.hidden) addItem();
+      gsap.delayedCall(2.6, tick);
+    };
+    heroTl.add(() => gsap.delayedCall(1, tick));
   }
   ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: (s) => { heroVisible = s.isActive; } });
-  gsap.to(map, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-
-  // Platzhalter der Suche tippt Beispiele
-  const finderInput = $('#finder-input');
-  if (finderInput) {
-    const examples = ['Fachkräfte finden', 'Neue Kunden gewinnen', 'Website erstellen', 'Bewerbungen bekommen', 'Google-Anzeigen schalten'];
-    const state = { n: 0 };
-    let ei = 0;
-    const typeNext = () => {
-      if (d.activeElement === finderInput || finderInput.value) { gsap.delayedCall(2, typeNext); return; }
-      const word = examples[ei++ % examples.length];
-      const prefix = hintPrefix(finderInput);
-      gsap.timeline({ onComplete: () => gsap.delayedCall(1.6, typeNext) })
-        .fromTo(state, { n: 0 }, { n: word.length, duration: word.length * 0.055, ease: 'none', onUpdate: () => { finderInput.placeholder = `${prefix}${word.slice(0, Math.round(state.n))}`; } });
-    };
-    gsap.delayedCall(2.4, typeNext);
-  }
+  if (feed) gsap.to(feed, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* ---------- Navigation beim Runterscrollen ausblenden ---------- */
   const nav = $('[data-nav]');
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => nav.classList.toggle('is-hidden', self.direction === 1 && self.scroll() > 260 && !menuOpen) });
 
   /* ---------- Branchen-Laufband ---------- */
-  const marquee = gsap.to('.branches__track', { xPercent: -100, duration: 40, ease: 'none', repeat: -1 });
+  const marquee = gsap.to('.branches__track', { xPercent: -100, duration: 70, ease: 'none', repeat: -1 });
   ScrollTrigger.create({
     trigger: '.branches', start: 'top bottom', end: 'bottom top',
     onToggle: (s) => (s.isActive ? marquee.play() : marquee.pause()),

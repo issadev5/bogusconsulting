@@ -56,13 +56,13 @@ FOOTER = '''<footer class="footer">
     <div class="footer__grid">
       <div class="footer__brand">
         <svg class="logo" viewBox="0 0 884.44 105.95" aria-label="BogusConsulting" role="img"><use href="#logo-full"/></svg>
-        <p>Ihre externe Marketingabteilung – für qualifizierte Fachkräfte und lukrative Aufträge aus Ihrer Region.</p>
+        <p>Ihre Agentur für Handwerk, Bau und Industrie – für qualifizierte Fachkräfte, lukrative Aufträge und digitale Abläufe.</p>
       </div>
       <nav class="footer__col" aria-label="Module">
         <p class="footer__head">Module</p>
         <a href="index.html#modul-mitarbeiter">Mitarbeitergewinnung</a>
         <a href="index.html#modul-kunden">Neukundengewinnung</a>
-        <a href="index.html#modul-websites">Websites &amp; Landingpages</a>
+        <a href="index.html#modul-websites">Websites &amp; digitale Abläufe</a>
         <a href="index.html#modul-social">Social Media &amp; Content</a>
       </nav>
       <div class="footer__col">
@@ -107,7 +107,7 @@ legal('impressum.html', 'Impressum', 'Impressum von BogusConsulting, Mönchengla
       <h2>Verbraucherstreitbeilegung</h2>
       <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
       <h2>Bildnachweise</h2>
-      <p>Kartengrundlage Deutschland: „Germany“ von SVG Maps (Victor Cazanave), lizenziert unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, in ein Punktraster umgewandelt. Icons: Lucide (ISC-Lizenz) und Simple Icons (CC0).</p>''')
+      <p>Icons: Lucide (ISC-Lizenz) und Simple Icons (CC0).</p>''')
 
 legal('datenschutz.html', 'Datenschutz', 'Datenschutzerklärung von BogusConsulting.', '''      <h2>Verantwortlicher</h2>
       <p>Issa Bogus, BogusConsulting, Ritterstr. 148, 41238 Mönchengladbach<br>E-Mail: <a href="mailto:issabogus5@gmail.com">issabogus5@gmail.com</a>, Telefon: <a href="tel:+4915170651866">+49 1517 0651866</a></p>

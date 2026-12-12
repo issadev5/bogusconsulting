@@ -8,7 +8,8 @@ const names = ['check','x','map-pin','badge-check','phone','mail','plus','megaph
   'factory','hard-hat','inbox','list-checks','pause','play','user-check','filter','refresh-cw','smartphone',
   'briefcase-business','file-text','circle-check','square','square-check','radar','image','video','mail-open',
   'monitor-smartphone','globe','chart-column','mouse-pointer-click','user-search','award','layers','layout-template',
-  'camera','repeat-2','calendar-days','palette'];
+  'camera','repeat-2','calendar-days','palette','house','brick-wall','construction','anvil','paint-roller','solar-panel',
+  'shovel','cog','flask-conical','bell-ring'];
 // Marken-Icons (simple-icons, CC0) als gefüllte Symbole
 const brands = ['facebook', 'instagram'];
 let out = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none">';

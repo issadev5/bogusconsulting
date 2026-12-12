@@ -1,16 +1,15 @@
 # BogusConsulting – Website
 
 Statische Website (HTML, CSS, JavaScript) – kein Build-Schritt für das Hosting nötig. Dazu kommt eine Vercel-Funktion, die Anfragen aus dem Formular per E-Mail zustellt.
-Positionierung: externe Marketingabteilung für Unternehmen – „Qualifizierte Fachkräfte und lukrative Aufträge aus Ihrer Region.“ Module für Mitarbeitergewinnung, Neukundengewinnung, Websites und Social Media. Aufbau angelehnt an hps-agency.de, in Schwarz/Weiß.
+Positionierung: Agentur für Handwerk, Bau und Industrie – „Qualifizierte Fachkräfte und lukrative Aufträge aus Ihrer Region.“ Drei Säulen: neue Aufträge, Fachkräfte, digitale Abläufe. Unterschied zur klassischen Agentur: eigenes KI-System („Signal-System“). Module für Mitarbeitergewinnung, Neukundengewinnung, Websites & digitale Abläufe sowie Social Media. In Schwarz/Weiß.
 Animationen mit GSAP (ScrollTrigger, SplitText, ScrollSmoother).
 
 ## Struktur
-- `index.html` – Startseite (Hero mit Modul-Suche und Punkt-Karte, Branchen, Probleme, Module als Kartenstapel, vier Phasen, Vergleichstabelle, Ablauf, Anfrage-Funnel, FAQ)
+- `index.html` – Startseite (Hero mit drei Nutzenpunkten und Posteingang-Animation, Branchen, Probleme, Module als Kartenstapel, KI-System in vier Schritten, Vergleichstabelle, Ablauf, Anfrage-Funnel, FAQ)
 - `impressum.html`, `datenschutz.html`, `404.html` – Unterseiten
 - `assets/css/main.css` – Design-System (Schwarz/Weiß, Schrift Geist, Balken + Signal-Punkt als Markenelemente)
 - `assets/js/main.js` – Interaktionen und GSAP-Animationen
 - `api/contact.js` – Vercel-Funktion: prüft Anfragen aus dem Funnel und schickt sie per E-Mail (Paket `nodemailer`, siehe `package.json`)
-- `assets/img/map-dots.svg` – Deutschlandkarte als Punktraster (Grundlage: SVG Maps, CC BY 4.0, Nachweis im Impressum)
 - `assets/js/vendor/` – GSAP 3.15.1 (lokal, keine CDN-Abhängigkeit)
 - `assets/fonts/geist.woff2` – Schrift (selbst gehostet, keine Daten an Google)
 - `brand/` – Logo-Dateien (SVG/PNG), 3D-Render und Markenübersicht

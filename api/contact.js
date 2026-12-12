@@ -11,7 +11,7 @@
 
 const nodemailer = require('nodemailer');
 
-const ANLIEGEN = ['Stellen besetzen', 'Neue Kunden gewinnen', 'Website erstellen', 'Noch unklar'];
+const ANLIEGEN = ['Stellen besetzen', 'Neue Kunden gewinnen', 'Website & Digitalisierung', 'Noch unklar'];
 const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
 
 // Steuerzeichen (auch Zeilenumbrüche) entfernen und Länge begrenzen
