@@ -32,7 +32,6 @@
   --blue: #2563eb;         /* Signal-Blau: Signal-Punkt, kleine Akzente */
   --blue-light: #6e9bff;   /* Akzent auf Dunkelblau und Schwarz */
   --blue-tint: #eaf0fc;    /* zarte blaue Fläche */
-  --logo-dot: var(--blue); /* Signal-Punkt im Logo */
   --dark-text: #a8b4c9;    /* Text auf Dunkelblau und Schwarz */
   --dark-line: rgba(255, 255, 255, 0.12);
 
@@ -125,7 +124,7 @@ svg { width: 1em; height: 1em; flex: none; }
   transition: transform 0.5s var(--ease-out);
 }
 .nav.is-hidden { transform: translate(-50%, calc(-100% - 28px)); }
-.nav__logo { margin-right: auto; display: flex; padding: 8px 0; color: var(--ink); }
+.nav__logo { margin-right: auto; display: flex; padding: 8px 0; color: var(--navy); }
 .logo { width: auto; height: 26px; aspect-ratio: 884.44 / 105.95; color: currentColor; }
 .nav__links { display: flex; gap: 2px; margin-right: 8px; }
 .nav__links a { padding: 10px 14px; border-radius: 999px; font-size: 15px; color: var(--ink); transition: background-color 0.2s; }
@@ -317,7 +316,6 @@ svg { width: 1em; height: 1em; flex: none; }
 
 /* ================= VERGLEICH ================= */
 .compare {
-  --logo-dot: var(--blue-light);
   background: radial-gradient(70% 55% at 85% 0%, rgba(37, 99, 235, 0.22) 0%, transparent 100%), var(--navy-deep); color: var(--white);
 }
 .head--dark .lead { color: var(--dark-text); }
@@ -415,7 +413,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .faq { padding-top: 0; }
 .faq__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 .faq__card { display: grid; justify-items: start; gap: 14px; padding: 30px; border-radius: var(--r-lg); background: var(--soft); border: 1px solid var(--line); }
-.faq__card-mark { --logo-dot: var(--blue-light); display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: var(--navy); color: var(--white); }
+.faq__card-mark { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: var(--navy); color: var(--white); }
 .faq__card-mark svg { width: 26px; height: 29px; }
 .faq__card-title { font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
 .faq__card-text { font-size: 15px; }
@@ -434,7 +432,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .qa__panel p { padding: 0 2px 20px; color: var(--text); max-width: 66ch; }
 
 /* ================= FOOTER ================= */
-.footer { --logo-dot: var(--blue-light); background: var(--black); color: var(--dark-text); padding-top: clamp(56px, 7vw, 88px); }
+.footer { background: var(--black); color: var(--dark-text); padding-top: clamp(56px, 7vw, 88px); }
 .footer__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--dark-line); }
 .footer__brand .logo { height: 28px; color: var(--white); margin-bottom: 16px; }
 .footer__brand p { font-size: 15px; }

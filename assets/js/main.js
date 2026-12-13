@@ -180,7 +180,7 @@
         `Anliegen: ${data.anliegen || '–'}`, `Details: ${data.details || '–'}`, `Ort des Betriebs: ${data.ort || '–'}`,
         `Name: ${data.name || '–'}`, `Kontakt: ${data.kontakt || '–'}`, '', 'Viele Grüße', data.name,
       ].join('\n');
-      return `mailto:issabogus5@gmail.com?subject=${encodeURIComponent(`Anfrage Erstgespräch – ${data.name}`)}&body=${encodeURIComponent(body)}`;
+      return `mailto:info@bogus-consulting.de?subject=${encodeURIComponent(`Anfrage Erstgespräch – ${data.name}`)}&body=${encodeURIComponent(body)}`;
     }
     function setBusy(on) {
       sending = on;

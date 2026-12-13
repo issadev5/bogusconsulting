@@ -1,6 +1,6 @@
 # Allgemeine Geschäftsbedingungen (AGB)
 
-**Bogus Consulting**, Inhaber Issa Bogus · Ritterstr. 148, 41238 Mönchengladbach · issabogus5@gmail.com · +49 1517 0651866
+**Bogus Consulting**, Inhaber Issa Bogus · Ritterstr. 148, 41238 Mönchengladbach · info@bogus-consulting.de · +49 1517 0651866
 
 Stand: Dezember 2026
 

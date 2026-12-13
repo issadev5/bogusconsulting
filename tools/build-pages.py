@@ -46,7 +46,7 @@ NAV = '''<!--ICON-SPRITE-->
   </nav>
   <div class="menu__foot">
     <a class="btn btn--dark" href="index.html#kontakt">Kostenloses Erstgespräch</a>
-    <p><a href="tel:+4915170651866">+49 1517 0651866</a><br><a href="mailto:issabogus5@gmail.com">issabogus5@gmail.com</a></p>
+    <p><a href="tel:+4915170651866">+49 1517 0651866</a><br><a href="mailto:info@bogus-consulting.de">info@bogus-consulting.de</a></p>
   </div>
 </div>
 '''
@@ -67,7 +67,7 @@ FOOTER = '''<footer class="footer">
       </nav>
       <div class="footer__col">
         <p class="footer__head">Kontakt</p>
-        <a href="mailto:issabogus5@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>issabogus5@gmail.com</a>
+        <a href="mailto:info@bogus-consulting.de"><svg aria-hidden="true"><use href="#i-mail"/></svg>info@bogus-consulting.de</a>
         <a href="tel:+4915170651866"><svg aria-hidden="true"><use href="#i-phone"/></svg>+49 1517 0651866</a>
         <a href="index.html#kontakt">Kostenloses Erstgespräch</a>
       </div>
@@ -99,7 +99,7 @@ def legal(fname, title, desc, body):
 legal('impressum.html', 'Impressum', 'Impressum von BogusConsulting, Mönchengladbach.', '''      <h2>Angaben gemäß § 5 DDG</h2>
       <p>Issa Bogus<br>BogusConsulting (Einzelunternehmen)<br>Ritterstr. 148<br>41238 Mönchengladbach</p>
       <h2>Kontakt</h2>
-      <p>Telefon: <a href="tel:+4915170651866">+49 1517 0651866</a><br>E-Mail: <a href="mailto:issabogus5@gmail.com">issabogus5@gmail.com</a></p>
+      <p>Telefon: <a href="tel:+4915170651866">+49 1517 0651866</a><br>E-Mail: <a href="mailto:info@bogus-consulting.de">info@bogus-consulting.de</a></p>
       <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
       <p>Issa Bogus, Anschrift wie oben</p>
       <h2>Verbraucherstreitbeilegung</h2>
@@ -108,7 +108,7 @@ legal('impressum.html', 'Impressum', 'Impressum von BogusConsulting, Mönchengla
       <p>Icons: Lucide (ISC-Lizenz) und Simple Icons (CC0).</p>''')
 
 legal('datenschutz.html', 'Datenschutz', 'Datenschutzerklärung von BogusConsulting.', '''      <h2>Verantwortlicher</h2>
-      <p>Issa Bogus, BogusConsulting, Ritterstr. 148, 41238 Mönchengladbach<br>E-Mail: <a href="mailto:issabogus5@gmail.com">issabogus5@gmail.com</a>, Telefon: <a href="tel:+4915170651866">+49 1517 0651866</a></p>
+      <p>Issa Bogus, BogusConsulting, Ritterstr. 148, 41238 Mönchengladbach<br>E-Mail: <a href="mailto:info@bogus-consulting.de">info@bogus-consulting.de</a>, Telefon: <a href="tel:+4915170651866">+49 1517 0651866</a></p>
       <h2>Hosting</h2>
       <p>Diese Website wird bei Vercel Inc. gehostet. Beim Aufruf der Website verarbeitet der Hoster technisch notwendige Daten (zum Beispiel IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite, Browsertyp) in Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im sicheren und stabilen Betrieb der Website.</p>
       <h2>Keine Cookies, kein Tracking</h2>
