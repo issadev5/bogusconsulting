@@ -1,6 +1,6 @@
-# Erzeugt Impressum, Datenschutz und 404 im gemeinsamen Layout (Navigation + Footer wie auf der Startseite).
+# Erzeugt Impressum, Datenschutz, AGB (aus content/agb.md) und 404 im gemeinsamen Layout (Navigation + Footer wie auf der Startseite).
 # Aufruf: python3 tools/build-pages.py && node tools/build-html.js
-import pathlib
+import pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 
 def head(title, desc):
@@ -74,7 +74,7 @@ FOOTER = '''<footer class="footer">
     </div>
     <div class="footer__bottom">
       <p>© 2026 BogusConsulting. Alle Rechte vorbehalten.</p>
-      <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+      <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></nav>
     </div>
   </div>
 </footer>
@@ -100,8 +100,6 @@ legal('impressum.html', 'Impressum', 'Impressum von BogusConsulting, Mönchengla
       <p>Issa Bogus<br>BogusConsulting (Einzelunternehmen)<br>Ritterstr. 148<br>41238 Mönchengladbach</p>
       <h2>Kontakt</h2>
       <p>Telefon: <a href="tel:+4915170651866">+49 1517 0651866</a><br>E-Mail: <a href="mailto:issabogus5@gmail.com">issabogus5@gmail.com</a></p>
-      <h2>Umsatzsteuer</h2>
-      <p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
       <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
       <p>Issa Bogus, Anschrift wie oben</p>
       <h2>Verbraucherstreitbeilegung</h2>
@@ -128,6 +126,36 @@ legal('datenschutz.html', 'Datenschutz', 'Datenschutzerklärung von BogusConsult
         <li>Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
         <li>Beschwerde bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO), zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen</li>
       </ul>''')
+
+import html as _html
+def md_to_html(md):
+    def inline(t):
+        t = _html.escape(t, quote=False)
+        return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+    out, para, items = [], [], []
+    def flush():
+        if para:
+            out.append('      <p>' + inline(' '.join(para)) + '</p>'); para.clear()
+        if items:
+            out.append('      <ul>\n' + '\n'.join('        <li>' + inline(i) + '</li>' for i in items) + '\n      </ul>'); items.clear()
+    for line in md.splitlines():
+        t = line.strip()
+        if not t:
+            flush(); continue
+        if t.startswith('# '):
+            flush(); continue  # Seitentitel kommt aus legal()
+        if t.startswith('## '):
+            flush(); out.append('      <h2>' + inline(t[3:]) + '</h2>'); continue
+        if t.startswith(('- ', '* ')):
+            if para: flush()
+            items.append(t[2:]); continue
+        if items: flush()
+        para.append(t)
+    flush()
+    return '\n'.join(out)
+
+legal('agb.html', 'Allgemeine Geschäftsbedingungen', 'Allgemeine Geschäftsbedingungen (AGB) von BogusConsulting.',
+      md_to_html((root / 'content' / 'agb.md').read_text(encoding='utf-8')))
 
 notfound = head('Seite nicht gefunden', 'Diese Seite gibt es nicht.') + '<body>\n' + NAV + '''<main id="main" class="notfound">
   <div>

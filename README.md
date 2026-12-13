@@ -1,12 +1,12 @@
 # BogusConsulting – Website
 
 Statische Website (HTML, CSS, JavaScript) – kein Build-Schritt für das Hosting nötig. Dazu kommt eine Vercel-Funktion, die Anfragen aus dem Formular per E-Mail zustellt.
-Positionierung: Agentur für Handwerk, Bau und Industrie – „Qualifizierte Fachkräfte und lukrative Aufträge aus Ihrer Region.“ Drei Säulen: neue Aufträge, Fachkräfte, digitale Abläufe. Unterschied zur klassischen Agentur: eigenes KI-System („Signal-System“). Module für Mitarbeitergewinnung, Neukundengewinnung, Websites & digitale Abläufe sowie Social Media. Farben: Weiß, Schwarz und Dunkelblau.
+Positionierung: Agentur für Handwerk, Bau und Industrie – „Qualifizierte Fachkräfte und lukrative Aufträge aus Ihrer Region.“ Drei Säulen: neue Aufträge, Fachkräfte, digitale Abläufe. KI wird nur kurz erwähnt (Abschnitt „So funktioniert’s“), ohne die Systeme zu erklären – im Vordergrund stehen die Ergebnisse. Module für Mitarbeitergewinnung, Neukundengewinnung, Websites & digitale Abläufe sowie Social Media. Farben: Weiß, Schwarz und Dunkelblau.
 Animationen mit GSAP (ScrollTrigger, SplitText, ScrollSmoother).
 
 ## Struktur
-- `index.html` – Startseite (Hero mit drei Nutzenpunkten und Posteingang-Animation, Branchen, Probleme, Module als Kartenstapel, KI-System in vier Schritten, Vergleichstabelle, Ablauf, Anfrage-Funnel, FAQ)
-- `impressum.html`, `datenschutz.html`, `404.html` – Unterseiten
+- `index.html` – Startseite (Hero mit drei Nutzenpunkten und Posteingang-Animation, Branchen, Probleme, Module als Kartenstapel, Vorgehen in vier Phasen, Vergleichstabelle, Ablauf, Anfrage-Funnel, FAQ)
+- `impressum.html`, `datenschutz.html`, `agb.html`, `404.html` – Unterseiten (erzeugt mit `python3 tools/build-pages.py`; die AGB stammen aus `content/agb.md`)
 - `assets/css/main.css` – Design-System (Weiß, Schwarz und Dunkelblau, Schrift Geist, Balken + blauer Signal-Punkt als Markenelemente)
 - `assets/js/main.js` – Interaktionen und GSAP-Animationen
 - `api/contact.js` – Vercel-Funktion: prüft Anfragen aus dem Funnel und schickt sie per E-Mail (Paket `nodemailer`, siehe `package.json`)
@@ -40,6 +40,6 @@ Die Skripte in `tools/` brauchen Node.js und diese npm-Pakete in einem Ordner: `
 
 ## Vor dem offiziellen Launch
 - In allen HTML-Dateien `<meta name="robots" content="noindex, nofollow">` entfernen.
-- Impressum und Datenschutz prüfen (ab 01.01.2027 entfällt der Hinweis auf § 19 UStG).
+- Impressum, Datenschutz und AGB rechtlich prüfen lassen.
 - Anfrageformular einrichten (siehe oben) und einmal testen.
 - Vorschaubild für Link-Vorschauen (`assets/img/og.png`) stammt aus `tools/og.html` (Sprite einbetten, im Browser mit 1200×630 abfotografieren).

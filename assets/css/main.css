@@ -75,6 +75,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .skip { position: fixed; left: 16px; top: -80px; z-index: 300; background: var(--navy); color: var(--white); padding: 12px 18px; border-radius: 999px; font-weight: 600; }
 .skip:focus { top: 16px; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.nowrap { white-space: nowrap; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
 
 /* ---------- Typografie ---------- */
@@ -167,10 +168,9 @@ svg { width: 1em; height: 1em; flex: none; }
 .hero__points b { font-weight: 600; color: var(--ink); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Signal-Punkt aus dem Logo: pulsiert in Labels und im Posteingang */
-.pill__dot, .feed__dot { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
-.pill__dot { margin-right: 10px; }
-.pill__dot::after, .feed__dot::after {
+/* Signal-Punkt aus dem Logo: pulsiert im Posteingang */
+.feed__dot { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.feed__dot::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--blue);
   animation: ping 2.6s var(--ease-out) infinite;
 }
@@ -310,18 +310,10 @@ svg { width: 1em; height: 1em; flex: none; }
 .phase__no { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); font-size: clamp(110px, 12vw, 180px); font-weight: 400; letter-spacing: -0.06em; line-height: 1; color: #c5cfdd; transition: color 0.4s; }
 .phase.is-active .phase__no { color: var(--navy); }
 .phase__tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 12px; font-weight: 500; color: var(--text); }
-.phase__tag svg { font-size: 13px; }
 .phase.is-active .phase__tag { background: var(--navy); color: var(--white); border-color: var(--navy); }
 .phase__title { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
 .phase__text { font-size: 15px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.6s var(--ease-out), opacity 0.4s var(--ease-out); }
 .phase.is-active .phase__text { max-height: 8em; opacity: 1; }
-.ki-trust {
-  display: flex; align-items: center; gap: 16px; max-width: 880px; margin: 28px auto 0; padding: 18px 24px 18px 18px;
-  border-radius: var(--r-lg); background: var(--blue-tint); border: 1px solid #d6e1f5;
-}
-.ki-trust__icon { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--navy); color: var(--white); font-size: 21px; }
-.ki-trust p { font-size: 15.5px; }
-.ki-trust b { font-weight: 600; color: var(--ink); }
 
 /* ================= VERGLEICH ================= */
 .compare {
@@ -462,7 +454,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .legal h2 { font-size: 21px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); margin: 36px 0 10px; }
 .legal p, .legal li { margin-bottom: 10px; }
 .legal ul { list-style: disc; padding-left: 1.2em; }
-.legal a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.legal a:not(.btn) { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 .legal__back { margin-top: 48px; }
 .notfound { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 140px var(--gutter) 80px; }
 .notfound .display { margin: 24px 0 18px; }
