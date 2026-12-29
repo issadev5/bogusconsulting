@@ -19,8 +19,9 @@ Repository in Vercel importieren → Framework „Other“ → kein Build-Befehl
 Jeder Push auf `main` wird danach automatisch veröffentlicht.
 
 ## Kunden-Login
-Der Knopf „Login“ führt auf `/login`. Die Weiterleitung zum Kundenportal steht in `vercel.json` unter `redirects`.
-Zieht das Portal um, nur dort die Adresse ändern.
+Der Knopf „Login“ führt über `/login` auf `/app/`. Unter `/app/` reicht `vercel.json` (`rewrites`) alles an das Kundenportal weiter.
+Zieht das Portal um, nur dort die Adresse ändern. Auf dieser Website keine fremden Skripte (Pixel, Tracking) einbauen: Sie hätten
+Zugriff auf angemeldete Portal-Sitzungen.
 
 ## Anfrageformular einrichten
 Das Formular schickt Anfragen an `/api/contact`. Die Funktion sendet sie per SMTP an das eigene Postfach. Damit das klappt, einmalig:

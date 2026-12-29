@@ -3,13 +3,28 @@
   "redirects": [
     {
       "source": "/login",
-      "destination": "https://anfragen-portal.vercel.app/",
+      "destination": "/app/",
       "permanent": false
+    },
+    {
+      "source": "/app",
+      "destination": "/app/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/app/",
+      "destination": "https://anfragen-portal.vercel.app/"
+    },
+    {
+      "source": "/app/:path((?!a/|webhook/).+)",
+      "destination": "https://anfragen-portal.vercel.app/:path"
     }
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!app/).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
