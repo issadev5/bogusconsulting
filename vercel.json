@@ -1,5 +1,12 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/login",
+      "destination": "https://anfragen-portal.vercel.app/",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -18,6 +18,10 @@ Animationen mit GSAP (ScrollTrigger, SplitText, ScrollSmoother).
 Repository in Vercel importieren → Framework „Other“ → kein Build-Befehl → Deploy.
 Jeder Push auf `main` wird danach automatisch veröffentlicht.
 
+## Kunden-Login
+Der Knopf „Login“ führt auf `/login`. Die Weiterleitung zum Kundenportal steht in `vercel.json` unter `redirects`.
+Zieht das Portal um, nur dort die Adresse ändern.
+
 ## Anfrageformular einrichten
 Das Formular schickt Anfragen an `/api/contact`. Die Funktion sendet sie per SMTP an das eigene Postfach. Damit das klappt, einmalig:
 1. Im Google-Konto die Bestätigung in zwei Schritten aktivieren und unter https://myaccount.google.com/apppasswords ein App-Passwort erstellen (Name z. B. „BogusConsulting Website“).
