@@ -32,6 +32,7 @@ NAV = '''<!--ICON-SPRITE-->
     <a href="index.html#vergleich">Warum wir</a>
     <a href="index.html#faq">FAQ</a>
   </nav>
+  <a class="btn btn--soft btn--sm nav__login" href="/login">Login</a>
   <a class="btn btn--dark btn--sm nav__cta" href="index.html#kontakt">Erstgespräch vereinbaren</a>
   <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen">
     <span class="nav__toggle-lines" aria-hidden="true"><i></i><i></i></span>
@@ -46,6 +47,7 @@ NAV = '''<!--ICON-SPRITE-->
   </nav>
   <div class="menu__foot">
     <a class="btn btn--dark" href="index.html#kontakt">Kostenloses Erstgespräch</a>
+    <a class="btn btn--soft" href="/login">Kunden-Login</a>
     <p><a href="tel:+4915170651866">+49 1517 0651866</a><br><a href="mailto:info@bogus-consulting.de">info@bogus-consulting.de</a></p>
   </div>
 </div>
