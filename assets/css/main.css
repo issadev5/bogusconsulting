@@ -499,6 +499,7 @@ svg { width: 1em; height: 1em; flex: none; }
   .ctable td.ctable__us::after { color: var(--white); font-weight: 500; }
 }
 @media (max-width: 560px) {
+  .nav__login { display: none; }
   .nav { height: 62px; top: 10px; width: calc(100% - 20px); padding-left: 20px; }
   .logo { height: 22px; }
   .hero { padding-top: 120px; }
