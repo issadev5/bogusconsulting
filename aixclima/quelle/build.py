@@ -11,6 +11,11 @@ SPRITE = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true
 def v(p): return f"/assets/{p}?v=" + hashlib.md5((OUT / "assets" / p).read_bytes()).hexdigest()[:8]
 NAV = [("/klimaanlagen/", "Klimaanlagen"), ("/service/", "Leistungen"), ("/galerie/", "Referenzen"), ("/ueber-uns/", "Über uns"), ("/faqs-haeufige-kundenfragen/", "Fragen")]
 WA = "https://wa.me/491739225342"
+# Leiste ganz oben. Vor dem Livegang Zahl und Note mit dem Profil abgleichen (Stand 30.12.2026: 4,7 bei 12 Bewertungen)
+LOB = dict(note="4,7", anteil=94, zahl=12, wo="MyHammer", url="https://www.my-hammer.de/auftragnehmer/aix-clima-international-gmbh/bewertungen")
+def sterne(p=100): return f'<span class="sterne" style="--s:{p}%" aria-hidden="true"></span>'
+LEISTE = f"""<div class="leiste"><a href="{LOB['url']}" target="_blank" rel="noopener nofollow">{sterne(LOB['anteil'])}<span><b>{LOB['note']} von 5</b><i> bei {LOB['wo']}, {LOB['zahl']} Bewertungen</i></span></a><span>Über 350 Kunden</span><span class="ab-m">Beratung bei Ihnen vor Ort kostenlos</span><a class="ab-l rechts" href="tel:{MOB_L}">Notfall: {MOB}</a></div>"""
+LADER = '<div class="lader" aria-hidden="true"><div><svg viewBox="0 0 526 138"><use href="#logo"/></svg><svg class="kalt" viewBox="0 0 526 138"><use href="#logo"/></svg></div></div>'
 
 FIRMA = {"@type": "HVACBusiness", "@id": BASIS + "/#firma", "name": "Aix Clima International", "url": BASIS + "/", "logo": BASIS + "/assets/img/logo.svg", "image": BASIS + "/assets/img/vorschau.jpg",
   "telephone": TEL_L, "email": MAIL, "address": {"@type": "PostalAddress", "streetAddress": STR, "postalCode": PLZ, "addressLocality": ORT, "addressRegion": "NRW", "addressCountry": "DE"},
@@ -39,12 +44,15 @@ def seite(url, titel, desc, inhalt, ld=(), klasse="", kopf="", skripte=""):
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 {kopf}<link rel="stylesheet" href="{v('css/stil.css')}">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(r){{r.add('js');try{{if(sessionStorage.wechsel){{r.add('wechsel');sessionStorage.removeItem('wechsel')}}}}catch(e){{}}}})(document.documentElement.classList)</script>
+<script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
 <script type="application/ld+json">{graph}</script>
 </head>
 <body class="{klasse}">
 {SPRITE}
+{LADER}
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+{LEISTE}
 <header class="kopf" data-ton="{'hell' if klasse == 'start' else 'dunkel'}">
 <a class="kopf-logo" href="/" aria-label="Aix Clima International, Startseite">{logo()}</a>
 <nav class="kopf-nav" id="menue" aria-label="Hauptmenü">{nav}<div class="menue-kontakt"><a href="tel:{TEL_L}">{TEL}</a><a href="mailto:{MAIL}">{MAIL}</a><span>{STR}, {PLZ} {ORT}</span></div></nav>
@@ -89,7 +97,7 @@ def formular():
 </form>"""
 def kontakt_band(h="Zu warm bei Ihnen?", p="Schreiben Sie uns kurz oder rufen Sie an. Wir kommen vorbei und sehen uns alles an. In unserer Region ist das kostenlos und unverbindlich."):
     return f"""<section class="abend weit" data-ton="dunkel" id="kontakt">
-<div class="abend-bild">{bild('abend.webp', 'Eisberg im letzten Abendlicht', 2400, 1350)}</div>
+<div class="abend-bild"><picture><source media="(min-width:2700px)" srcset="/assets/img/abend-weit.webp" width="3840" height="960">{bild('abend.webp', 'Eisberg im letzten Abendlicht', 2400, 1350)}</picture></div>
 <div class="abend-innen"><h2 class="abend-kopf">{h}</h2><div class="abend-text"><p>{p}</p>
 <dl class="direkt"><div><dt>Telefon</dt><dd><a href="tel:{TEL_L}">{TEL}</a></dd></div><div><dt>Notfall und WhatsApp</dt><dd><a href="tel:{MOB_L}">{MOB}</a></dd></div><div><dt>E-Mail</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div><div><dt>Geöffnet</dt><dd>Mo bis Fr 7 bis 17 Uhr, Sa 7 bis 14 Uhr</dd></div></dl></div>{formular()}</div></section>"""
 
@@ -103,15 +111,22 @@ def karte():
     return f'<svg class="karte" viewBox="0 0 1200 900" role="img" aria-label="Karte des Einsatzgebiets: {", ".join(o[0] for o in ORTE)}">{K["pfade"]}{pts}</svg>'
 SCHOLLEN = "".join(f"""<a class="scholle s{i+1}" href="/{l['slug']}/">{bild(f'scholle-{i+1}.webp', '', 1400, 1015)}<span class="scholle-text"><strong>{l['name']}</strong><span>{l['kurz']}</span><em>Mehr zu {['Klimaanlagen', 'Kältetechnik', 'Lüftung', 'Wartung'][i]}</em></span></a>""" for i, l in enumerate(LEISTUNGEN))
 P0 = PRODUKTE[0]
+TEILE = "".join(f'<li style="--i:{i}"><img src="/assets/img/geraete/teil-{b}.webp" alt="{a}" width="1120" height="794" loading="lazy" decoding="async"><h3>{h}</h3><p>{t}</p></li>' for i, (b, a, h, t) in enumerate([
+  ("front", "Front mit Luftklappe", "Kein kalter Zug", "Die Klappe lenkt die kühle Luft über Sie hinweg. Es wird frisch, ohne dass es Ihnen in den Nacken bläst."),
+  ("filter", "Filter", "Saubere Luft", "Die Filter fangen Staub auf. In der Shorai Edge halten sie auch Feinstaub zurück."),
+  ("tauscher", "Wärmetauscher", "Kühlt und heizt", "Im Sommer holt das Gerät die Wärme aus dem Raum. Im Winter heizt es, auch bei minus 15 Grad draußen."),
+  ("luefter", "Lüfterwalze", "Leise und sparsam", "Der Lüfter dreht nur so schnell wie nötig. Die Shorai Edge schafft so A+++."),
+  ("wand", "Rückwand mit Steuerung", "Per App steuern", "Auf dem Heimweg einschalten, und zu Hause ist es schon kühl. Das geht bei allen Geräten mit WLAN.")]))
 start = f"""
 <section class="zimmer" data-ton="hell">
 <div class="szene" aria-hidden="true">
-<div class="aussen"><picture><source media="(max-aspect-ratio:4/5)" srcset="/assets/img/aussen-hoch.webp"><img src="/assets/img/aussen.webp" alt="" width="1100" height="1180" fetchpriority="high"></picture><canvas id="hitze"></canvas></div>
-<picture class="heiss"><source media="(max-aspect-ratio:4/5)" srcset="/assets/img/zimmer-heiss-hoch.webp" width="936" height="2025"><img src="/assets/img/zimmer-heiss.webp" alt="" width="2240" height="1260"></picture>
-<picture class="kuehl"><source media="(max-aspect-ratio:4/5)" srcset="/assets/img/zimmer-hoch.webp" width="936" height="2025"><img src="/assets/img/zimmer.webp" alt="" width="2240" height="1260" fetchpriority="low"></picture>
+<div class="aussen"><picture><source media="(max-aspect-ratio:1/1)" srcset="/assets/img/aussen-hoch.webp"><img src="/assets/img/aussen.webp" alt="" width="1100" height="1180" fetchpriority="high"></picture><canvas id="hitze"></canvas></div>
+<div class="heiss"><picture><source media="(max-aspect-ratio:1/1)" srcset="/assets/img/zimmer-heiss-hoch.webp" width="936" height="1890"><source media="(min-aspect-ratio:15/8)" srcset="/assets/img/zimmer-heiss-weit.webp" width="4320" height="1080"><img src="/assets/img/zimmer-heiss.webp" alt="" width="2240" height="1260"></picture><canvas class="mensch"></canvas></div>
+<div class="kuehl"><picture><source media="(max-aspect-ratio:1/1)" srcset="/assets/img/zimmer-hoch.webp" width="936" height="1890"><source media="(min-aspect-ratio:15/8)" srcset="/assets/img/zimmer-weit.webp" width="4320" height="1080"><img src="/assets/img/zimmer.webp" alt="" width="2240" height="1260" fetchpriority="low"></picture><canvas class="mensch"></canvas></div>
 <canvas id="brise"></canvas></div>
 <div class="zimmer-text"><h1><span class="gross">Draußen 34 Grad.<br>Drinnen schön kühl.</span> <span class="unter">Wir bauen Klimaanlagen in Aachen, Herzogenrath und Umgebung ein<i>. Für Wohnung, Büro und Betrieb</i>.</span></h1>
-<div class="reihe"><a class="knopf rot" href="#kontakt">Termin anfragen</a><a class="knopf tinte" href="tel:{TEL_L}">{TEL}</a></div></div>
+<div class="reihe"><a class="knopf rot" href="#kontakt">Termin anfragen</a><a class="knopf tinte" href="tel:{TEL_L}">{TEL}</a></div>
+<blockquote class="lob">{sterne()}<p>Ein Fachmann, wie er im Buche steht.</p><footer>Roland über unsere Wartung</footer></blockquote></div>
 <div class="schalter"><button type="button" role="switch" aria-checked="true" aria-labelledby="schalter-n"><i></i></button><span id="schalter-n">Klimaanlage</span><output>22 °C</output></div>
 </section>
 <section class="hallo" data-ton="hell" aria-labelledby="hallo-h">
@@ -125,6 +140,8 @@ start = f"""
 <div class="still-geraet">{bild('geraete/shorai-frei.webp', 'Schwarzes Wandgerät Toshiba Shorai Edge', 1458, 446)}<canvas id="luft" aria-hidden="true"></canvas></div>
 <div class="still-innen"><div class="still-text"><h2 id="still-h">So leise, dass Sie sie kaum hören.</h2><p>Im Leisebetrieb läuft die Shorai Edge von Toshiba mit 19 Dezibel. Das ist leiser als raschelndes Laub. Sie kühlt ohne Zugluft, braucht wenig Strom (A+++), und wir bauen sie Ihnen ein.</p><a class="knopf linie" href="/{P0['slug']}/">Shorai Edge ansehen</a></div>
 <ul class="pegel" aria-label="Lautstärke im Vergleich, Angaben von Toshiba"><li style="--p:19" class="an"><span>Shorai Edge im Leisebetrieb</span><b>19 dB(A)</b><svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg></li><li style="--p:20"><span>Blätterrauschen</span><b>20 dB(A)</b><svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg></li><li style="--p:30"><span>Leises Flüstern</span><b>30 dB(A)</b><svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg></li><li style="--p:40"><span>Vogelzwitschern</span><b>40 dB(A)</b><svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg></li></ul></div>
+<div class="darum"><div class="darum-kopf"><h2>Darum sind diese Geräte so gut.</h2><p>Wir bauen Klimaanlagen von Toshiba und Samsung ein. Das steckt drin, und das haben Sie davon.</p></div>
+<ul class="teile">{TEILE}</ul><p class="klein-text">Vereinfachte Darstellung, Angaben der Hersteller. Welches Gerät was kann, steht auf der jeweiligen Geräteseite.</p></div>
 <div class="weitere"><h3>Diese Geräte bauen wir auch ein</h3><ul>{''.join(f'<li><a href="/{p["slug"]}/"><strong>{p["name"]}</strong><span>{p["kurz"]}</span></a></li>' for p in PRODUKTE[1:])}</ul></div>
 </section>
 <section class="preise" data-ton="hell" aria-labelledby="preis-h"><div class="preise-bild">{bild("wand.webp", "", 1800, 1500)}</div><div class="preise-innen"><div class="preise-kopf"><h2 id="preis-h">Was kostet eine Klimaanlage?</h2><p>Das sind Schätzpreise aus unserer Erfahrung, damit Sie planen können. Den genauen Preis bekommen Sie nach dem Termin bei Ihnen.</p></div>
@@ -140,13 +157,16 @@ start = f"""
 <section class="faq" data-ton="hell" aria-labelledby="faq-h"><h2 id="faq-h">Häufige Fragen</h2><div>{fragen([FAQ[0], FAQ[1], FAQ[5], FAQ[6], FAQ[2]])}<a class="textlink" href="/faqs-haeufige-kundenfragen/">Alle Fragen und Antworten</a></div></section>
 {kontakt_band()}
 """
+WEIT = '<picture><source media="(min-aspect-ratio:15/8)" srcset="/assets/img/zimmer-titel-weit.webp" width="2880" height="720">'
+
+
 def kopfbild(h1, lead, b="wand", krume=None): 
     k = "".join(f'<a href="{u}">{n}</a>' for u, n in (krume or [("/", "Startseite")]))
-    return f'<header class="titel{" raum" if b == "zimmer-breit" else ""}" data-ton="{"hell" if b == "zimmer-breit" else "dunkel"}"><div class="titel-bild">{bild(b + ".webp", "", 2200, 1100, lazy=False)}</div><div class="titel-text"><nav class="krumen" aria-label="Sie sind hier">{k}</nav><h1>{h1}</h1><p>{lead}</p></div></header>'
+    return f'<header class="titel{" raum" if b == "zimmer-breit" else ""}" data-ton="{"hell" if b == "zimmer-breit" else "dunkel"}"><div class="titel-bild">{WEIT if b == "zimmer-breit" else ""}{bild(b + ".webp", "", 2200, 1100, lazy=False)}{"</picture>" if b == "zimmer-breit" else ""}</div><div class="titel-text"><nav class="krumen" aria-label="Sie sind hier">{k}</nav><h1>{h1}</h1><p>{lead}</p></div></header>'
 
 def bauen():
     seite("/", "Klimaanlagen Aachen & Herzogenrath | Aix Clima International", "Klimaanlage für Wohnung, Büro oder Betrieb: Beratung vor Ort, Einbau in 1 bis 2 Tagen, Wartung ab 120 €. Aix Clima aus Herzogenrath, auch im Notfall da.", start, [faqld([FAQ[0], FAQ[1], FAQ[5], FAQ[6], FAQ[2]])], "start",
-      '<link rel="preload" as="image" href="/assets/img/zimmer-heiss.webp" fetchpriority="high" media="(min-aspect-ratio:4001/5000)"><link rel="preload" as="image" href="/assets/img/zimmer-heiss-hoch.webp" fetchpriority="high" media="(max-aspect-ratio:4/5)">\n',
+      '<link rel="preload" as="image" href="/assets/img/zimmer-heiss.webp" fetchpriority="high" media="(min-aspect-ratio:10001/10000) and (max-aspect-ratio:18749/10000)"><link rel="preload" as="image" href="/assets/img/zimmer-heiss-weit.webp" fetchpriority="high" media="(min-aspect-ratio:15/8)"><link rel="preload" as="image" href="/assets/img/zimmer-heiss-hoch.webp" fetchpriority="high" media="(max-aspect-ratio:1/1)">\n',
       f'<script src="/assets/vendor/SplitText.min.js" defer></script>')
     for i, l in enumerate(LEISTUNGEN):
         u = f"/{l['slug']}/"; fq = {0: [FAQ[0], FAQ[1], FAQ[5], FAQ[6]], 1: [], 2: [], 3: [FAQ[2], FAQ[3], FAQ[7]]}[i]

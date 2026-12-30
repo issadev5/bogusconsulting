@@ -23,7 +23,7 @@ d = ton(exr(ab(a.drau + '.exr'))[..., :3] * 1.0, 1.12, 1.05); D = Image.fromarra
 ys, xs = np.where(al[..., 0] > .5); x0, x1, y0, y1 = [int(v) for v in (xs.min(), xs.max(), ys.min(), ys.max())]; print('fenster', x0, y0, x1, y1, al.shape)
 W, h = x1 - x0 + 1, y1 - y0 + 1; m = int(W * .06); g = max(W + 2 * m, h + 2 * m); q = D.resize((int(g * D.width / D.height), g), Image.LANCZOS); cx = q.width // 2; q = q.crop((cx - (W + 2 * m) // 2, 0, cx - (W + 2 * m) // 2 + W + 2 * m, h + 2 * m)).filter(ImageFilter.GaussianBlur(float(W) / 420))
 hg = np.zeros((*al.shape[:2], 3), np.float32); oy, ox = max(0, y0 - m), max(0, x0 - m); qq = np.asarray(q, np.float32) / 255; hh = min(qq.shape[0], hg.shape[0] - oy); ww = min(qq.shape[1], hg.shape[1] - ox); hg[oy:oy + hh, ox:ox + ww] = qq[:hh, :ww]
-r = al.shape[1] / 260
+r = min(al.shape[1], al.shape[0] * 16 / 9) / 260
 korn = np.random.default_rng(1).normal(0, .0042, (*al.shape[:2], 1)).astype(np.float32)
 for n, x, st, fa in (('kuehl', kuehl, .34, f3(1, .93, .80)), ('heiss', heiss, .95, f3(1, .74, .36))):
     t = glut(ton2(x), al[..., 0], r, st, fa) + korn; y = t * (1 - al) + hg * al

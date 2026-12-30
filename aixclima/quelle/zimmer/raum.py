@@ -1,7 +1,7 @@
 """Kühles Zimmer, draußen Hitze. Drei Lichtdurchgänge als EXR (sonne, himmel, fuell), Fenster bleibt transparent."""
 import bpy, math, random, argparse, os
 from mathutils import Vector, noise
-P = argparse.ArgumentParser(); P.add_argument('--w', type=int, default=960); P.add_argument('--h', type=int, default=540); P.add_argument('--spp', type=int, default=24); P.add_argument('--out', default='out/raum'); P.add_argument('--hoch', action='store_true'); P.add_argument('--ohne', action='store_true'); P.add_argument('--nur', default='sonne,himmel,fuell'); a = P.parse_args()
+P = argparse.ArgumentParser(); P.add_argument('--w', type=int, default=960); P.add_argument('--h', type=int, default=540); P.add_argument('--spp', type=int, default=24); P.add_argument('--out', default='out/raum'); P.add_argument('--hoch', action='store_true'); P.add_argument('--ohne', action='store_true'); P.add_argument('--weit', action='store_true'); P.add_argument('--mensch', default=''); P.add_argument('--rand', default=''); P.add_argument('--nur', default='sonne,himmel,fuell'); a = P.parse_args()
 random.seed(3); bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; D = bpy.data
 def mat(n, c, r=.6, spec=.3, **k):
     m = D.materials.new(n); m.use_nodes = True; s = m.node_tree.nodes['Principled BSDF']; s.inputs['Base Color'].default_value = (*c, 1); s.inputs['Roughness'].default_value = r; s.inputs['Specular IOR Level'].default_value = spec
@@ -29,10 +29,11 @@ tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping');
 m2 = nt.nodes.new('ShaderNodeMapping'); m2.inputs['Scale'].default_value = (14, .9, 1); nt.links.new(tc.outputs['Object'], m2.inputs[0]); no = nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 3.2; no.inputs['Detail'].default_value = 9; no.inputs['Distortion'].default_value = .6; nt.links.new(m2.outputs[0], no.inputs[0])
 rm = nt.nodes.new('ShaderNodeMapRange'); rm.inputs[1].default_value = .3; rm.inputs[2].default_value = .7; rm.inputs[3].default_value = .72; rm.inputs[4].default_value = 1.14; nt.links.new(no.outputs[0], rm.inputs[0]); mu = nt.nodes.new('ShaderNodeVectorMath'); mu.operation = 'SCALE'; nt.links.new(br.outputs[0], mu.inputs[0]); nt.links.new(rm.outputs[0], mu.inputs['Scale']); nt.links.new(mu.outputs[0], s.inputs['Base Color'])
 bu = nt.nodes.new('ShaderNodeBump'); bu.inputs[0].default_value = .16; bu.inputs[1].default_value = .004; nt.links.new(no.outputs[0], bu.inputs['Height']); nt.links.new(bu.outputs[0], s.inputs['Normal'])
-Y = 2.0; T = .34; FX0, FX1, FZ = .55, 3.25, 2.78; HO = 7.5
-obj('boden', [(-6, -6, 0), (5, -6, 0), (5, Y + T, 0), (-6, Y + T, 0)], [(0, 1, 2, 3)], BOD)
-box(-6, FX0, Y, Y + T, 0, HO, WAND); box(FX1, 5, Y, Y + T, 0, HO, WAND); box(FX0, FX1, Y, Y + T, FZ, HO, WAND); box(-6.2, -6, -6, Y, 0, HO, WAND); box(4.7, 4.9, -6, Y, 0, HO, WAND)
-box(-6, FX0 - .004, Y - .018, Y, 0, .11, WEISS, .004); box(FX1 + .004, 4.7, Y - .018, Y, 0, .11, WEISS, .004)
+Y = 2.0; T = .34; FX0, FX1, FZ = (.48, 3.18, 2.21) if a.hoch else (.55, 3.25, 2.78); HO = 7.5
+LI, RE = (-14, 11) if a.weit else (-6, 4.7)  # Seitenwände, beim 4:1-Bild weit draußen
+obj('boden', [(LI, -6, 0), (RE + .3, -6, 0), (RE + .3, Y + T, 0), (LI, Y + T, 0)], [(0, 1, 2, 3)], BOD)
+box(LI, FX0, Y, Y + T, 0, HO, WAND); box(FX1, RE + .3, Y, Y + T, 0, HO, WAND); box(FX0, FX1, Y, Y + T, FZ, HO, WAND); box(LI - .2, LI, -6, Y, 0, HO, WAND); box(RE, RE + .2, -6, Y, 0, HO, WAND)
+box(LI, FX0 - .004, Y - .018, Y, 0, .11, WEISS, .004); box(FX1 + .004, RE, Y - .018, Y, 0, .11, WEISS, .004)
 # Fenstertür mit zwei Flügeln
 fy0, fy1 = Y + .16, Y + .235
 for x0, x1, z0, z1 in [(FX0, FX0 + .06, 0, FZ), (FX1 - .06, FX1, 0, FZ), (FX0 + .0605, FX1 - .0605, FZ - .06, FZ), (FX0 + .0605, FX1 - .0605, 0, .05)]: box(x0, x1, fy0, fy1, z0, z1, WEISS, .006)
@@ -41,7 +42,7 @@ for x0, x1 in [(FX0 + .061, mi - .001), (mi + .001, FX1 - .061)]:
     for q in [(x0, x0 + .065, .051, FZ - .061), (x1 - .065, x1, .051, FZ - .061), (x0 + .0655, x1 - .0655, .051, .17), (x0 + .0655, x1 - .0655, FZ - .13, FZ - .061)]: box(q[0], q[1], fy0 - .021, fy1 - .021, q[2], q[3], WEISS, .005)
 box(mi - .05, mi - .03, fy0 - .075, fy0 - .02, 1.02, 1.06, METALL, .004); box(mi - .15, mi - .03, fy0 - .085, fy0 - .068, 1.03, 1.052, METALL, .006)
 # Wandgerät
-gx, gz, gw, gh, gd = (1.02, 3.17, 1.0, .30, .215) if a.hoch else (-2.02, 2.63, .98, .30, .215)
+gx, gz, gw, gh, gd = (-.25, 2.13, .82, .26, .19) if a.hoch else (-2.02, 2.63, .98, .30, .215)
 g = box(gx - gw/2, gx + gw/2, Y - gd, Y - .012, gz, gz + gh, PLAST, .045, seg=8); box(gx - gw/2 + .02, gx + gw/2 - .02, Y - .02, Y, gz + .02, gz + gh - .02, WEISS)
 box(gx - gw/2 + .055, gx + gw/2 - .055, Y - gd + .014, Y - .06, gz - .006, gz + .03, DUNKEL, .008)
 fl = box(-(gw/2 - .06), gw/2 - .06, -.10, 0, -.006, .006, PLAST, .005); fl.location = (gx, Y - gd + .10, gz - .004); fl.rotation_euler[0] = math.radians(31)
@@ -59,10 +60,12 @@ def vorhang(x0, x1, falten, weh, seed, zt=2.98):
             yy = math.sin(q * 2 * math.pi + pp * t * 1.6) * auf * A; xx = math.sin(q * 4 * math.pi + pp) * .012 * (1 + t); b = weh * (t ** 1.8) * (.35 + .65 * math.sin(u * math.pi * .9 + .25)); n = noise.noise(Vector((u * 3.1, t * 2.2, seed)))
             v.append((x0 + (x1 - x0) * u * (1 + .10 * t) + xx + b * .55 + n * .05 * t, Y - .16 + yy - b + n * .06 * t, z + b * b * .22))
     f = [(k * (nx + 1) + i, k * (nx + 1) + i + 1, (k + 1) * (nx + 1) + i + 1, (k + 1) * (nx + 1) + i) for k in range(nz) for i in range(nx)]; obj('vorhang', v, f, LEIN, True)
-vorhang(-.02, .74, 8, .30, 5); vorhang(3.10, 3.98, 9, .05, 9)
+if a.hoch: vorhang(.27, .64, 6, .09, 5, 2.41)  # Handybild: niedrigeres Fenster, damit Gerät, Fenster und Sessel auch auf kurzen Bildschirmen zusammen zu sehen sind
+else: vorhang(-.02, .74, 8, .30, 5)
+vorhang(3.10, 3.98, 9, .05, 9)
 def rohr(p, q, r, m, n=20):
     p, q = Vector(p), Vector(q); d = (q - p); bpy.ops.mesh.primitive_cylinder_add(vertices=n, radius=r, depth=d.length, location=(p + q) / 2, rotation=d.to_track_quat('Z', 'Y').to_euler()); o = bpy.context.object; o.data.materials.append(m); bpy.ops.object.shade_smooth_by_angle(); return o
-rohr((-.18, Y - .16, 3.0), (4.15, Y - .16, 3.0), .013, METALL)
+SZ = 2.43 if a.hoch else 3.0; rohr((.21 if a.hoch else -.18, Y - .16, SZ), (4.15, Y - .16, SZ), .013, METALL)
 # Sessel
 STOFF, nt, s = mat('stoff', (.30, .43, .50), .96, .08, Sheen_Weight=.35); bump(nt, s, 300, .5, .003); KISSEN, nt, s = mat('kissen', (.80, .82, .80), .95, .05); bump(nt, s, 260, .5, .003)
 def polster(w, t, h, loc, rot, m, bev=.09, blaeh=.02):
@@ -72,9 +75,9 @@ teile = [polster(.70, .70, .17, (0, 0, .40), (math.radians(3), 0, 0), STOFF), po
 for x in (-1, 1):
     for y in (-1, 1): teile.append(rohr((x * .36, y * .30 + .02, .30), (x * .41, y * .36 + .02, 0), .017, HOLZ2))
 for o in teile: o.parent = S
-S.location = (2.42, .62, 0); S.rotation_euler[2] = math.radians(-33); S.scale = (1.08, 1.08, 1.08)
+S.location = (.82, .30, 0) if a.hoch else (2.25, .62, 0); S.rotation_euler[2] = math.radians(-33); S.scale = (1.08, 1.08, 1.08)
 # Beistelltisch mit Glas und Karaffe
-TX, TY, TZ = 1.36, .50, .50
+TX, TY, TZ = -5 if a.hoch else 1.17, .50, .50  # beim Handybild außerhalb, dort sitzt der Schalter
 bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=.235, depth=.022, location=(TX, TY, TZ - .011)); o = bpy.context.object; o.data.materials.append(WEISS); b = o.modifiers.new('b', 'BEVEL'); b.width = .005; b.segments = 3; bpy.ops.object.shade_smooth_by_angle(); rohr((TX, TY, 0), (TX, TY, TZ - .02), .014, METALL); bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=.14, depth=.012, location=(TX, TY, .006)); bpy.context.object.data.materials.append(METALL)
 GLAS, _, _ = mat('glas', (1, 1, 1), .0, .5, Transmission_Weight=1.0, IOR=1.47); WASSER, _, _ = mat('wasser', (.93, .98, 1), 0, .5, Transmission_Weight=1.0, IOR=1.33); EIS, nt, s = mat('eis', (.96, .99, 1), .08, .5, Transmission_Weight=.86, IOR=1.31)
 def dreh(prof, m, loc, n=48):
@@ -86,7 +89,7 @@ ka = (TX + .07, TY + .05, TZ + .001); dreh([(.0001, 0), (.052, 0), (.055, .02), 
 TEP, nt, s = mat('teppich', (.70, .75, .77), 1, .02); bump(nt, s, 90, 1, .02); o = box(.55, 3.75, -.75, 1.35, 0, .016, TEP, .006)
 # Pflanze in der Ecke
 BL, nt, s = mat('blatt', (.055, .13, .055), .42, .45); tr = nt.nodes.new('ShaderNodeBsdfTranslucent'); tr.inputs[0].default_value = (.20, .34, .08, 1); mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .28; ou = nt.nodes['Material Output']; nt.links.new(s.outputs[0], mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], ou.inputs[0]); STIEL, _, _ = mat('stiel', (.10, .16, .06), .6); TOPF, nt, s = mat('topf', (.70, .72, .71), .85, .2); bump(nt, s, 60, .3, .004)
-PX, PY = -.36, 1.42; dreh([(.0001, 0), (.13, 0), (.165, .31), (.152, .31), (.145, .28), (.0001, .28)], TOPF, (PX, PY, 0))
+PX, PY = -5 if a.hoch else -.36, 1.42; dreh([(.0001, 0), (.13, 0), (.165, .31), (.152, .31), (.145, .28), (.0001, .28)], TOPF, (PX, PY, 0))
 def blatt(l, b, bieg):
     v, f = [], []; n, m = 18, 8
     for i in range(n + 1):
@@ -98,6 +101,14 @@ def blatt(l, b, bieg):
 for i in range(15):
     an = i * 2.39996 + .3; h = .30 + .62 * (i / 14) + random.uniform(-.05, .06); ne = .24 - .14 * (i / 14); top = Vector((PX + math.cos(an) * ne, min(PY + math.sin(an) * ne, Y - .12), .28 + h)); c = D.curves.new('s', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = .0065; sp = c.splines.new('BEZIER'); sp.bezier_points.add(1); p0, p1 = sp.bezier_points; p0.co = (PX + math.cos(an) * .04, PY + math.sin(an) * .04, .26); p0.handle_left = p0.co; p0.handle_right = p0.co + Vector((0, 0, h * .55)); p1.co = top; p1.handle_left = top - Vector((math.cos(an) * ne * .6, math.sin(an) * ne * .6, h * .2)); p1.handle_right = top; co = D.objects.new('s', c); c.materials.append(STIEL); sc.collection.objects.link(co)
     bl = blatt(random.uniform(.27, .38), random.uniform(.075, .10), random.uniform(.35, .7)); bl.location = top; bl.rotation_euler = (math.radians(random.uniform(18, 48)), 0, an - math.pi / 2)
+if a.weit:  # links ein Sideboard, rechts eine Stehlampe, damit die langen Wände bewohnt wirken
+    EICHE, nt, s = mat('eiche', (.52, .37, .24), .5, .35); bump(nt, s, 5, .12, .003, sc3=(.6, 6, 9)); SX0, SX1 = -8.75, -6.95
+    box(SX0, SX1, Y - .46, Y - .03, .20, .74, EICHE, .008)
+    for i in range(3): q = SX0 + .03 + i * (SX1 - SX0 - .06) / 3; box(q + .006, q + (SX1 - SX0 - .06) / 3 - .006, Y - .474, Y - .455, .226, .714, EICHE, .006)
+    for x in (SX0 + .12, SX1 - .12):
+        for y in (Y - .40, Y - .10): rohr((x, y, .21), (x, y, 0), .016, DUNKEL)
+    dreh([(.0001, 0), (.06, 0), (.10, .10), (.085, .22), (.035, .30), (.042, .33), (.034, .33), (.028, .30), (.0001, .29)], TOPF, (SX0 + .36, Y - .25, .741)); dreh([(.0001, 0), (.07, 0), (.15, .075), (.142, .075), (.066, .008), (.0001, .008)], TOPF, (SX1 - .42, Y - .26, .741))
+    lx, ly = 5.15, Y - .55; rohr((lx, ly, .02), (lx, ly, 1.62), .011, METALL); dreh([(.0001, 0), (.15, 0), (.15, .018), (.0001, .02)], METALL, (lx, ly, 0)); dreh([(.21, 0), (.155, .30)], LEIN, (lx, ly, 1.44), 64)
 if a.ohne:
     for o in list(sc.collection.objects):
         if o.data and getattr(o.data, 'materials', None) and any(m and m.name in ('blatt', 'stiel', 'topf') for m in o.data.materials): o.hide_render = True
@@ -109,11 +120,22 @@ so = licht('sonne', 'SUN', 7, angle=.012); so.rotation_euler = Vector((.30, .86,
 hi = licht('himmel', 'AREA', 150, shape='RECTANGLE', size=2.9, size_y=2.9); hi.location = ((FX0 + FX1) / 2, Y + .9, 1.6); hi.rotation_euler = (math.radians(-90), 0, 0)
 fu = licht('fuell', 'AREA', 210, shape='RECTANGLE', size=7, size_y=5); fu.location = (-2.2, -4.6, 4.6); fu.rotation_euler = (math.radians(52), 0, math.radians(-12))
 c = D.cameras.new('c'); co = D.objects.new('c', c); sc.collection.objects.link(co); sc.camera = co
-if a.hoch: co.location = (1.12, -5.4, 1.32); c.sensor_fit = 'VERTICAL'; c.sensor_height = 36; c.lens = 44; c.shift_y = .155
+if a.hoch: co.location = (.46, -3.6, 1.32); c.sensor_fit = 'HORIZONTAL'; c.lens = 80; c.shift_y = .54
 else: co.location = (-.12, -4.75, 1.32); c.lens = 31.5; c.shift_y = .055
+if a.weit:  # gleiche Kamera und gleiche Höhe wie quer, nur mehr Wand: 1.467 Bildhöhen links, .755 rechts
+    k = (16 / 9) / 4; c.lens *= k; c.shift_y *= k; c.shift_x = -.089; fu.data.size = 15; fu.data.energy = 365; fu.location.x = -1.6; fu.rotation_euler[2] = math.radians(-3)
 co.rotation_euler = (math.radians(90), 0, 0)
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.samples = a.spp; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 14; cy.diffuse_bounces = 4; cy.transparent_max_bounces = 8; cy.sample_clamp_indirect = 6; cy.caustics_refractive = False; cy.caustics_reflective = False
 sc.render.film_transparent = True; cy.film_transparent_glass = True; cy.film_transparent_roughness = .1; w = D.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.5, .5, .5, 1); wn = w.node_tree; lp = wn.nodes.new('ShaderNodeLightPath'); mr = wn.nodes.new('ShaderNodeMapRange'); mr.inputs[3].default_value = .05; mr.inputs[4].default_value = 1.6; wn.links.new(lp.outputs['Is Transmission Ray'], mr.inputs[0]); wn.links.new(mr.outputs[0], wn.nodes['Background'].inputs[1]); cy.transmission_bounces = 14; sc.render.use_persistent_data = True; sc.render.resolution_x = a.w; sc.render.resolution_y = a.h; sc.render.image_settings.file_format = 'OPEN_EXR'; sc.render.image_settings.color_mode = 'RGBA'
-for n in a.nur.split(','):
-    for k, o in L.items(): o.hide_render = k != n
-    sc.render.filepath = os.path.abspath(f'{a.out}-{n}.exr'); bpy.ops.render.render(write_still=True)
+def durchgaenge(ziel):
+    for n in a.nur.split(','):
+        for k, o in L.items(): o.hide_render = k != n
+        sc.render.filepath = os.path.abspath(f'{ziel}-{n}.exr'); bpy.ops.render.render(write_still=True)
+if a.rand: sc.render.use_border = sc.render.use_crop_to_border = True; sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = [float(x) for x in a.rand.split(',')]
+if a.mensch:  # --mensch name=haltung oder name=0.35 (Stelle auf dem Weg von heiß nach kühl) oder name=a:b:anteil, mit --rand x0,x1,y0,y1 nur der Ausschnitt
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mensch as M
+    for o in list(sc.collection.objects):
+        if o.data and getattr(o.data, 'materials', None) and any(m and m.name == 'kissen' for m in o.data.materials): o.hide_render = True
+    for e in a.mensch.split(','):
+        n, q = e.split('='); q = q.split(':'); l = M.baue(M.misch(M.H[q[0]], M.H[q[1]], float(q[2])) if len(q) == 3 else M.H[q[0]] if q[0] in M.H else M.weg_pose(float(q[0])), S); durchgaenge(f'{a.out}-{n}'); M.weg(l)
+else: durchgaenge(a.out)

@@ -25,5 +25,5 @@ if w('unten') and os.path.exists(f'{R}/final/under_c.png'): save(grade(rd(f'{R}/
 for i in range(1,7):
     if w('schollen') and os.path.exists(f'{R}/assets/floe{i}.png'):
         a=rd(f'{R}/assets/floe{i}.png'); c=a[...,:3]; l=c.max(-1,keepdims=True); up=np.clip((l-.45)/.3,0,1); c=c*(1+.24*up); c=c+(np.clip(c,0,1)*np.array([.97,1.0,1.025])-c)*up; save(np.dstack([np.clip(c,0,1),a[...,3]]),f'{Z}/scholle-{i}.webp',q=84,alpha_quality=88)
-for n,q in (('dusk','abend'),('pano','pano'),('wall','wand')):
+for n,q in (('dusk','abend'),('duskw','abend-weit'),('pano','pano'),('wall','wand')):
     if w(q) and os.path.exists(f'{R}/final/{n}.png'): save(grade(rd(f'{R}/final/{n}.png')[...,:3],1.10,1.18,1.03),f'{Z}/{q}.webp',q=82)

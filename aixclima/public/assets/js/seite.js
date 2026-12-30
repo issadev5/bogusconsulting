@@ -5,6 +5,24 @@
   const root = document.documentElement, kopf = $('.kopf');
   gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
 
+  /* Logo beim Laden: kurz stehen lassen, dann weich nach oben öffnen. Beim Klick auf eine Seite kommt es wieder. */
+  const lader = $('.lader'), t0 = performance.now(); let offen; const sichtbarAb = new Promise(r => { offen = r; });
+  if (lader) {
+    const auf = () => { lader.classList.add('auf'); root.classList.remove('wechsel'); offen(); };
+    if (ruhig) { lader.style.display = 'none'; offen(); }
+    else {
+      const bild1 = performance.getEntriesByName('first-contentful-paint')[0], mind = Math.max(0, (bild1 ? bild1.startTime : t0) + (root.classList.contains('wechsel') || (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward' ? 480 : 1000) - t0), h = $('main img[fetchpriority=high], .heiss img');
+      Promise.race([Promise.all([new Promise(r => setTimeout(r, mind)), h && h.decode ? h.decode().catch(() => {}) : 0]), new Promise(r => setTimeout(r, 2600))]).then(auf);
+      addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download') || a.origin !== location.origin || !/\/$/.test(a.pathname)) return;
+        if (a.pathname === location.pathname && (a.hash || a.href === location.href)) { if (!a.hash) { e.preventDefault(); menue(false); scrollTo({ top: 0, behavior: 'smooth' }); } return; }
+        e.preventDefault(); lader.classList.remove('auf'); lader.classList.add('unten'); void lader.offsetWidth; lader.classList.remove('unten'); lader.classList.add('zu');
+        try { sessionStorage.wechsel = 1; } catch (x) { /* ohne Speicher startet das Logo einfach neu */ } setTimeout(() => { location.href = a.href; }, 470);
+      });
+      addEventListener('pageshow', e => { if (e.persisted) { try { sessionStorage.removeItem('wechsel'); } catch (x) { /* nichts zu tun */ } menue(false); lader.classList.remove('zu', 'unten'); lader.classList.add('auf'); } });
+    }
+  } else offen();
+
   /* Menü */
   const burger = $('.burger');
   const menue = auf => { root.classList.toggle('offen', auf); burger.setAttribute('aria-expanded', auf); document.body.style.overflow = auf ? 'hidden' : ''; };
@@ -13,9 +31,9 @@
   matchMedia('(min-width:941px)').addEventListener('change', () => menue(false));
 
   /* Kopfzeile: Farbe nach Abschnitt, verschwindet beim Runterscrollen */
-  let alt = 0; const daumen = $('.daumen'), auftakt = $('.zimmer');
+  let alt = 0; const daumen = $('.daumen'), auftakt = $('.zimmer'), leiste = $('.leiste');
   function kopfzeile() {
-    const y = scrollY, vh = innerHeight; let ton = 'hell';
+    const y = scrollY, vh = innerHeight; let ton = 'hell'; kopf.style.setProperty('--kt', Math.max(0, leiste.offsetHeight - Math.max(0, y)) + 'px');
     for (const s of $$('main [data-ton]')) { const r = s.getBoundingClientRect(); if (r.top <= 46 && r.bottom > 46) ton = s.dataset.ton; }
     if ($('.abend') && $('.abend').getBoundingClientRect().top <= -vh * .2) ton = 'dunkel'; if ($('.fuss').getBoundingClientRect().top <= 46) ton = 'dunkel';
     kopf.dataset.ton = ton;
@@ -36,15 +54,26 @@
 
   /* ---------- Zimmer: draußen flimmert die Hitze, drinnen wird es kühl ---------- */
   if (auftakt) {
-    const still = ruhig || /[?&]still/.test(location.search), kuehl = $('.kuehl'), knopf = $('.schalter button'), zahl = $('.schalter output'), hoch = matchMedia('(max-aspect-ratio:4/5)');
+    const still = ruhig || /[?&]still/.test(location.search), kuehl = $('.kuehl'), knopf = $('.schalter button'), zahl = $('.schalter output'), hoch = matchMedia('(max-aspect-ratio:1/1)'), weit = matchMedia('(min-aspect-ratio:15/8)');
     const z = { r: 150, t: 22, wind: 0 }; let an = true, sichtbar = true, lauf = null;
+    /* Figur im Sessel. Haltung als eine Zahl: 0 bis 3 Stirn wischen, 3 bis 17 zurücklehnen, 17 bis 18 durchatmen */
+    const FIG = { n: 19, sp: 5, aus: 3, an: 17 }, fig = { p: FIG.an, alt: -1, da: false }; let figLauf = null; const flaechen = ['heiss', 'kuehl'].map(k => ({ k, c: $('.' + k + ' .mensch'), b: null }));
+    const figLaden = () => Promise.all(flaechen.map(f => { const b = new Image(); b.fetchPriority = 'low'; b.src = `/assets/img/mensch-${f.k}${hoch.matches ? '-hoch' : ''}.webp`; return b.decode().then(() => { f.b = b; f.w = b.width / FIG.sp; f.h = b.height / Math.ceil(FIG.n / FIG.sp); f.c.width = f.w; f.c.height = f.h; }); })).then(() => { fig.da = true; fig.alt = -1; figZeig(); flaechen.forEach(f => f.c.classList.add('da')); });
+    const figZeig = () => { if (!fig.da || Math.abs(fig.p - fig.alt) < .004) return; fig.alt = fig.p; const i = Math.min(FIG.n - 1, Math.floor(fig.p)), q = fig.p - i;
+      for (const f of flaechen) { const x = f.c.getContext('2d'), mal = (j, a) => { x.globalAlpha = a; x.drawImage(f.b, (j % FIG.sp) * f.w, Math.floor(j / FIG.sp) * f.h, f.w, f.h, 0, 0, f.w, f.h); }; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, f.w, f.h); x.globalCompositeOperation = 'lighter'; mal(i, 1 - q); if (q > .001 && i + 1 < FIG.n) mal(i + 1, q); } };
+    const figRuhe = () => { if (figLauf) figLauf.kill(); if (still) { fig.p = an ? FIG.an : FIG.aus; figZeig(); return; }
+      figLauf = an ? gsap.timeline({ repeat: -1, yoyo: true, onUpdate: figZeig }).to(fig, { p: FIG.an + 1, duration: 2.6, ease: 'sine.inOut' })
+        : gsap.timeline({ repeat: -1, repeatDelay: .5, onUpdate: figZeig }).to(fig, { p: 0, duration: .62, ease: 'power2.inOut' }).to(fig, { p: FIG.aus, duration: .75, ease: 'power1.inOut' }, '+=.14').to(fig, { p: .4, duration: .5, ease: 'power2.inOut' }).to(fig, { p: FIG.aus, duration: .9, ease: 'power2.inOut' }); };
+    const figWechsel = dauer => { if (figLauf) figLauf.kill(); if (still) { figRuhe(); return; } figLauf = gsap.timeline({ onUpdate: figZeig, onComplete: figRuhe }); if (an && fig.p < FIG.aus) figLauf.to(fig, { p: FIG.aus, duration: dauer * .3, ease: 'power2.inOut' }, 0);
+      figLauf.to(fig, { p: an ? FIG.an : FIG.aus, duration: an ? 1.9 : 1.2, ease: 'power2.inOut' }, an ? dauer * .32 : dauer * .12); };
+    const figFertig = (navigator.connection && navigator.connection.saveData ? Promise.reject() : figLaden()).catch(() => {}); hoch.addEventListener('change', () => { figLaden().catch(() => {}); });
     const zeig = () => { kuehl.classList.toggle('ganz', z.r >= 149.5); kuehl.style.visibility = z.r <= .5 ? 'hidden' : ''; kuehl.style.setProperty('--r', z.r + '%'); zahl.textContent = Math.round(z.t) + ' °C'; };
-    const schalte = (neu, dauer) => { an = neu; knopf.setAttribute('aria-checked', an); if (lauf) lauf.kill(); if (still) { Object.assign(z, { r: an ? 150 : 0, t: an ? 22 : 34 }); zeig(); return; }
+    const schalte = (neu, dauer) => { an = neu; knopf.setAttribute('aria-checked', an); if (lauf) lauf.kill(); figWechsel(dauer); if (still) { Object.assign(z, { r: an ? 150 : 0, t: an ? 22 : 34 }); zeig(); return; }
       lauf = gsap.timeline({ onUpdate: zeig, onComplete: zeig }).to(z, { r: an ? 150 : 0, duration: dauer, ease: an ? 'power1.inOut' : 'power2.inOut' }, 0).to(z, { t: an ? 22 : 34, duration: dauer * .9, ease: 'power1.out' }, 0).to(z, { wind: an ? 1 : 0, duration: an ? .9 : .5, ease: 'power1.out' }, 0); };
     knopf.addEventListener('click', () => schalte(!an, an ? 1.9 : 2.3)); requestAnimationFrame(() => auftakt.classList.add('bereit'));
     /* Beim Laden ist es heiß, dann springt die Anlage an */
-    if (!still) { if (scrollY < innerHeight * .4) { Object.assign(z, { r: 0, t: 34 }); knopf.setAttribute('aria-checked', false); zeig(); const los = () => gsap.delayedCall(.9, () => { if (!lauf) schalte(true, 3); }); const h = $('.heiss img'); (h.decode ? h.decode().catch(() => {}) : Promise.resolve()).then(los); } else z.wind = 1; }
-    ScrollTrigger.create({ trigger: auftakt, start: 'top bottom', end: 'bottom top', onToggle: s => { sichtbar = s.isActive; } });
+    if (!still) { if (scrollY < innerHeight * .4) { Object.assign(z, { r: 0, t: 34 }); knopf.setAttribute('aria-checked', false); zeig(); an = false; fig.p = FIG.aus; figRuhe(); const los = () => gsap.delayedCall(1.7, () => { if (!lauf) schalte(true, 3); }); const h = $('.heiss img'); Promise.all([sichtbarAb, h.decode ? h.decode().catch(() => {}) : 0, Promise.race([figFertig, new Promise(r => setTimeout(r, 2500))])]).then(los); } else { z.wind = 1; figRuhe(); } } else figRuhe();
+    ScrollTrigger.create({ trigger: auftakt, start: 'top bottom', end: 'bottom top', onToggle: s => { sichtbar = s.isActive; if (figLauf) figLauf.paused(!sichtbar); } });
 
     /* Hitzeflimmern im Fenster, nur mit echter Grafikkarte */
     const flimmern = () => {
@@ -67,11 +96,11 @@
     /* Kühle Luft strömt aus dem Gerät */
     if (!still) {
       const c = $('#brise'), x = c.getContext('2d'); let W, H, d, q; const T = [];
-      const mass = () => { const r = c.getBoundingClientRect(); d = Math.min(1.5, devicePixelRatio || 1); W = r.width; H = r.height; c.width = W * d; c.height = H * d; q = hoch.matches ? { x: .31, w: .31, y: .351, k: .6 } : { x: .197, w: .108, y: .300, k: 1 }; };
+      const mass = () => { const r = c.getBoundingClientRect(); d = Math.min(1.5, devicePixelRatio || 1); W = r.width; H = r.height; c.width = W * d; c.height = H * d; q = hoch.matches ? { x: .07, w: .27, y: .604, k: 1.5, m: W / 1150 } : weit.matches ? { x: .4543, w: .048, y: .300, k: 1, m: H / 900 } : { x: .197, w: .108, y: .300, k: 1, m: H / 900 }; };
       const neu = o => { o.u = Math.random(); o.x = (q.x + o.u * q.w) * W; o.y = q.y * H; o.l = 0; o.m = 110 + Math.random() * 130; o.s = (1.3 + Math.random() * 1.5) * H / 900; o.b = Math.random() < .2 ? 2.4 : 1.2; o.h = []; return o; };
       mass(); addEventListener('resize', mass); for (let i = 0; i < 46; i++) { const o = neu({}); o.l = -Math.random() * 200; T.push(o); }
       let leer = true; gsap.ticker.add(t => { if (!sichtbar || (z.wind < .01 && leer)) return; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); leer = z.wind < .01; if (leer) return; x.lineCap = 'round';
-        for (const o of T) { if (++o.l < 0) continue; const f = o.l / o.m; if (f >= 1) { neu(o); continue; } o.x += ((o.u - .5) * (.5 + f * 2.6) + f * 1.5 * q.k + Math.sin(o.y * .012 + t * .8 + o.u * 6) * .5) * W / 1600; o.y += o.s * (1.3 - f * .7); o.h.push(o.x, o.y); if (o.h.length > 56) o.h.splice(0, 2);
+        for (const o of T) { if (++o.l < 0) continue; const f = o.l / o.m; if (f >= 1) { neu(o); continue; } o.x += ((o.u - .5) * (.5 + f * 2.6) + f * 1.5 * q.k + Math.sin(o.y * .012 + t * .8 + o.u * 6) * .5) * q.m; o.y += o.s * (1.3 - f * .7); o.h.push(o.x, o.y); if (o.h.length > 56) o.h.splice(0, 2);
           x.beginPath(); x.moveTo(o.h[0], o.h[1]); for (let i = 2; i < o.h.length; i += 2) x.lineTo(o.h[i], o.h[i + 1]); x.strokeStyle = `rgba(255,255,255,${(Math.sin(f * Math.PI) * .62 * z.wind).toFixed(3)})`; x.lineWidth = o.b; x.stroke(); } });
     }
     /* Blick aus dem Fenster verschiebt sich leicht mit der Maus */
@@ -119,7 +148,11 @@
   if ($('.karte')) { const kt = gsap.timeline({ scrollTrigger: { trigger: '.karte', start: 'top 68%' } }); kt.from($$('.karte>path').reverse(), { scale: .82, opacity: 0, transformOrigin: '38% 58%', duration: 1.1, ease: 'power3.out', stagger: { each: .11, ease: 'power1.in' } }).from('.karte .ort', { opacity: 0, duration: .5, stagger: .04 }, '-=.75'); }
 
   /* Überschrift im Auftakt */
-  if ($('.zimmer h1') && window.SplitText) { gsap.registerPlugin(SplitText); document.fonts.ready.then(() => { SplitText.create('.zimmer .gross', { aria: 'none', type: 'lines', mask: 'lines', autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 108, duration: 1.15, ease: 'power4.out', stagger: .13 }) }); }); }
+  if ($('.zimmer h1') && window.SplitText) { gsap.registerPlugin(SplitText); Promise.all([document.fonts.ready, sichtbarAb]).then(() => { SplitText.create('.zimmer .gross', { aria: 'none', type: 'lines', mask: 'lines', autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 108, duration: 1.15, ease: 'power4.out', stagger: .13 }) }); }); }
+
+  /* Das Gerät geht beim Hereinscrollen auf */
+  if ($('.teile')) mm.add('(min-width:941px)', () => { const li = $$('.teile li'), im = li.map(n => $('img', n)), schritt = () => li[1].offsetLeft - li[0].offsetLeft, hub = () => im[0].offsetTop - im[1].offsetTop;
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.teile', start: 'top 78%', end: 'top 30%', scrub: .7, invalidateOnRefresh: true } }); im.forEach((n, i) => tl.fromTo(n, { x: () => (2 - i) * schritt() * .985, y: () => (i - 2) * hub() * .985 }, { x: 0, y: 0, ease: 'power2.out', duration: 1 }, 0)); tl.fromTo('.teile', { '--linie': 0 }, { '--linie': 1, duration: .3 }, .7); tl.from($$('.teile h3, .teile p'), { opacity: 0, duration: .35, stagger: .03 }, .55); });
 
   /* Bilderstrecke: ziehen mit der Maus */
   const sr = $('.strecke'); if (sr && matchMedia('(pointer:fine)').matches) { let x0 = 0, s0 = 0, v = 0, l = 0, ziehen = false; sr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; ziehen = true; x0 = l = e.clientX; s0 = sr.scrollLeft; v = 0; gsap.killTweensOf(sr); sr.setPointerCapture(e.pointerId); }); sr.addEventListener('pointermove', e => { if (!ziehen) return; sr.scrollLeft = s0 - (e.clientX - x0); v = v * .6 + (e.clientX - l) * .4; l = e.clientX; }); const los = () => { if (!ziehen) return; ziehen = false; gsap.to(sr, { scrollLeft: sr.scrollLeft - v * 22, duration: 1.1, ease: 'power3.out' }); }; sr.addEventListener('pointerup', los); sr.addEventListener('pointercancel', los); sr.addEventListener('dragstart', e => e.preventDefault()); }
