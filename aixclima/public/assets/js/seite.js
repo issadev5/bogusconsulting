@@ -39,8 +39,10 @@
   const cv = $('#eis'); let eis = null; const grad = $('#grad');
   if (cv && window.AixEis) {
     const p = '/assets/img/', still = ruhig || /[?&]still/.test(location.search);
-    try { eis = AixEis.start(cv, { above: p + 'eis-oben.webp', under: p + 'eis-unten.webp', mask: p + 'eis-maske.webp', digits: p + 'ziffern.webp', frost: p + 'frost.webp', stoff: p + 'eis-stoff.webp', still, dpr: innerWidth < 760 ? 1.75 : 1.6 }); } catch (e) { eis = null; }
-    window.__eis = eis; if (!eis) { cv.remove(); $('.regler').remove(); $('.standbild source').srcset = '/assets/img/hero-21-mobil.webp'; $('.standbild img').src = '/assets/img/hero-21.webp'; }
+    try { eis = AixEis.start(cv, { above: p + 'eis-oben.webp', under: p + 'eis-unten.webp', mask: p + 'eis-maske.webp', digits: p + 'ziffern.webp', frost: p + 'frost.webp', stoff: p + 'eis-stoff.webp', still, immer: /[?&]gl/.test(location.search), dpr: innerWidth < 760 ? 1.75 : 1.6 }); } catch (e) { eis = null; }
+    window.__eis = eis; if (!eis) { cv.remove(); $('.regler').remove(); $('.standbild source').srcset = '/assets/img/hero-21-mobil.webp'; $('.standbild img').src = '/assets/img/hero-21.webp';
+      const lauf = document.createElement('div'), tief = document.createElement('div'); lauf.className = 'ersatz'; tief.className = 'ersatz-tief'; const st = $('.standbild'); st.replaceWith(lauf); lauf.append(st, tief);
+      gsap.to(lauf, { y: () => lauf.offsetHeight - tief.offsetTop - tief.offsetHeight, ease: 'none', scrollTrigger: { invalidateOnRefresh: true, trigger: '.tauchgang', start: 'top top', end: 'bottom bottom', scrub: true } }); }
     if (eis) {
       const wert = { t: still ? 21 : 34 }; let lauf = null; eis.temp = wert.t;
       const zeig = () => { const n = Math.round(wert.t); eis.temp = wert.t; grad.value = n; grad.setAttribute('aria-valuetext', n + ' Grad'); $('.regler output').textContent = n + ' °C'; if (still) eis.draw(); };
@@ -95,7 +97,7 @@
   if ($('.karte')) { const kt = gsap.timeline({ scrollTrigger: { trigger: '.karte', start: 'top 68%' } }); kt.from($$('.karte>path').reverse(), { scale: .82, opacity: 0, transformOrigin: '38% 58%', duration: 1.1, ease: 'power3.out', stagger: { each: .11, ease: 'power1.in' } }).from('.karte .ort', { opacity: 0, duration: .5, stagger: .04 }, '-=.75'); }
 
   /* Überschrift im Auftakt */
-  if ($('.oben h1') && window.SplitText) { gsap.registerPlugin(SplitText); document.fonts.ready.then(() => { SplitText.create('.oben .gross', { type: 'lines', mask: 'lines', autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 108, duration: 1.15, ease: 'power4.out', stagger: .13 }) }); }); }
+  if ($('.oben h1') && window.SplitText) { gsap.registerPlugin(SplitText); document.fonts.ready.then(() => { SplitText.create('.oben .gross', { aria: 'none', type: 'lines', mask: 'lines', autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 108, duration: 1.15, ease: 'power4.out', stagger: .13 }) }); }); }
 
   /* Bilderstrecke: ziehen mit der Maus */
   const sr = $('.strecke'); if (sr && matchMedia('(pointer:fine)').matches) { let x0 = 0, s0 = 0, v = 0, l = 0, ziehen = false; sr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; ziehen = true; x0 = l = e.clientX; s0 = sr.scrollLeft; v = 0; gsap.killTweensOf(sr); sr.setPointerCapture(e.pointerId); }); sr.addEventListener('pointermove', e => { if (!ziehen) return; sr.scrollLeft = s0 - (e.clientX - x0); v = v * .6 + (e.clientX - l) * .4; l = e.clientX; }); const los = () => { if (!ziehen) return; ziehen = false; gsap.to(sr, { scrollLeft: sr.scrollLeft - v * 22, duration: 1.1, ease: 'power3.out' }); }; sr.addEventListener('pointerup', los); sr.addEventListener('pointercancel', los); sr.addEventListener('dragstart', e => e.preventDefault()); }

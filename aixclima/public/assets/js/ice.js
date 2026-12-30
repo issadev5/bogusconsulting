@@ -93,8 +93,11 @@ void main(){
 }`;
 
   function start(canvas, opt) {
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep });
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep, failIfMajorPerformanceCaveat: !opt.immer });
     if (!gl) return null;
+    // Ohne Grafikchip rechnet der Prozessor jedes Bild: dann lieber die fertigen Bilder zeigen
+    const info = gl.getExtension('WEBGL_debug_renderer_info'), chip = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '';
+    if (!opt.immer && /swiftshader|llvmpipe|software|basic render/i.test(chip)) return null;
     const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const pr = gl.createProgram();
     try { gl.attachShader(pr, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, FS)); } catch (e) { console.warn(e); return null; }

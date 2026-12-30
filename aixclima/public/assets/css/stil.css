@@ -33,6 +33,7 @@ p{text-wrap:pretty}a,button,summary,label{touch-action:manipulation}button{font:
 /* Tauchgang */
 .tauchgang{position:relative;background:var(--tiefe)}
 .buehne{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#8fb1cd}.buehne::after{content:"";position:absolute;inset:auto 0 0;height:0}
+.ersatz{position:absolute;inset:0;will-change:transform}.ersatz-tief{position:absolute;left:0;right:0;top:99%;height:max(142%,84vw);background:linear-gradient(rgba(214,248,250,.95),rgba(120,220,230,.35) 1.4%,transparent 5%),linear-gradient(90deg,rgba(3,30,48,.78),rgba(3,30,48,.42) 34%,transparent 62%),linear-gradient(transparent 40%,rgba(3,22,40,.72)),url(/assets/img/eis-unten.webp) 50% 100%/auto 109%;clip-path:polygon(0 .7%,9% .3%,19% .8%,31% .2%,44% .7%,57% .3%,68% .9%,80% .4%,91% .8%,100% .3%,100% 100%,0 100%)}
 .standbild img,.buehne canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .buehne canvas{opacity:0;transition:opacity .7s}.buehne canvas.da{opacity:1}
 .oben{position:relative;margin-top:-100vh;margin-top:-100lvh;height:100vh;height:100svh;padding:clamp(84px,12.5vh,150px) var(--rand) clamp(22px,4vh,48px);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.oben>*{pointer-events:auto}
@@ -136,6 +137,7 @@ figcaption{margin-top:12px;font-size:16px;color:var(--grau);line-height:1.4;max-
 .preise tr{display:grid;grid-template-columns:1fr auto;padding:20px 0}.preise th,.preise td{padding:0}.preise .preis{grid-column:1/-1;grid-row:2;margin-top:12px;font-size:clamp(29px,9vw,44px)}.preise{padding:78vw 8px 70px}.preise-bild img{width:100%;object-position:42% 0}.preise-innen{width:100%;margin:0;padding:34px calc(var(--rand) - 8px) 14px}
 .stimmen{grid-template-columns:1fr}.karte{width:135%;margin-left:-14%}.karte text{font-size:32px}.karte .haupt text{font-size:46px}
 .abend-innen{padding-top:86px}.weit .abend-bild{height:150vw}.weit .abend-bild img{object-position:63% 100%}.weit .abend-kopf{margin-bottom:84vw}.direkt{grid-template-columns:1fr 1fr}.anfrage{margin:0 calc(var(--rand)*-1 + 8px)}.felder{grid-template-columns:1fr}.reihe .knopf{flex:1 1 auto}
+.ersatz-tief{top:84%;height:160%;background:linear-gradient(rgba(214,248,250,.95),rgba(120,220,230,.35) 1.2%,transparent 4%),linear-gradient(rgba(3,30,48,.5),rgba(3,30,48,.74)),url(/assets/img/eis-unten.webp) 54% 100%/auto 109%}
 .fuss{padding-bottom:calc(90px + env(safe-area-inset-bottom))}.fuss-innen{gap:34px 24px}.fuss-marke,.fuss address{grid-column:1/-1}.entwurf{margin-left:0;width:100%}
 .titel{min-height:66svh}.fragen details>div{padding-right:0}}
 @media(max-width:560px){.galerie{columns:1}}

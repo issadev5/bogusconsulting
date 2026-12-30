@@ -194,8 +194,9 @@ def bauen():
     urls = [u for u in SEITEN if u not in ("/404.html", "/impressum/", "/datenschutzerklaerung/")]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASIS}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASIS}/sitemap.xml\n")
-    WEG = [("/cookie-richtlinie-eu/", "/datenschutzerklaerung/"), ("/2023/:pfad*", "/"), ("/2022/:pfad*", "/"), ("/category/:pfad*", "/"), ("/author/:pfad*", "/ueber-uns/"), ("/wp-sitemap.xml", "/sitemap.xml")]
+    # Vorlagenbeiträge, Kategorien und Autorenseite des alten WordPress bleiben bewusst 404
+    WEG = [("/cookie-richtlinie-eu{/}?", "/datenschutzerklaerung/"), ("/wp-sitemap.xml", "/sitemap.xml")]
     kopf = [{"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}] + ([{"key": "X-Robots-Tag", "value": "noindex, nofollow"}] if ENTWURF else [])
-    (OUT / "vercel.json").write_text(json.dumps({"trailingSlash": True, "redirects": [{"source": a.rstrip("/") if ":" not in a else a, "destination": b, "permanent": not ENTWURF} for a, b in WEG], "headers": [{"source": "/(.*)", "headers": kopf}, {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}]}, indent=1))
+    (OUT / "vercel.json").write_text(json.dumps({"trailingSlash": True, "redirects": [{"source": a, "destination": b, "permanent": not ENTWURF} for a, b in WEG], "headers": [{"source": "/(.*)", "headers": kopf}, {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}]}, indent=1))
     for u, t, d in META: print(f"{len(t):3} {len(d):3}  {u}" + ("   <-- Titel/Beschreibung zu lang" if len(t) > 62 or len(d) > 160 else ""))
 if __name__ == "__main__": bauen()

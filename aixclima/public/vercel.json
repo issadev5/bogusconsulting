@@ -2,28 +2,8 @@
  "trailingSlash": true,
  "redirects": [
   {
-   "source": "/cookie-richtlinie-eu",
+   "source": "/cookie-richtlinie-eu{/}?",
    "destination": "/datenschutzerklaerung/",
-   "permanent": false
-  },
-  {
-   "source": "/2023/:pfad*",
-   "destination": "/",
-   "permanent": false
-  },
-  {
-   "source": "/2022/:pfad*",
-   "destination": "/",
-   "permanent": false
-  },
-  {
-   "source": "/category/:pfad*",
-   "destination": "/",
-   "permanent": false
-  },
-  {
-   "source": "/author/:pfad*",
-   "destination": "/ueber-uns/",
    "permanent": false
   },
   {
