@@ -6,7 +6,8 @@ Statische Seite, gebaut mit einem kleinen Python-Skript. `public/` ist fertig un
 - Seitenaufbau, Metadaten, Sitemap, Weiterleitungen: `quelle/build.py`
 - Bauen: `cd quelle && python3 build.py`
 - Livegang (indexierbar, ohne noindex): `ENTWURF=0 python3 build.py`
-- Eisberg-Szene: `public/assets/js/ice.js` (WebGL), Bewegungen: `public/assets/js/seite.js` (GSAP)
-- Die Eisbilder sind selbst gerendert. Skripte dazu liegen in `quelle/ice/`.
+- Auftakt und Bewegungen: `public/assets/js/seite.js` (GSAP). Das Zimmer gibt es zweimal, heiß und kühl; der Schalter blendet um.
+- Zimmer und Blick aus dem Fenster sind selbst gerendert (Blender): `quelle/zimmer/`. Reihenfolge: `raum.py`, `raum.py --hoch`, `raum.py --ohne`, `draussen.py`, dann `export.py <ordner>`.
+- Die Eisbilder kommen aus `quelle/ice/`.
 
 Eigenes Vercel-Projekt `aixclima`, getrennt von der Agenturseite in diesem Repo.

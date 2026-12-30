@@ -13,15 +13,14 @@
   matchMedia('(min-width:941px)').addEventListener('change', () => menue(false));
 
   /* Kopfzeile: Farbe nach Abschnitt, verschwindet beim Runterscrollen */
-  let alt = 0; const daumen = $('.daumen'), tauch = $('.tauchgang');
+  let alt = 0; const daumen = $('.daumen'), auftakt = $('.zimmer');
   function kopfzeile() {
     const y = scrollY, vh = innerHeight; let ton = 'hell';
     for (const s of $$('main [data-ton]')) { const r = s.getBoundingClientRect(); if (r.top <= 46 && r.bottom > 46) ton = s.dataset.ton; }
-    if (tauch) { const r = tauch.getBoundingClientRect(); if (r.top <= 0 && r.bottom > 46 && -r.top > vh * .62) ton = 'dunkel'; }
-    if ($('.abend') && $('.abend').getBoundingClientRect().top <= 46) ton = 'dunkel'; if ($('.fuss').getBoundingClientRect().top <= 46) ton = 'dunkel';
-    kopf.dataset.ton = ton; const taucht = tauch && tauch.getBoundingClientRect().bottom > 120;
+    if ($('.abend') && $('.abend').getBoundingClientRect().top <= -vh * .2) ton = 'dunkel'; if ($('.fuss').getBoundingClientRect().top <= 46) ton = 'dunkel';
+    kopf.dataset.ton = ton;
     if (!kopf.contains(document.activeElement) || !document.activeElement.matches(':focus-visible')) kopf.classList.toggle('weg', y > alt + 2 && y > 140 && !root.classList.contains('offen')); if (y < alt - 2) kopf.classList.remove('weg');
-    kopf.classList.toggle('grund', y > 140 && !taucht); daumen.classList.toggle('da', (tauch || y > vh * .7) && ($('#anfrage') ? $('#anfrage').getBoundingClientRect().top > vh * .8 : true)); alt = y;
+    kopf.classList.toggle('grund', y > 140); daumen.classList.toggle('da', (auftakt || y > vh * .7) && ($('#anfrage') ? $('#anfrage').getBoundingClientRect().top > vh * .8 : true)); alt = y;
   }
   addEventListener('scroll', kopfzeile, { passive: true }); addEventListener('resize', kopfzeile); kopfzeile();
 
@@ -35,27 +34,48 @@
     const t = encodeURIComponent(z.join('\n')); if (e.submitter && e.submitter.dataset.weg === 'mail') location.href = `mailto:info@aixclima.de?subject=${encodeURIComponent('Anfrage: ' + d.get('thema'))}&body=${t}`; else open(`https://wa.me/491739225342?text=${t}`, '_blank', 'noopener');
   });
 
-  /* ---------- Eisberg ---------- */
-  const cv = $('#eis'); let eis = null; const grad = $('#grad');
-  if (cv && window.AixEis) {
-    const p = '/assets/img/', still = ruhig || /[?&]still/.test(location.search);
-    try { eis = AixEis.start(cv, { above: p + 'eis-oben.webp', under: p + 'eis-unten.webp', mask: p + 'eis-maske.webp', digits: p + 'ziffern.webp', frost: p + 'frost.webp', stoff: p + 'eis-stoff.webp', still, immer: /[?&]gl/.test(location.search), dpr: innerWidth < 760 ? 1.75 : 1.6 }); } catch (e) { eis = null; }
-    window.__eis = eis; if (!eis) { cv.remove(); $('.regler').remove(); $('.standbild source').srcset = '/assets/img/hero-21-mobil.webp'; $('.standbild img').src = '/assets/img/hero-21.webp';
-      const lauf = document.createElement('div'), tief = document.createElement('div'); lauf.className = 'ersatz'; tief.className = 'ersatz-tief'; const st = $('.standbild'); st.replaceWith(lauf); lauf.append(st, tief);
-      gsap.to(lauf, { y: () => lauf.offsetHeight - tief.offsetTop - tief.offsetHeight, ease: 'none', scrollTrigger: { invalidateOnRefresh: true, trigger: '.tauchgang', start: 'top top', end: 'bottom bottom', scrub: true } }); }
-    if (eis) {
-      const wert = { t: still ? 21 : 34 }; let lauf = null; eis.temp = wert.t;
-      const zeig = () => { const n = Math.round(wert.t); eis.temp = wert.t; grad.value = n; grad.setAttribute('aria-valuetext', n + ' Grad'); $('.regler output').textContent = n + ' °C'; if (still) eis.draw(); };
-      const auf = (z, dauer) => { if (lauf) lauf.kill(); lauf = gsap.to(wert, { t: z, duration: still ? 0 : dauer, ease: 'power2.out', onUpdate: zeig, onComplete: zeig }); };
-      grad.addEventListener('input', () => { const z = +grad.value; if (lauf) lauf.kill(); lauf = gsap.to(wert, { t: z, duration: still ? 0 : .55, ease: 'power2.out', onUpdate: () => { eis.temp = wert.t; if (still) eis.draw(); } }); grad.setAttribute('aria-valuetext', z + ' Grad'); $('.regler output').textContent = z + ' °C'; });
-      let ziel = 21; $$('.regler button').forEach(b => b.addEventListener('click', () => { ziel = Math.max(16, Math.min(35, +grad.value + +b.dataset.schritt)); auf(ziel, .5); grad.value = ziel; }));
-      /* Auftakt: Hitze liegt über dem Eis, dann springt die Anlage an */
-      eis.ready.then(() => { cv.classList.add('da'); if (still) { zeig(); return; } zeig(); if (scrollY < innerHeight * .5) lauf = gsap.to(wert, { t: 21, duration: 3.6, delay: .75, ease: 'power2.inOut', onUpdate: zeig, onComplete: zeig }); else { wert.t = 21; zeig(); } }).catch(() => cv.remove());
-      const weg = $('.tauchgang');
-      ScrollTrigger.create({ trigger: weg, start: 'top top', end: 'bottom bottom', onUpdate: s => { eis.scroll = s.progress; if (still) eis.draw(); }, onRefresh: s => { eis.scroll = s.progress; } });
-      ScrollTrigger.create({ trigger: weg, start: 'top bottom', end: 'bottom top', onToggle: s => { eis.on = s.isActive; } });
-      if (!still && matchMedia('(pointer:fine)').matches) addEventListener('pointermove', e => { eis.mx = e.clientX / innerWidth * 2 - 1; eis.my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  /* ---------- Zimmer: draußen flimmert die Hitze, drinnen wird es kühl ---------- */
+  if (auftakt) {
+    const still = ruhig || /[?&]still/.test(location.search), kuehl = $('.kuehl'), knopf = $('.schalter button'), zahl = $('.schalter output'), hoch = matchMedia('(max-aspect-ratio:4/5)');
+    const z = { r: 150, t: 22, wind: 0 }; let an = true, sichtbar = true, lauf = null;
+    const zeig = () => { kuehl.classList.toggle('ganz', z.r >= 149.5); kuehl.style.visibility = z.r <= .5 ? 'hidden' : ''; kuehl.style.setProperty('--r', z.r + '%'); zahl.textContent = Math.round(z.t) + ' °C'; };
+    const schalte = (neu, dauer) => { an = neu; knopf.setAttribute('aria-checked', an); if (lauf) lauf.kill(); if (still) { Object.assign(z, { r: an ? 150 : 0, t: an ? 22 : 34 }); zeig(); return; }
+      lauf = gsap.timeline({ onUpdate: zeig, onComplete: zeig }).to(z, { r: an ? 150 : 0, duration: dauer, ease: an ? 'power1.inOut' : 'power2.inOut' }, 0).to(z, { t: an ? 22 : 34, duration: dauer * .9, ease: 'power1.out' }, 0).to(z, { wind: an ? 1 : 0, duration: an ? .9 : .5, ease: 'power1.out' }, 0); };
+    knopf.addEventListener('click', () => schalte(!an, an ? 1.9 : 2.3)); requestAnimationFrame(() => auftakt.classList.add('bereit'));
+    /* Beim Laden ist es heiß, dann springt die Anlage an */
+    if (!still) { if (scrollY < innerHeight * .4) { Object.assign(z, { r: 0, t: 34 }); knopf.setAttribute('aria-checked', false); zeig(); const los = () => gsap.delayedCall(.9, () => { if (!lauf) schalte(true, 3); }); const h = $('.heiss img'); (h.decode ? h.decode().catch(() => {}) : Promise.resolve()).then(los); } else z.wind = 1; }
+    ScrollTrigger.create({ trigger: auftakt, start: 'top bottom', end: 'bottom top', onToggle: s => { sichtbar = s.isActive; } });
+
+    /* Hitzeflimmern im Fenster, nur mit echter Grafikkarte */
+    const flimmern = () => {
+      const c = $('#hitze'), bild = $('.aussen img'), zwang = /[?&]gl/.test(location.search), g = c.getContext('webgl', { alpha: false, antialias: false, failIfMajorPerformanceCaveat: !zwang }); if (!g) return;
+      const info = g.getExtension('WEBGL_debug_renderer_info'); if (!zwang && info && /swiftshader|llvmpipe|software/i.test(g.getParameter(info.UNMASKED_RENDERER_WEBGL))) return;
+      const sh = (a, q) => { const x = g.createShader(a); g.shaderSource(x, q); g.compileShader(x); return x; }, p = g.createProgram();
+      g.attachShader(p, sh(g.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+      g.attachShader(p, sh(g.FRAGMENT_SHADER, `precision mediump float;varying vec2 v;uniform sampler2D b;uniform float t;
+        float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*4375.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+        void main(){float s=smoothstep(.12,.5,v.y)*(1.-.85*smoothstep(.52,.80,v.y));vec2 q=vec2(v.x*9.,v.y*26.+t*2.1);vec2 d=vec2(n(q)-.5+(n(q*2.1+7.)-.5)*.5,(n(q+31.)-.5)*.5);vec3 c=texture2D(b,clamp(v+d*.0095*s,.002,.998)).rgb;c*=1.025+.025*sin(t*.7);gl_FragColor=vec4(c,1.);}`));
+      g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return; g.useProgram(p);
+      g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(p, 0, 'a'); g.vertexAttribPointer(g.getAttribLocation(p, 'a'), 2, g.FLOAT, false, 0, 0);
+      const laden = () => { g.bindTexture(g.TEXTURE_2D, g.createTexture()); [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]].forEach(q => g.texParameteri(g.TEXTURE_2D, q[0], q[1])); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, bild); };
+      const mass = () => { const r = c.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1); c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); g.viewport(0, 0, c.width, c.height); };
+      mass(); laden(); addEventListener('resize', mass); hoch.addEventListener('change', () => { bild.addEventListener('load', laden, { once: true }); }); c.addEventListener('webglcontextlost', () => c.classList.remove('da'));
+      const T = g.getUniformLocation(p, 't'); gsap.ticker.add(t => { if (!sichtbar) return; g.uniform1f(T, t % 600); g.drawArrays(g.TRIANGLES, 0, 3); }); c.classList.add('da');
+    };
+    if (!still) { const b = $('.aussen img'); const los = () => { try { flimmern(); } catch (e) { $('#hitze').remove(); } }; if (b.complete && b.naturalWidth) los(); else b.addEventListener('load', los, { once: true }); }
+
+    /* Kühle Luft strömt aus dem Gerät */
+    if (!still) {
+      const c = $('#brise'), x = c.getContext('2d'); let W, H, d, q; const T = [];
+      const mass = () => { const r = c.getBoundingClientRect(); d = Math.min(1.5, devicePixelRatio || 1); W = r.width; H = r.height; c.width = W * d; c.height = H * d; q = hoch.matches ? { x: .31, w: .31, y: .351, k: .6 } : { x: .197, w: .108, y: .300, k: 1 }; };
+      const neu = o => { o.u = Math.random(); o.x = (q.x + o.u * q.w) * W; o.y = q.y * H; o.l = 0; o.m = 110 + Math.random() * 130; o.s = (1.3 + Math.random() * 1.5) * H / 900; o.b = Math.random() < .2 ? 2.4 : 1.2; o.h = []; return o; };
+      mass(); addEventListener('resize', mass); for (let i = 0; i < 46; i++) { const o = neu({}); o.l = -Math.random() * 200; T.push(o); }
+      let leer = true; gsap.ticker.add(t => { if (!sichtbar || (z.wind < .01 && leer)) return; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); leer = z.wind < .01; if (leer) return; x.lineCap = 'round';
+        for (const o of T) { if (++o.l < 0) continue; const f = o.l / o.m; if (f >= 1) { neu(o); continue; } o.x += ((o.u - .5) * (.5 + f * 2.6) + f * 1.5 * q.k + Math.sin(o.y * .012 + t * .8 + o.u * 6) * .5) * W / 1600; o.y += o.s * (1.3 - f * .7); o.h.push(o.x, o.y); if (o.h.length > 56) o.h.splice(0, 2);
+          x.beginPath(); x.moveTo(o.h[0], o.h[1]); for (let i = 2; i < o.h.length; i += 2) x.lineTo(o.h[i], o.h[i + 1]); x.strokeStyle = `rgba(255,255,255,${(Math.sin(f * Math.PI) * .62 * z.wind).toFixed(3)})`; x.lineWidth = o.b; x.stroke(); } });
     }
+    /* Blick aus dem Fenster verschiebt sich leicht mit der Maus */
+    if (!still && matchMedia('(pointer:fine)').matches) { const ax = gsap.quickTo('.aussen', 'x', { duration: 1.1, ease: 'power3.out' }), ay = gsap.quickTo('.aussen', 'y', { duration: 1.1, ease: 'power3.out' }); addEventListener('pointermove', e => { if (sichtbar) { ax((.5 - e.clientX / innerWidth) * 22); ay((.5 - e.clientY / innerHeight) * 14); } }, { passive: true }); }
   }
 
   /* ---------- Pegel-Linien: Ausschlag folgt der Lautstärke ---------- */
@@ -92,12 +112,14 @@
   mm.add('(max-width:760px)', () => { $$('.schollen .scholle').forEach((n, i) => gsap.fromTo(n, { x: i % 2 ? 22 : -22, rotation: i % 2 ? 1.6 : -1.6 }, { x: i % 2 ? -14 : 14, rotation: i % 2 ? -1.2 : 1.2, ease: 'none', scrollTrigger: { trigger: n, start: 'top bottom', end: 'bottom top', scrub: 1 } })); });
   $$('.abend-bild img').forEach(n => gsap.fromTo(n, { scale: 1.12, yPercent: -3 }, { scale: 1, yPercent: 0, ease: 'none', scrollTrigger: { trigger: n.closest('section'), start: 'top bottom', end: 'top top', scrub: true } }));
   if ($('.preise-bild')) gsap.fromTo('.preise-bild', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.preise', start: 'top bottom', end: 'bottom top', scrub: true } });
+  /* Ablauf: die Linie kühlt mit jedem Schritt weiter ab */
+  if ($('.ablauf')) { gsap.registerPlugin(ScrollTrigger); const ab = $('.ablauf'); gsap.fromTo(ab, { '--lauf': '100%' }, { '--lauf': '0%', ease: 'none', scrollTrigger: { trigger: ab, start: 'top 88%', end: 'top 45%', scrub: .6 } }); }
   $$('.titel-bild img').forEach(n => gsap.to(n, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.titel', start: 'top top', end: 'bottom top', scrub: true } }));
   if ($('.leute-bild') && innerWidth > 940) gsap.fromTo('.leute-bild img', { x: 90 }, { x: 0, ease: 'power2.out', scrollTrigger: { trigger: '.leute-bild', start: 'top bottom', end: 'center center', scrub: .8 } });
   if ($('.karte')) { const kt = gsap.timeline({ scrollTrigger: { trigger: '.karte', start: 'top 68%' } }); kt.from($$('.karte>path').reverse(), { scale: .82, opacity: 0, transformOrigin: '38% 58%', duration: 1.1, ease: 'power3.out', stagger: { each: .11, ease: 'power1.in' } }).from('.karte .ort', { opacity: 0, duration: .5, stagger: .04 }, '-=.75'); }
 
   /* Überschrift im Auftakt */
-  if ($('.oben h1') && window.SplitText) { gsap.registerPlugin(SplitText); document.fonts.ready.then(() => { SplitText.create('.oben .gross', { aria: 'none', type: 'lines', mask: 'lines', autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 108, duration: 1.15, ease: 'power4.out', stagger: .13 }) }); }); }
+  if ($('.zimmer h1') && window.SplitText) { gsap.registerPlugin(SplitText); document.fonts.ready.then(() => { SplitText.create('.zimmer .gross', { aria: 'none', type: 'lines', mask: 'lines', autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 108, duration: 1.15, ease: 'power4.out', stagger: .13 }) }); }); }
 
   /* Bilderstrecke: ziehen mit der Maus */
   const sr = $('.strecke'); if (sr && matchMedia('(pointer:fine)').matches) { let x0 = 0, s0 = 0, v = 0, l = 0, ziehen = false; sr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; ziehen = true; x0 = l = e.clientX; s0 = sr.scrollLeft; v = 0; gsap.killTweensOf(sr); sr.setPointerCapture(e.pointerId); }); sr.addEventListener('pointermove', e => { if (!ziehen) return; sr.scrollLeft = s0 - (e.clientX - x0); v = v * .6 + (e.clientX - l) * .4; l = e.clientX; }); const los = () => { if (!ziehen) return; ziehen = false; gsap.to(sr, { scrollLeft: sr.scrollLeft - v * 22, duration: 1.1, ease: 'power3.out' }); }; sr.addEventListener('pointerup', los); sr.addEventListener('pointercancel', los); sr.addEventListener('dragstart', e => e.preventDefault()); }
