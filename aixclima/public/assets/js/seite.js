@@ -145,10 +145,10 @@
   if ($('.ablauf')) { gsap.registerPlugin(ScrollTrigger); const ab = $('.ablauf'); gsap.fromTo(ab, { '--lauf': '100%' }, { '--lauf': '0%', ease: 'none', scrollTrigger: { trigger: ab, start: 'top 88%', end: 'top 45%', scrub: .6 } }); }
   $$('.titel-bild img').forEach(n => gsap.to(n, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.titel', start: 'top top', end: 'bottom top', scrub: true } }));
   if ($('.leute-bild') && innerWidth > 940) gsap.fromTo('.leute-bild img', { x: 90 }, { x: 0, ease: 'power2.out', scrollTrigger: { trigger: '.leute-bild', start: 'top bottom', end: 'center center', scrub: .8 } });
-  if ($('.karte')) { const kt = gsap.timeline({ scrollTrigger: { trigger: '.karte', start: 'top 68%' } }); kt.from($$('.karte>path').reverse(), { scale: .82, opacity: 0, transformOrigin: '38% 58%', duration: 1.1, ease: 'power3.out', stagger: { each: .11, ease: 'power1.in' } }).from('.karte .ort', { opacity: 0, duration: .5, stagger: .04 }, '-=.75'); }
+  if ($('.karte')) { const kt = gsap.timeline({ scrollTrigger: { trigger: '.karte', start: 'top 68%' } }); kt.from($$('.karte>path:not(.weg)').reverse(), { scale: .82, opacity: 0, transformOrigin: '38% 58%', duration: 1.1, ease: 'power3.out', stagger: { each: .11, ease: 'power1.in' } }).from('.karte .ort', { opacity: 0, duration: .5, stagger: .04 }, '-=.75'); if ($('.karte .weg')) kt.fromTo('.karte .weg', { '--rest': 1 }, { '--rest': 0, duration: 1.3, ease: 'power2.inOut' }, '-=.35'); }
 
   /* Überschrift im Auftakt */
-  if ($('.zimmer h1') && window.SplitText) { gsap.registerPlugin(SplitText); Promise.all([document.fonts.ready, sichtbarAb]).then(() => { SplitText.create('.zimmer .gross', { aria: 'none', type: 'lines', mask: 'lines', autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 108, duration: 1.15, ease: 'power4.out', stagger: .13 }) }); }); }
+  if ($('.zimmer h1') && window.SplitText) { gsap.registerPlugin(SplitText); Promise.all([document.fonts.ready, sichtbarAb]).then(() => { SplitText.create('.zimmer .gross', { aria: 'none', type: 'lines', mask: 'lines', linesClass: 'zeile', autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 108, duration: 1.15, ease: 'power4.out', stagger: .13 }) }); }); }
 
   /* Das Gerät geht beim Hereinscrollen auf */
   if ($('.teile')) mm.add('(min-width:941px)', () => { const li = $$('.teile li'), im = li.map(n => $('img', n)), schritt = () => li[1].offsetLeft - li[0].offsetLeft, hub = () => im[0].offsetTop - im[1].offsetTop;

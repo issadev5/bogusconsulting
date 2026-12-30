@@ -59,7 +59,7 @@ PRODUKTE = [
 ]
 
 GALERIE = [
-  ("dach", "Wandgerät in einem ausgebauten Dachgeschoss", 1600, 1200), ("flachdach", "Mehrere Außengeräte auf einem Flachdach in der Innenstadt", 900, 1600),
+  ("dach", "Wandgerät in einem ausgebauten Dachgeschoss", 1600, 1200), ("flachdach", "Mehrere Außengeräte auf einem Flachdach", 900, 1600),
   ("lokal", "Deckenkassette zwischen Holzbalken", 1200, 1600), ("tuerkis", "Wandgerät vor türkisfarbener Wand", 1200, 1600),
   ("saal", "Runde 360-Grad-Kassette unter einer Saaldecke", 1800, 875), ("bus", "Unser Bus vor einem Einfamilienhaus", 1600, 1100),
   ("ziegel", "Außengerät auf einem Ziegeldach, auf Schienen montiert", 1800, 811), ("klinker", "Außengerät an einer Klinkerwand", 923, 1400),
