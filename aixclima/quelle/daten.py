@@ -7,7 +7,7 @@ STR, PLZ, ORT = "Humboldtstraße 28", "52134", "Herzogenrath"
 
 LEISTUNGEN = [
   dict(slug="klimaanlagen", name="Klimaanlagen", kurz="Für Wohnung, Haus, Büro und EDV-Raum. Mono-Split, Multi-Split und VRV, auf Wunsch auch zum Heizen.",
-    titel="Klimaanlage einbauen lassen in Aachen & Herzogenrath | Aix Clima", desc="Split-Klimaanlage für Wohnung, Haus oder Büro: Beratung vor Ort, Montage in 1 bis 2 Tagen, 2.500 bis 4.000 € inkl. Einbau. Aix Clima aus Herzogenrath.",
+    titel="Klimaanlage einbauen lassen in der Region Aachen | Aix Clima", desc="Split-Klimaanlage für Wohnung, Haus oder Büro: Beratung vor Ort, Montage in 1 bis 2 Tagen, 2.500 bis 4.000 € inkl. Einbau. Aix Clima aus Herzogenrath.",
     h1="Klimaanlagen für Zuhause und Betrieb", lead="Ein gutes Raumklima merkt man daran, dass man es nicht merkt. Wir planen die Anlage passend zum Raum, bauen sie ein und bleiben danach ansprechbar.",
     abs=[("Welche Anlage passt zu Ihnen?", "<p>Für einen einzelnen Raum reicht meist eine Mono-Split-Anlage: ein Gerät innen, eines außen, dazwischen eine Kältemittelleitung. Sollen mehrere Räume kühl werden, hängen bei einer Multi-Split-Anlage mehrere Innengeräte an einem Außengerät. In größeren Gebäuden arbeiten VRV-Systeme, die jeden Raum einzeln versorgen.</p><p>Alle drei können auch heizen. Dann läuft die Anlage als Luft-Luft-Wärmepumpe und übernimmt in der Übergangszeit einen Teil der Heizung.</p>"),
          ("Was wir klimatisieren", "<p>Wohnungen, Häuser und Dachgeschosse, Büros und Praxen, Läden und Gastronomie, EDV-Räume und Industriehallen. Neben Kühlen und Heizen gehören Entfeuchten, Befeuchten und Filtern der Luft dazu.</p>"),

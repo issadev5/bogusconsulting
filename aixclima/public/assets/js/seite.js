@@ -89,6 +89,7 @@
   });
   mm.add('(max-width:760px)', () => { $$('.schollen .scholle').forEach((n, i) => gsap.fromTo(n, { x: i % 2 ? 22 : -22, rotation: i % 2 ? 1.6 : -1.6 }, { x: i % 2 ? -14 : 14, rotation: i % 2 ? -1.2 : 1.2, ease: 'none', scrollTrigger: { trigger: n, start: 'top bottom', end: 'bottom top', scrub: 1 } })); });
   $$('.abend-bild img').forEach(n => gsap.fromTo(n, { scale: 1.12, yPercent: -3 }, { scale: 1, yPercent: 0, ease: 'none', scrollTrigger: { trigger: n.closest('section'), start: 'top bottom', end: 'top top', scrub: true } }));
+  if ($('.preise-bild')) gsap.fromTo('.preise-bild', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.preise', start: 'top bottom', end: 'bottom top', scrub: true } });
   $$('.titel-bild img').forEach(n => gsap.to(n, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.titel', start: 'top top', end: 'bottom top', scrub: true } }));
   if ($('.leute-bild') && innerWidth > 940) gsap.fromTo('.leute-bild img', { x: 90 }, { x: 0, ease: 'power2.out', scrollTrigger: { trigger: '.leute-bild', start: 'top bottom', end: 'center center', scrub: .8 } });
   if ($('.karte')) { const kt = gsap.timeline({ scrollTrigger: { trigger: '.karte', start: 'top 68%' } }); kt.from($$('.karte>path').reverse(), { scale: .82, opacity: 0, transformOrigin: '38% 58%', duration: 1.1, ease: 'power3.out', stagger: { each: .11, ease: 'power1.in' } }).from('.karte .ort', { opacity: 0, duration: .5, stagger: .04 }, '-=.75'); }

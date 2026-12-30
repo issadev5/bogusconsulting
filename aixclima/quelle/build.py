@@ -88,9 +88,9 @@ def formular():
 <p class="klein-text">Der Knopf öffnet WhatsApp oder Ihr E-Mail-Programm mit der fertigen Nachricht. Auf dieser Seite wird nichts gespeichert.</p>
 </form>"""
 def kontakt_band(h="Wie warm ist es bei Ihnen?", p="Erzählen Sie uns kurz, worum es geht. Wir melden uns und vereinbaren einen Termin vor Ort, kostenlos und unverbindlich."):
-    return f"""<section class="abend" data-ton="hell" id="kontakt">
+    return f"""<section class="abend weit" data-ton="dunkel" id="kontakt">
 <div class="abend-bild">{bild('abend.webp', 'Eisberg im letzten Abendlicht', 2400, 1350)}</div>
-<div class="abend-innen"><div class="abend-text"><h2>{h}</h2><p>{p}</p>
+<div class="abend-innen"><h2 class="abend-kopf">{h}</h2><div class="abend-text"><p>{p}</p>
 <dl class="direkt"><div><dt>Telefon</dt><dd><a href="tel:{TEL_L}">{TEL}</a></dd></div><div><dt>Notfall und WhatsApp</dt><dd><a href="tel:{MOB_L}">{MOB}</a></dd></div><div><dt>E-Mail</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div><div><dt>Geöffnet</dt><dd>Mo bis Fr 7 bis 17 Uhr, Sa 7 bis 14 Uhr</dd></div></dl></div>{formular()}</div></section>"""
 
 # ---------------------------------------------------------------- Startseite
@@ -100,7 +100,7 @@ def karte():
     pts = ""
     for n, (x, y) in K["punkte"].items():
         haupt = n in ("Herzogenrath", "Aachen"); links = n in ("Aachen",)
-        pts += f'<g class="ort{" haupt" if haupt else ""}" transform="translate({x} {y})"><circle r="{9 if haupt else 5}"/><text x="{-20 if links else (20 if haupt else 14)}" y="{9 if haupt else 7}"{" text-anchor=end" if links else ""}>{n}</text></g>'
+        pts += f'<g class="ort{" haupt" if haupt else ""}" transform="translate({x} {y})"><circle r="{9 if haupt else 5}"/><text x="{-20 if links else (20 if haupt else 14)}" y="{-14 if n == 'Alsdorf' else 9 if haupt else 7}"{" text-anchor=end" if links else ""}>{n}</text></g>'
     return f'<svg class="karte" viewBox="0 0 1200 900" role="img" aria-label="Karte des Einsatzgebiets: {", ".join(o[0] for o in ORTE)}">{K["pfade"]}{pts}</svg>'
 SCHOLLEN = "".join(f"""<a class="scholle s{i+1}" href="/{l['slug']}/">{bild(f'scholle-{i+1}.webp', '', 1400, 1015)}<span class="scholle-text"><strong>{l['name']}</strong><span>{l['kurz']}</span><em>Mehr zu {['Klimaanlagen', 'Kältetechnik', 'Lüftung', 'Wartung'][i]}</em></span></a>""" for i, l in enumerate(LEISTUNGEN))
 P0 = PRODUKTE[0]
@@ -129,7 +129,7 @@ start = f"""
 <ul class="pegel" aria-label="Lautstärke im Vergleich, Angaben von Toshiba"><li style="--p:19" class="an"><span>Shorai Edge im Leisebetrieb</span><b>19 dB(A)</b><svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg></li><li style="--p:20"><span>Blätterrauschen</span><b>20 dB(A)</b><svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg></li><li style="--p:30"><span>Leises Flüstern</span><b>30 dB(A)</b><svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg></li><li style="--p:40"><span>Vogelzwitschern</span><b>40 dB(A)</b><svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path/></svg></li></ul></div>
 <div class="weitere"><h3>Weitere Geräte in unserem Programm</h3><ul>{''.join(f'<li><a href="/{p["slug"]}/"><strong>{p["name"]}</strong><span>{p["kurz"]}</span></a></li>' for p in PRODUKTE[1:])}</ul></div>
 </section>
-<section class="preise" data-ton="hell" aria-labelledby="preis-h"><div class="preise-innen"><div class="preise-kopf"><h2 id="preis-h">Was eine Klimaanlage kostet</h2><p>Das sind Schätzpreise aus unserer Erfahrung. Den festen Preis bekommen Sie nach dem Termin vor Ort.</p></div>
+<section class="preise" data-ton="hell" aria-labelledby="preis-h"><div class="preise-bild">{bild("wand.webp", "", 1800, 1500)}</div><div class="preise-innen"><div class="preise-kopf"><h2 id="preis-h">Was eine Klimaanlage kostet</h2><p>Das sind Schätzpreise aus unserer Erfahrung. Den festen Preis bekommen Sie nach dem Termin vor Ort.</p></div>
 <table><thead class="nur-sr"><tr><th>Art</th><th>Preis</th><th>Dauer</th></tr></thead><tbody>
 <tr><th scope="row">Ein Raum<small>Split-Anlage mit Montage</small></th><td class="preis">2.500 bis 4.000 €</td><td>1 bis 2 Tage</td></tr>
 <tr><th scope="row">Mehrere Räume<small>Multi-Split mit Montage</small></th><td class="preis">4.000 bis 8.000 €</td><td>3 bis 5 Tage</td></tr>
@@ -183,8 +183,8 @@ def bauen():
     seite("/galerie/", "Referenzen: Klimaanlagen in Aachen & Umgebung | Aix Clima", "Bilder eingebauter Klimaanlagen aus der Region Aachen: Dachgeschoss, Büro, Lokal, Saal und Flachdach. Montiert von Aix Clima aus Herzogenrath.", inh + kontakt_band(), [krumen([("/", "Startseite"), ("/galerie/", "Referenzen")])])
     inh = kopfbild("Häufige Fragen zu Klimaanlagen", "Kosten, Dauer, Wartung und Genehmigung. Fehlt etwas, rufen Sie uns an.", "wand") + f'<section class="faq breit" data-ton="hell">{fragen(FAQ)}</section>'
     seite("/faqs-haeufige-kundenfragen/", "Klimaanlage: Kosten, Wartung, Genehmigung | Aix Clima", "Was kostet eine Klimaanlage mit Einbau? Wie oft warten? Braucht man eine Genehmigung? Antworten vom Fachbetrieb aus Herzogenrath.", inh + kontakt_band(), [krumen([("/", "Startseite"), ("/faqs-haeufige-kundenfragen/", "Häufige Fragen")]), faqld(FAQ)])
-    inh = kontakt_band().replace('class="abend"', 'class="abend allein"').replace("<h2>Wie warm ist es bei Ihnen?</h2>", "<h1>Wie warm ist es bei Ihnen?</h1>").replace("Geöffnet</dt>", "Geöffnet</dt>").replace("</dl></div><form", f"<div><dt>Adresse</dt><dd>{STR}, {PLZ} {ORT}</dd></div></dl></div><form")
-    seite("/kontakt/", "Kontakt und Notfallnummer | Aix Clima Herzogenrath", f"Aix Clima International, {STR}, {PLZ} {ORT}. Telefon {TEL}, Notfall und WhatsApp {MOB}. Mo bis Fr 7 bis 17 Uhr, Sa 7 bis 14 Uhr.", inh, [krumen([("/", "Startseite"), ("/kontakt/", "Kontakt")])])
+    inh = kontakt_band().replace('class="abend weit"', 'class="abend allein"').replace('<h2 class="abend-kopf">Wie warm ist es bei Ihnen?</h2>', '<h1 class="abend-kopf">Wie warm ist es bei Ihnen?</h1>').replace("loading=lazy decoding=async", "fetchpriority=high", 1).replace("</dl></div><form", f"<div><dt>Adresse</dt><dd>{STR}, {PLZ} {ORT}</dd></div></dl></div><form")
+    seite("/kontakt/", "Kontakt und Notfallnummer | Aix Clima Herzogenrath", f"Aix Clima International, {STR}, {PLZ} {ORT}. Telefon {TEL}, Notfall und WhatsApp {MOB}. Mo bis Fr 7 bis 17, Sa 7 bis 14 Uhr.", inh, [krumen([("/", "Startseite"), ("/kontakt/", "Kontakt")])])
     inh = f"""<div class="recht" data-ton="hell"><h1>Impressum</h1><h2>Anbieter</h2><p>Aix Clima International<br>Geschäftsführer: A. Ghattas<br>{STR}<br>{PLZ} {ORT}</p><p>Telefon: <a href="tel:{TEL_L}">{TEL}</a><br>Mobil: <a href="tel:{MOB_L}">{MOB}</a><br>E-Mail: <a href="mailto:{MAIL}">{MAIL}</a></p><p>USt-IdNr.: DE 358472184</p><p class="hinweis">Diese Seite ist ein Gestaltungsentwurf. Das vollständige Impressum wird vor der Veröffentlichung vom Betreiber geprüft und ergänzt, zum Beispiel um Rechtsform, Registereintrag und zuständige Kammer.</p></div>"""
     seite("/impressum/", "Impressum | Aix Clima International", "Impressum von Aix Clima International, Humboldtstraße 28, 52134 Herzogenrath.", inh, [], "hell")
     inh = f"""<div class="recht" data-ton="hell"><h1>Datenschutz</h1><p class="hinweis">Diese Seite ist ein Gestaltungsentwurf. Die endgültige Datenschutzerklärung wird vor der Veröffentlichung rechtlich geprüft.</p><h2>Was auf dieser Seite passiert</h2><p>Diese Website setzt keine Cookies und bindet keine Dienste zur Auswertung oder Werbung ein. Schriften und Skripte liegen auf dem eigenen Server.</p><h2>Hosting</h2><p>Der Entwurf wird bei Vercel gehostet. Beim Aufruf verarbeitet der Anbieter technisch nötige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Seite.</p><h2>Anfragen</h2><p>Das Formular speichert nichts. Es öffnet WhatsApp oder Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Erst wenn Sie dort auf Senden tippen, erreicht sie Aix Clima. Für WhatsApp gelten die Datenschutzhinweise von WhatsApp.</p><h2>Verantwortlich</h2><p>Aix Clima International, {STR}, {PLZ} {ORT}, <a href="mailto:{MAIL}">{MAIL}</a></p></div>"""
