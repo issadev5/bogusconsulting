@@ -25,25 +25,25 @@
 
   /* Menü */
   const burger = $('.burger');
-  const menue = auf => { root.classList.toggle('offen', auf); burger.setAttribute('aria-expanded', auf); document.body.style.overflow = auf ? 'hidden' : ''; };
-  burger.addEventListener('click', () => menue(!root.classList.contains('offen')));
+  const menue = auf => { if (!burger) return; root.classList.toggle('offen', auf); burger.setAttribute('aria-expanded', auf); document.body.style.overflow = auf ? 'hidden' : ''; };
+  if (burger) burger.addEventListener('click', () => menue(!root.classList.contains('offen')));
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('offen')) { menue(false); burger.focus(); } });
   matchMedia('(min-width:941px)').addEventListener('change', () => menue(false));
 
   /* Kopfzeile: Farbe nach Abschnitt, verschwindet beim Runterscrollen */
   let alt = 0; const daumen = $('.daumen'), auftakt = $('.zimmer'), leiste = $('.leiste');
   function kopfzeile() {
-    const y = scrollY, vh = innerHeight; let ton = 'hell'; kopf.style.setProperty('--kt', Math.max(0, leiste.offsetHeight - Math.max(0, y)) + 'px');
+    const y = scrollY, vh = innerHeight; let ton = 'hell'; kopf.style.setProperty('--kt', Math.max(0, (leiste ? leiste.offsetHeight : 0) - Math.max(0, y)) + 'px');
     for (const s of $$('main [data-ton]')) { const r = s.getBoundingClientRect(); if (r.top <= 46 && r.bottom > 46) ton = s.dataset.ton; }
     if ($('.abend') && $('.abend').getBoundingClientRect().top <= -vh * .2) ton = 'dunkel'; if ($('.fuss').getBoundingClientRect().top <= 46) ton = 'dunkel';
     kopf.dataset.ton = ton;
     if (!kopf.contains(document.activeElement) || !document.activeElement.matches(':focus-visible')) kopf.classList.toggle('weg', y > alt + 2 && y > 140 && !root.classList.contains('offen')); if (y < alt - 2) kopf.classList.remove('weg');
-    kopf.classList.toggle('grund', y > 140); daumen.classList.toggle('da', (auftakt || y > vh * .7) && ($('#anfrage') ? $('#anfrage').getBoundingClientRect().top > vh * .8 : true)); alt = y;
+    kopf.classList.toggle('grund', y > 140); if (daumen) daumen.classList.toggle('da', (auftakt || y > vh * .7) && ($('#anfrage') ? $('#anfrage').getBoundingClientRect().top > vh * .8 : true)); alt = y;
   }
   addEventListener('scroll', kopfzeile, { passive: true }); addEventListener('resize', kopfzeile); kopfzeile();
 
   /* Anfrage: baut nur die Nachricht, speichert nichts */
-  const f = $('#anfrage');
+  const f = $('form#anfrage');
   if (f) f.addEventListener('submit', e => {
     e.preventDefault(); const d = new FormData(f), m = $('.meldung', f), fehlt = ['name', 'telefon'].filter(n => !String(d.get(n)).trim());
     ['name', 'telefon'].forEach(n => { f.elements[n].classList.toggle('fehlt', fehlt.includes(n)); f.elements[n].setAttribute('aria-invalid', fehlt.includes(n)); });
@@ -52,22 +52,85 @@
     const t = encodeURIComponent(z.join('\n')); if (e.submitter && e.submitter.dataset.weg === 'mail') location.href = `mailto:info@aixclima.de?subject=${encodeURIComponent('Anfrage: ' + d.get('thema'))}&body=${t}`; else open(`https://wa.me/491739225342?text=${t}`, '_blank', 'noopener');
   });
 
+  /* ---------- Kostenlose Beratung: eine Frage nach der anderen. Baut nur die Nachricht, speichert nichts ---------- */
+  const quiz = $('.quiz');
+  if (quiz) {
+    const q = new URLSearchParams(location.search), alle = $$('.frage', quiz), k = $('.quiz-kopf', quiz), stand = $('p', k), grad = $('output', k), zurueck = $('.zurueck', quiz), weiter = $('.weiter', quiz), melde = $('.meldung', quiz), danke = $('.danke');
+    const wert = n => { const e = quiz.elements[n]; return e ? String(e.value || '').trim() : ''; }, geraet = (q.get('geraet') || '').slice(0, 80); let i = 0, zeiger = false, t = 34, takt = null;
+    const NEU = 'Eine neue Klimaanlage', art = () => { const w = $('[name=wo]:checked', quiz); return w ? w.dataset.art : q.get('fuer') === 'gewerbe' ? 'gewerbe' : 'privat'; };
+    const passt = f => (f.dataset.wenn || '').split(' ').filter(Boolean).every(w => w === 'neu' ? !wert('anliegen') || wert('anliegen') === NEU : w === art()), liste = () => alle.filter(passt);
+    const antwort = n => n === 'ort' ? wert('ort_frei') || wert('ort') : wert(n), ende = () => liste()[i].dataset.frage === 'daten', dabei = n => passt($(`[data-frage=${n}]`, quiz));
+    const fehler = (text, feld) => { melde.textContent = text; melde.hidden = !text; if (feld) feld.focus(); };
+    const schaetzung = () => {
+      const a = wert('anliegen'), eins = 'Ein Raum kostet mit Einbau meist 2.500 bis 4.000 €.', mehr = 'Mehrere Räume kosten mit Einbau meist 4.000 bis 8.000 €.', rest = ' Das sind Schätzpreise aus unserer Erfahrung. Den genauen Preis bekommen Sie nach dem Termin bei Ihnen.';
+      if (a === 'Wartung') return 'Die kleine Wartung kostet 120 bis 180 €, die große mit Prüfung 200 bis 300 €. Das sind Schätzpreise aus unserer Erfahrung.';
+      if (a !== NEU) return '';
+      if (art() === 'gewerbe') return wert('flaeche') === 'Bis 50 m²' ? eins + rest : 'Größere Flächen planen wir einzeln. Den Preis bekommen Sie nach dem Termin bei Ihnen.';
+      return (wert('raeume') === 'Ein Raum' ? eins : wert('raeume') === 'Weiß ich noch nicht' ? eins + ' ' + mehr : mehr) + rest;
+    };
+    const uebersicht = () => [['Wo', wert('wo')], ['Anliegen', wert('anliegen')], ['Gerät', geraet], ['Räume', dabei('raeume') && wert('raeume')], ['Fläche', dabei('flaeche') && wert('flaeche')], ['Zur Miete', dabei('miete') && wert('miete')], ['Zeitpunkt', wert('wann')], ['Ort', antwort('ort')]].filter(x => x[1]);
+    const zeig = (n, fokus) => {
+      const l = liste(); i = Math.max(0, Math.min(n, l.length - 1)); alle.forEach(f => f.classList.toggle('da', f === l[i])); fehler('');
+      const e = ende(), anteil = i / (l.length - 1), ziel = 34 - 12 * anteil, o = { t };
+      quiz.classList.toggle('ende', e); stand.textContent = e ? 'Letzter Schritt' : `Frage ${i + 1} von ${l.length - 1}`; zurueck.hidden = !i; weiter.hidden = e || !antwort(l[i].dataset.frage); k.style.setProperty('--weit', 8 + anteil * 92 + '%');
+      const schreib = () => { t = o.t; grad.textContent = Math.round(t) + ' °C'; }; if (takt) takt.kill();
+      if (ruhig) { o.t = ziel; schreib(); } else takt = gsap.to(o, { t: ziel, duration: .6, ease: 'power2.out', onUpdate: schreib });
+      const a = $('.auswahl', quiz); a.hidden = !e;
+      if (e) {
+        $('dl', a).replaceChildren(...uebersicht().map(([x, y]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = x; dd.textContent = y; d.append(dt, dd); return d; }));
+        $('.schaetzung', a).textContent = schaetzung();
+      }
+      if (!fokus) return;
+      $('legend', l[i]).focus({ preventScroll: true }); const r = quiz.getBoundingClientRect();
+      if (r.top < 0 || r.top > innerHeight * .6) scrollTo({ top: scrollY + r.top - 76, behavior: ruhig ? 'auto' : 'smooth' });
+      if (!ruhig) gsap.fromTo(l[i], { opacity: 0, x: 18 * fokus }, { opacity: 1, x: 0, duration: .34, ease: 'power3.out', clearProps: 'all', overwrite: true });
+    };
+    const vor = () => { const n = liste()[i].dataset.frage; if (!antwort(n)) { fehler(n === 'ort' ? 'Bitte wählen Sie einen Ort oder tragen Sie Ihre PLZ ein.' : 'Bitte wählen Sie eine Antwort.'); return; } history.pushState({ quiz: i + 1 }, ''); zeig(i + 1, 1); };
+    /* Vorauswahl aus der Adresse: Gewerbe, Ort oder Gerät */
+    if (q.get('fuer') === 'gewerbe') { const g = $('.kacheln', quiz); $$('label', g).filter(l => $('[data-art=privat]', l)).forEach(l => g.append(l)); }
+    if (geraet) $('[name=anliegen]', quiz).checked = true;
+    const ort = (q.get('ort') || '').slice(0, 60); if (ort) { const o = $$('[name=ort]', quiz).find(x => x.value === ort); if (o) o.checked = true; else quiz.elements.ort_frei.value = ort; }
+    quiz.classList.add('an'); k.hidden = false; history.replaceState({ quiz: 0 }, ''); zeig(0);
+    /* Mit Maus oder Finger geht es nach der Antwort gleich weiter, mit der Tastatur erst über den Knopf */
+    quiz.addEventListener('pointerdown', () => { zeiger = true; }); quiz.addEventListener('keydown', () => { zeiger = false; });
+    quiz.addEventListener('click', e => {
+      const x = e.target; if (x.type !== 'radio' || x.name === 'anruf') return; if (x.name === 'ort') quiz.elements.ort_frei.value = ''; weiter.hidden = false; fehler('');
+      if (zeiger) { zeiger = false; const n = i; setTimeout(() => { if (n === i) vor(); }, ruhig ? 0 : 230); }
+    });
+    quiz.elements.ort_frei.addEventListener('input', () => { if (wert('ort_frei')) $$('[name=ort]', quiz).forEach(x => { x.checked = false; }); weiter.hidden = !antwort('ort'); });
+    weiter.addEventListener('click', vor); zurueck.addEventListener('click', () => history.back());
+    addEventListener('popstate', e => { if (e.state && e.state.quiz !== undefined && !quiz.hidden) { const n = e.state.quiz; zeig(n, n < i ? -1 : 1); } });
+    quiz.addEventListener('submit', e => {
+      e.preventDefault(); if (!ende()) { vor(); return; }
+      const F = quiz.elements, mail = wert('email'), falsch = ['name', 'telefon'].filter(n => !wert(n));
+      if (!falsch.includes('telefon') && wert('telefon').replace(/\D/g, '').length < 5) falsch.push('telefon'); if (mail && !F.email.validity.valid) falsch.push('email');
+      ['name', 'telefon', 'email'].forEach(n => { F[n].classList.toggle('fehlt', falsch.includes(n)); F[n].setAttribute('aria-invalid', falsch.includes(n)); });
+      if (falsch.length) { const TEXT = { name: falsch[1] === 'telefon' ? 'Bitte tragen Sie Namen und Telefonnummer ein.' : 'Bitte tragen Sie Ihren Namen ein.', telefon: 'Bitte tragen Sie Ihre Telefonnummer ein, damit wir zurückrufen können.', email: 'Die E-Mail-Adresse scheint nicht zu stimmen.' }; fehler(TEXT[falsch[0]], F[falsch[0]]); return; }
+      const z = ['Guten Tag,', '', 'ich möchte eine kostenlose Beratung.', '', ...uebersicht().map(([a, b]) => `${a}: ${b}`), '', `Name: ${wert('name')}`, `Telefon: ${wert('telefon')}`];
+      if (mail) z.push(`E-Mail: ${mail}`); if (wert('anruf') !== 'Egal') z.push(`Anruf am besten: ${wert('anruf')}`); if (wert('text')) z.push('', wert('text'));
+      const txt = encodeURIComponent(z.join('\n')), perMail = Boolean(e.submitter && e.submitter.dataset.weg === 'mail'), url = perMail ? `mailto:info@aixclima.de?subject=${encodeURIComponent('Kostenlose Beratung: ' + wert('anliegen'))}&body=${txt}` : `https://wa.me/491739225342?text=${txt}`;
+      if (perMail) location.href = url; else open(url, '_blank', 'noopener');
+      $('b', danke).textContent = perMail ? 'Ihrem E-Mail-Programm' : 'WhatsApp'; const a = $('.knopf.rot', danke); a.href = url; if (perMail) a.removeAttribute('target');
+      quiz.hidden = true; danke.hidden = false; $('h3', danke).focus({ preventScroll: true }); danke.scrollIntoView({ block: 'center', behavior: ruhig ? 'auto' : 'smooth' });
+    });
+  }
+
   /* ---------- Zimmer: draußen flimmert die Hitze, drinnen wird es kühl ---------- */
   if (auftakt) {
     const still = ruhig || /[?&]still/.test(location.search), kuehl = $('.kuehl'), knopf = $('.schalter button'), zahl = $('.schalter output'), hoch = matchMedia('(max-aspect-ratio:1/1)'), weit = matchMedia('(min-aspect-ratio:15/8)');
     const z = { r: 150, t: 22, wind: 0 }; let an = true, sichtbar = true, lauf = null;
     /* Figur im Sessel. Haltung als eine Zahl: 0 bis 3 Stirn wischen, 3 bis 17 zurücklehnen, 17 bis 18 durchatmen */
-    const FIG = { n: 19, sp: 5, aus: 3, an: 17 }, fig = { p: FIG.an, alt: -1, da: false }; let figLauf = null; const flaechen = ['heiss', 'kuehl'].map(k => ({ k, c: $('.' + k + ' .mensch'), b: null }));
+    const FIG = { n: 19, sp: 5, aus: 3, an: 17 }, fig = { p: FIG.an, alt: -1, da: false }; let figLauf = null; const flaechen = ['heiss', 'kuehl'].map(k => ({ k, c: $('.' + k + ' .mensch'), b: null })).filter(f => f.c);
     const figLaden = () => Promise.all(flaechen.map(f => { const b = new Image(); b.fetchPriority = 'low'; b.src = `/assets/img/mensch-${f.k}${hoch.matches ? '-hoch' : ''}.webp`; return b.decode().then(() => { f.b = b; f.w = b.width / FIG.sp; f.h = b.height / Math.ceil(FIG.n / FIG.sp); f.c.width = f.w; f.c.height = f.h; }); })).then(() => { fig.da = true; fig.alt = -1; figZeig(); flaechen.forEach(f => f.c.classList.add('da')); });
     const figZeig = () => { if (!fig.da || Math.abs(fig.p - fig.alt) < .004) return; fig.alt = fig.p; const i = Math.min(FIG.n - 1, Math.floor(fig.p)), q = fig.p - i;
       for (const f of flaechen) { const x = f.c.getContext('2d'), mal = (j, a) => { x.globalAlpha = a; x.drawImage(f.b, (j % FIG.sp) * f.w, Math.floor(j / FIG.sp) * f.h, f.w, f.h, 0, 0, f.w, f.h); }; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, f.w, f.h); x.globalCompositeOperation = 'lighter'; mal(i, 1 - q); if (q > .001 && i + 1 < FIG.n) mal(i + 1, q); } };
-    const figRuhe = () => { if (figLauf) figLauf.kill(); if (still) { fig.p = an ? FIG.an : FIG.aus; figZeig(); return; }
+    const figRuhe = () => { if (!flaechen.length) return; if (figLauf) figLauf.kill(); if (still) { fig.p = an ? FIG.an : FIG.aus; figZeig(); return; }
       figLauf = an ? gsap.timeline({ repeat: -1, yoyo: true, onUpdate: figZeig }).to(fig, { p: FIG.an + 1, duration: 2.6, ease: 'sine.inOut' })
         : gsap.timeline({ repeat: -1, repeatDelay: .5, onUpdate: figZeig }).to(fig, { p: 0, duration: .62, ease: 'power2.inOut' }).to(fig, { p: FIG.aus, duration: .75, ease: 'power1.inOut' }, '+=.14').to(fig, { p: .4, duration: .5, ease: 'power2.inOut' }).to(fig, { p: FIG.aus, duration: .9, ease: 'power2.inOut' }); };
-    const figWechsel = dauer => { if (figLauf) figLauf.kill(); if (still) { figRuhe(); return; } figLauf = gsap.timeline({ onUpdate: figZeig, onComplete: figRuhe }); if (an && fig.p < FIG.aus) figLauf.to(fig, { p: FIG.aus, duration: dauer * .3, ease: 'power2.inOut' }, 0);
+    const figWechsel = dauer => { if (!flaechen.length) return; if (figLauf) figLauf.kill(); if (still) { figRuhe(); return; } figLauf = gsap.timeline({ onUpdate: figZeig, onComplete: figRuhe }); if (an && fig.p < FIG.aus) figLauf.to(fig, { p: FIG.aus, duration: dauer * .3, ease: 'power2.inOut' }, 0);
       figLauf.to(fig, { p: an ? FIG.an : FIG.aus, duration: an ? 1.9 : 1.2, ease: 'power2.inOut' }, an ? dauer * .32 : dauer * .12); };
     const figFertig = (navigator.connection && navigator.connection.saveData ? Promise.reject() : figLaden()).catch(() => {}); hoch.addEventListener('change', () => { figLaden().catch(() => {}); });
-    const zeig = () => { kuehl.classList.toggle('ganz', z.r >= 149.5); kuehl.style.visibility = z.r <= .5 ? 'hidden' : ''; kuehl.style.setProperty('--r', z.r + '%'); zahl.textContent = Math.round(z.t) + ' °C'; };
+    const zeig = () => { kuehl.classList.toggle('ganz', z.r >= 149.5); kuehl.style.visibility = z.r <= .5 ? 'hidden' : ''; kuehl.style.setProperty('--r', z.r + '%'); if (!flaechen.length) auftakt.style.setProperty('--r', z.r + '%'); zahl.textContent = Math.round(z.t) + ' °C'; };
     const schalte = (neu, dauer) => { an = neu; knopf.setAttribute('aria-checked', an); if (lauf) lauf.kill(); figWechsel(dauer); if (still) { Object.assign(z, { r: an ? 150 : 0, t: an ? 22 : 34 }); zeig(); return; }
       lauf = gsap.timeline({ onUpdate: zeig, onComplete: zeig }).to(z, { r: an ? 150 : 0, duration: dauer, ease: an ? 'power1.inOut' : 'power2.inOut' }, 0).to(z, { t: an ? 22 : 34, duration: dauer * .9, ease: 'power1.out' }, 0).to(z, { wind: an ? 1 : 0, duration: an ? .9 : .5, ease: 'power1.out' }, 0); };
     knopf.addEventListener('click', () => schalte(!an, an ? 1.9 : 2.3)); requestAnimationFrame(() => auftakt.classList.add('bereit'));
@@ -128,6 +191,9 @@
     ScrollTrigger.create({ trigger: '.still-geraet', start: 'top 70%', end: 'bottom -20%', onToggle: s => { an = s.isActive; if (an) { mass(); gsap.to(k, { v: 1, duration: 2, ease: 'power1.in', overwrite: true }); } } });
     gsap.from(geraet, { y: -40, ease: 'none', scrollTrigger: { trigger: '.still', start: 'top bottom', end: 'top 10%', scrub: true } });
   }
+
+  /* Inverter: beide Kurven zeichnen sich, erst die unruhige, dann die ruhige */
+  if ($('.inverter')) gsap.timeline({ scrollTrigger: { trigger: '.inverter', start: 'top 72%' } }).fromTo('.inverter .alt', { '--zug': 1 }, { '--zug': 0, duration: 2.2, ease: 'power1.inOut' }).fromTo('.inverter .neu', { '--zug': 1 }, { '--zug': 0, duration: 2.2, ease: 'power1.inOut' }, .5);
 
   const mm = gsap.matchMedia();
   mm.add('(min-width:761px)', () => {

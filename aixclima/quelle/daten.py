@@ -44,7 +44,43 @@ FAQ = [
   ("Wie halte ich die Stromkosten niedrig?", "Geräte mit A+++ senken den Verbrauch um 30 bis 50 Prozent. Dazu helfen Timer und Nachtmodus. Eine regelmäßige Wartung vermeidet 10 bis 20 Prozent Mehrverbrauch."),
   ("Was tun bei Geruch oder schwacher Kühlung?", "Reinigen Sie zuerst den Filter oder tauschen Sie ihn aus. Bleibt der Geruch, hilft eine professionelle Desinfektion. Kühlt die Anlage schwach, lassen Sie prüfen, ob Kältemittel austritt."),
   ("Kommen Sie zur Beratung vorbei?", "Ja, unverbindlich und kostenlos in unserer Region. Wir sehen uns die Räume an und planen danach die passende Anlage. Rufen Sie an oder schreiben Sie uns."),
+  ("Kühlt eine Klimaanlage wirklich oder ist das nur Luftzug?", "Sie kühlt wirklich. Das Gerät innen nimmt die Wärme aus der Raumluft auf, das Kältemittel trägt sie nach draußen, und das Außengerät gibt sie dort ab. Die Temperatur im Raum sinkt messbar. Ein Ventilator kann das nicht, er bewegt die warme Luft nur."),
+  ("Wie groß muss die Klimaanlage sein?", "Als grobe Faustregel rechnet man mit 60 bis 100 Watt Kühlleistung pro Quadratmeter. Unterm Dach, bei großen Fenstern oder vielen Menschen im Raum braucht es mehr. Beim Termin sehen wir uns den Raum an und rechnen es genau aus."),
+  ("Gibt es Vorgaben für die Temperatur am Arbeitsplatz?", "Ja, die Technische Regel für Arbeitsstätten ASR A3.5. Über 26 Grad soll der Arbeitgeber etwas gegen die Hitze tun, über 30 Grad muss er. Über 35 Grad ist ein Raum ohne besondere Schutzmaßnahmen nicht als Arbeitsraum geeignet."),
+  ("Was kostet eine Klimaanlage für einen Betrieb?", "Ein einzelner Büroraum liegt mit Einbau bei 2.500 bis 4.000 €, mehrere Räume bei 4.000 bis 8.000 €. Das sind Schätzpreise aus unserer Erfahrung. Hallen, Kühlräume und ganze Gebäude planen wir einzeln, den Preis bekommen Sie nach dem Termin bei Ihnen."),
 ]
+
+# Startseite: was eine Klimaanlage im Alltag ändert. (Zeichen, Überschrift, Text)
+NUTZEN = [
+  ("mond", "Nachts durchschlafen", "Sie stellen die Temperatur ein, und die Anlage hält sie bis zum Morgen. Im Leisebetrieb hören Sie davon kaum etwas."),
+  ("schlauch", "Kein Ventilator, kein Schlauch", "Das Gerät hängt oben an der Wand. Nichts steht im Weg, kein Fenster muss offen bleiben und kein Wassertank läuft voll."),
+  ("dach", "Auch unterm Dach auszuhalten", "Schlafzimmer, Kinderzimmer, Homeoffice: Räume, die Sie im Juli sonst meiden, können Sie wieder ganz normal benutzen."),
+  ("tropfen", "Weniger schwül", "Beim Kühlen zieht die Anlage Feuchtigkeit aus der Luft. Das merken Sie besonders an den drückenden Tagen vor einem Gewitter."),
+]
+# Vergleich: (Bild, Breite, Höhe, Name, Ergebnis, Text, Stufe)
+VERGLEICH = [
+  ("ventilator", "Ventilator", "Der Raum bleibt warm", "Er bewegt die warme Luft nur. Das tut auf der Haut kurz gut, im Zimmer wird es aber kein Grad kühler.", "heiss"),
+  ("mobil", "Mobiles Gerät", "Hilft ein bisschen", "Es bläst die Abluft durch den Schlauch nach draußen. Durch das offene Fenster strömt warme Luft nach. Und der Kompressor brummt im Zimmer.", "lau"),
+  ("klima", "Fest eingebaute Klimaanlage", "Der ganze Raum wird kühl", "Sie holt die Wärme aus dem Zimmer und gibt sie draußen ab. Das Fenster bleibt zu, und die Temperatur, die Sie einstellen, wird gehalten.", "kuehl"),
+]
+# Erfahrung und Arbeitsweise, nach den Aussagen auf www.aixclima.de
+VERTRAUEN = [
+  ("Beratung vor Ort", "Wir sehen uns Ihre Räume an, rechnen die Leistung aus und empfehlen, was Sie wirklich brauchen."),
+  ("Kosten im Blick", "Sie wissen vor dem Einbau, was die Anlage kostet. Kurze Wege im Betrieb halten den Preis vernünftig."),
+  ("Alles aus einer Hand", "Gerät, Leitungen, Einbau und Wartung kommen von uns. Sie haben immer denselben Ansprechpartner."),
+  ("Geräte mit Gewährleistung", "Wir bauen nur Geräte bekannter Hersteller ein, zum Beispiel von Toshiba und Samsung."),
+]
+ABLAUF = [("Termin bei Ihnen", "Wir schauen uns alles vor Ort an. In unserer Region ist das kostenlos und unverbindlich."), ("Planung", "Wie groß ist der Raum, wo steht die Sonne, wo passt das Außengerät hin? Danach wissen Sie, welche Anlage Sie brauchen."), ("Einbau", "Eine Anlage für einen Raum ist nach ein bis zwei Tagen fertig. Danach können Sie einschalten."), ("Wartung", "Einmal im Jahr reinigen und prüfen wir das Gerät. So kühlt es gut und riecht nicht.")]
+ABLAUF_G = [("Termin im Betrieb", "Wir sehen uns Räume, Maschinen und Leitungswege an. In unserer Region ist das kostenlos und unverbindlich."), ("Planung", "Wir rechnen aus, wie viel Kälte Sie brauchen, und klären, wo die Außengeräte stehen können."), ("Einbau", "Wann wir bei Ihnen arbeiten, sprechen wir vorher mit Ihnen ab. Kernbohrungen und Leitungen gehören dazu."), ("Wartung", "Einmal im Jahr reinigen und prüfen wir die Anlage, alle zwei bis drei Jahre auch die Dichtheit.")]
+# Gewerbeseite
+STUFEN = [("26", "Über 26 °C", "soll der Arbeitgeber etwas gegen die Hitze tun."), ("30", "Über 30 °C", "muss er wirksame Maßnahmen ergreifen."), ("35", "Über 35 °C", "ist der Raum ohne besondere Schutzmaßnahmen nicht mehr als Arbeitsraum geeignet.")]
+BEREICHE = [
+  ("fassade", "Büro und Praxis", "Ihr Team kann auch an heißen Tagen konzentriert arbeiten, und im Wartezimmer schwitzt niemand. Jeder Raum lässt sich einzeln einstellen."),
+  ("lokal", "Laden und Gastronomie", "Deckenkassetten verteilen die kühle Luft gleichmäßig und brauchen keinen Platz an der Wand. Ihre Gäste bleiben auch im August gern sitzen."),
+  ("saal", "Saal und Seminarraum", "Viele Menschen bringen viel Wärme mit. Runde Kassetten an der Decke blasen in alle Richtungen, so sitzt niemand direkt im Luftstrom."),
+  ("flachdach", "EDV-Raum, Lager und Produktion", "Server, Maschinen und Ware brauchen das ganze Jahr Kühlung. Dafür bauen wir Klimaanlagen, Kühlräume und Prozesskühlung."),
+]
+SYSTEME = [("Split", "Ein Raum", "Ein Gerät innen, eines außen. Für das einzelne Büro, den Laden oder den EDV-Raum."), ("Multi-Split", "Mehrere Räume", "Mehrere Innengeräte hängen an einem Außengerät. Für Praxis, Kanzlei oder Etage."), ("VRV-System", "Ganzes Gebäude", "Viele Innengeräte an einem gemeinsamen Netz, jeder Raum wird einzeln geregelt. Kühlt und heizt."), ("Kälteanlage", "Ware und Maschinen", "Kühlraum, Tiefkühllager oder Prozesskühlung, ausgelegt auf das, was Sie kühlen müssen.")]
 
 _ar = ["ECO Digital Inverter, selbstreinigend und sehr leise", "Kühlen, heizen, entfeuchten und ventilieren", "Kühlbetrieb bis -15 °C Außentemperatur mit Winterbetriebseinrichtung", "Vier Ventilatorstufen, automatischer Betriebsartenwechsel", "Good Sleep Mode und Silent Mode", "Full-HD-Filter 60, korrosionsgeschützte Wärmetauscher", "Infrarotfernbedienung mit 24-Stunden-Timer inklusive"]
 _ce = ["ECO Digital Inverter, selbstreinigend und sehr leise", "SmartThings-WLAN, Sprachsteuerung und GPS-Geofencing", "Kühlen, heizen, entfeuchten und ventilieren", "Vier Ventilatorstufen, automatischer Betriebsartenwechsel", "Good Sleep Mode und Silent Mode", "Full-HD-Filter 60, korrosionsgeschützte Wärmetauscher", "Infrarotfernbedienung mit 24-Stunden-Timer inklusive"]
@@ -73,3 +109,19 @@ STIMMEN = [
   ("Der Techniker war pünktlich und hat seine Arbeit sehr gewissenhaft ausgeführt. Ich war insgesamt sehr zufrieden!", "Burkhard", "Klimaanlage installieren"),
 ]
 ORTE = [("Herzogenrath", 50.868, 6.094), ("Aachen", 50.776, 6.084), ("Würselen", 50.819, 6.130), ("Alsdorf", 50.877, 6.163), ("Baesweiler", 50.910, 6.186), ("Eschweiler", 50.818, 6.263), ("Stolberg", 50.770, 6.226), ("Übach-Palenberg", 50.921, 6.119), ("Geilenkirchen", 50.966, 6.119), ("Jülich", 50.922, 6.358)]
+
+NUTZEN_G = [
+  ("Klarer Kopf bei der Arbeit", "Wer nicht schwitzt, arbeitet ruhiger und macht weniger Fehler."),
+  ("Gäste und Kunden bleiben", "In einem kühlen Laden sieht man sich in Ruhe um, im Lokal bestellt man noch etwas."),
+  ("Vorgaben im Griff", "Über 30 Grad muss der Arbeitgeber handeln. Mit einer Anlage halten Sie die Temperatur."),
+  ("Technik läuft weiter", "Server, Maschinen und Ware bleiben auf der Temperatur, die sie brauchen."),
+]
+# Fragen auf der Beratungsseite: (Name, Frage, Hinweis, Antworten, Bedingung). Bedingung: nur zeigen, wenn die genannte Antwort passt
+WO = [("Wohnung", "privat", "quiz-wohnung"), ("Haus", "privat", "quiz-haus"), ("Büro oder Praxis", "gewerbe", "quiz-buero"), ("Laden oder Lokal", "gewerbe", "quiz-lokal"), ("Halle oder Saal", "gewerbe", "quiz-saal"), ("EDV-Raum oder Lager", "gewerbe", "quiz-dach")]
+QUIZ = [
+  ("anliegen", "Was brauchen Sie?", "", ["Eine neue Klimaanlage", "Wartung", "Reparatur", "Kältetechnik oder Lüftung"], ""),
+  ("raeume", "Wie viele Räume sollen kühl werden?", "", ["Ein Raum", "Zwei Räume", "Drei oder mehr", "Weiß ich noch nicht"], "neu privat"),
+  ("flaeche", "Wie groß ist die Fläche ungefähr?", "", ["Bis 50 m²", "50 bis 150 m²", "Über 150 m²", "Weiß ich noch nicht"], "neu gewerbe"),
+  ("miete", "Wohnen Sie zur Miete?", "Zur Miete brauchen Sie für den Einbau das Okay vom Vermieter. Beraten lassen können Sie sich auch vorher.", ["Nein, es gehört uns", "Ja, Vermieter ist einverstanden", "Ja, noch nicht gefragt"], "neu privat"),
+  ("wann", "Wann soll es losgehen?", "", ["So bald wie möglich", "In den nächsten drei Monaten", "Bis zum nächsten Sommer", "Ich informiere mich erst"], ""),
+]

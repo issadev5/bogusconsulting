@@ -1,7 +1,7 @@
 """Kühles Zimmer, draußen Hitze. Drei Lichtdurchgänge als EXR (sonne, himmel, fuell), Fenster bleibt transparent."""
 import bpy, math, random, argparse, os
 from mathutils import Vector, noise
-P = argparse.ArgumentParser(); P.add_argument('--w', type=int, default=960); P.add_argument('--h', type=int, default=540); P.add_argument('--spp', type=int, default=24); P.add_argument('--out', default='out/raum'); P.add_argument('--hoch', action='store_true'); P.add_argument('--ohne', action='store_true'); P.add_argument('--weit', action='store_true'); P.add_argument('--mensch', default=''); P.add_argument('--rand', default=''); P.add_argument('--nur', default='sonne,himmel,fuell'); a = P.parse_args()
+P = argparse.ArgumentParser(); P.add_argument('--w', type=int, default=960); P.add_argument('--h', type=int, default=540); P.add_argument('--spp', type=int, default=24); P.add_argument('--out', default='out/raum'); P.add_argument('--hoch', action='store_true'); P.add_argument('--ohne', action='store_true'); P.add_argument('--weit', action='store_true'); P.add_argument('--buero', action='store_true'); P.add_argument('--mensch', default=''); P.add_argument('--rand', default=''); P.add_argument('--nur', default='sonne,himmel,fuell'); a = P.parse_args()
 random.seed(3); bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; D = bpy.data
 def mat(n, c, r=.6, spec=.3, **k):
     m = D.materials.new(n); m.use_nodes = True; s = m.node_tree.nodes['Principled BSDF']; s.inputs['Base Color'].default_value = (*c, 1); s.inputs['Roughness'].default_value = r; s.inputs['Specular IOR Level'].default_value = spec
@@ -76,8 +76,24 @@ for x in (-1, 1):
     for y in (-1, 1): teile.append(rohr((x * .36, y * .30 + .02, .30), (x * .41, y * .36 + .02, 0), .017, HOLZ2))
 for o in teile: o.parent = S
 S.location = (.82, .30, 0) if a.hoch else (2.25, .62, 0); S.rotation_euler[2] = math.radians(-33); S.scale = (1.08, 1.08, 1.08)
+if a.buero:  # Gewerbe: Schreibtisch statt Sessel, die Figur sitzt dahinter und schaut ins Zimmer
+    for o in teile: o.hide_render = True
+    EICHE2, nt, s = mat('eiche2', (.60, .45, .31), .45, .35); bump(nt, s, 5, .10, .003, sc3=(.6, 9, 9)); LAPTOP, _, _ = mat('laptop', (.62, .65, .68), .32, .5, Metallic=.85); NETZ2, nt, s = mat('netz2', (.16, .21, .25), .85, .15); bump(nt, s, 320, .5, .002); BLAU, _, _ = mat('blau', (.10, .25, .36), .6); PAPIER, _, _ = mat('papier', (.88, .88, .86), .9); BILDSCHIRM, _, _ = mat('bs', (.75, .85, .9), .4)
+    def rein(*l):
+        for o in l: o.parent = S
+    bw = .78 if a.hoch else 1.0
+    rein(box(-bw, bw, -1.02, -.30, .712, .742, EICHE2, .004)); rein(box(-bw + .03, bw - .03, -.98, -.962, .30, .71, WEISS, .003))
+    for x in (-bw + .05, bw - .05):
+        rein(rohr((x, -.97, 0), (x, -.97, .712), .019, WEISS), rohr((x, -.35, 0), (x, -.35, .712), .019, WEISS), rohr((x, -.97, .70), (x, -.35, .70), .014, WEISS))
+    # Laptop, man sieht den Deckel von hinten
+    rein(box(-.165, .165, -.74, -.51, .742, .756, LAPTOP, .004)); d = box(-.165, .165, -.004, .004, 0, .225, LAPTOP, .003); d.location = (0, -.742, .752); d.rotation_euler[0] = math.radians(17); rein(d)
+    rein(box(-.72 * bw, -.72 * bw + .21, -.86, -.56, .742, .746, PAPIER), box(-.72 * bw + .012, -.72 * bw + .222, -.85, -.55, .746, .750, PAPIER), box(.44 * bw, .44 * bw + .17, -.84, -.60, .742, .768, BLAU, .003), box(.44 * bw + .008, .44 * bw + .16, -.832, -.608, .768, .786, PAPIER, .002))
+    # Bürostuhl
+    rein(polster(.50, .48, .09, (0, .02, .465), (0, 0, 0), NETZ2, .04, .01), polster(.46, .07, .56, (0, .285, .84), (math.radians(-9), 0, 0), NETZ2, .03, .008), rohr((0, .03, .42), (0, .03, .10), .028, METALL), rohr((0, .26, .46), (0, .30, .70), .018, METALL))
+    for i in range(5): w = 2 * math.pi * i / 5 + .3; rein(rohr((0, .03, .10), (.29 * math.cos(w), .03 + .29 * math.sin(w), .07), .016, METALL), rohr((.29 * math.cos(w) - .012, .03 + .29 * math.sin(w), .03), (.29 * math.cos(w) + .012, .03 + .29 * math.sin(w), .03), .03, DUNKEL))
+    S.location = (.90, .95, 0) if a.hoch else (2.30, 1.02, 0); S.rotation_euler[2] = math.radians(-17); S.scale = (1.06, 1.06, 1.06)
 # Beistelltisch mit Glas und Karaffe
-TX, TY, TZ = -5 if a.hoch else 1.17, .50, .50  # beim Handybild außerhalb, dort sitzt der Schalter
+TX, TY, TZ = -5 if a.hoch or a.buero else 1.17, .50, .50  # beim Handybild außerhalb, dort sitzt der Schalter
 bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=.235, depth=.022, location=(TX, TY, TZ - .011)); o = bpy.context.object; o.data.materials.append(WEISS); b = o.modifiers.new('b', 'BEVEL'); b.width = .005; b.segments = 3; bpy.ops.object.shade_smooth_by_angle(); rohr((TX, TY, 0), (TX, TY, TZ - .02), .014, METALL); bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=.14, depth=.012, location=(TX, TY, .006)); bpy.context.object.data.materials.append(METALL)
 GLAS, _, _ = mat('glas', (1, 1, 1), .0, .5, Transmission_Weight=1.0, IOR=1.47); WASSER, _, _ = mat('wasser', (.93, .98, 1), 0, .5, Transmission_Weight=1.0, IOR=1.33); EIS, nt, s = mat('eis', (.96, .99, 1), .08, .5, Transmission_Weight=.86, IOR=1.31)
 def dreh(prof, m, loc, n=48):
@@ -85,6 +101,8 @@ def dreh(prof, m, loc, n=48):
 gl = (TX - .06, TY - .08, TZ + .001); dreh([(.0001, 0), (.036, 0), (.040, .13), (.0375, .13), (.034, .010), (.0001, .010)], GLAS, gl); dreh([(.0001, .0105), (.0337, .0105), (.0366, .098), (.0001, .098)], WASSER, gl)
 for i in range(5): o = box(-.0125, .0125, -.0125, .0125, -.0125, .0125, EIS, .003); o.location = (gl[0] + random.uniform(-.015, .015), gl[1] + random.uniform(-.015, .015), gl[2] + .055 + i * .014); o.rotation_euler = [random.uniform(0, 3) for _ in range(3)]
 ka = (TX + .07, TY + .05, TZ + .001); dreh([(.0001, 0), (.052, 0), (.055, .02), (.052, .11), (.030, .17), (.026, .205), (.032, .235), (.030, .235), (.0235, .205), (.0275, .17), (.049, .11), (.052, .02), (.049, .006), (.0001, .006)], GLAS, ka); dreh([(.0001, .0065), (.0485, .0065), (.0515, .021), (.0486, .11), (.036, .148), (.0001, .148)], WASSER, ka)
+if a.buero:  # Tasse und Wasserglas auf dem Schreibtisch
+    for q, l in ((dreh([(.0001, 0), (.034, 0), (.040, .085), (.0365, .085), (.031, .008), (.0001, .008)], WEISS, (0, 0, 0)), (.27, -.62, .7425)), (dreh([(.0001, 0), (.032, 0), (.036, .12), (.0335, .12), (.030, .009), (.0001, .009)], GLAS, (0, 0, 0)), (-.30, -.60, .7425)), (dreh([(.0001, .0095), (.0297, .0095), (.0326, .085), (.0001, .085)], WASSER, (0, 0, 0)), (-.30, -.60, .7425))): q.parent = S; q.location = l
 # Teppich
 TEP, nt, s = mat('teppich', (.70, .75, .77), 1, .02); bump(nt, s, 90, 1, .02); o = box(.55, 3.75, -.75, 1.35, 0, .016, TEP, .006)
 # Pflanze in der Ecke
