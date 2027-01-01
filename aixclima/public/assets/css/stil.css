@@ -38,6 +38,7 @@ p{text-wrap:pretty}a,button,summary,label{touch-action:manipulation}button{font:
 
 /* Kopf */
 .kopf{position:fixed;inset:var(--kt,var(--leiste)) 0 auto;z-index:50;display:flex;align-items:center;gap:clamp(14px,2vw,34px);padding:max(16px,env(safe-area-inset-top)) var(--rand) 14px;color:var(--tinte);transition:color .35s,transform .45s var(--weich),background-color .35s}
+html:not(.js) .kopf{position:absolute}
 .kopf[data-ton=dunkel]{color:#fff}.kopf.weg{transform:translateY(-105%)}.kopf.grund{background:rgba(243,248,250,.93)}.kopf.grund[data-ton=dunkel]{background:rgba(4,32,47,.93)}
 .kopf-logo{margin-right:auto}.kopf>.knopf{transition:opacity .3s,visibility .3s,background-color .25s}.logo{width:clamp(136px,11.5vw,184px);height:auto;fill:currentColor}
 .kopf-nav{display:flex;gap:clamp(14px,1.8vw,32px)}.kopf-nav>a{text-decoration:none;font-weight:520;font-size:17px;padding:10px 0;position:relative}
@@ -59,7 +60,8 @@ main{background:linear-gradient(var(--luftig) 1100px,var(--firn) 2400px)}
 html:not(.js) .betrieb .heiss{visibility:hidden}
 /* Büro: zwei feste Haltungen. Die heiße verschwindet erst, wo die kühle Fassung schon ganz deckt, sonst schiene sie durchs Fenster */
 .betrieb.bereit .heiss{-webkit-mask-image:radial-gradient(circle farthest-corner at var(--gx) var(--gy),transparent calc(var(--r,150%) - 52%),#000 calc(var(--r,150%) - 38%));mask-image:radial-gradient(circle farthest-corner at var(--gx) var(--gy),transparent calc(var(--r,150%) - 52%),#000 calc(var(--r,150%) - 38%))}
-.zimmer-text{position:absolute;left:var(--rand);top:max(var(--H)*.36,245px);width:min(48vw,900px)}
+.zimmer-text{position:absolute;left:var(--rand);top:max(var(--H)*.36,245px);width:min(48vw,var(--tb,900px))}
+.betrieb{--tb:1010px;--tw:1180px}
 .zimmer h1{line-height:1}.zimmer h1 .gross{display:block;font-size:clamp(36px,min(4.4vw,8.2vh),94px);line-height:1.04;letter-spacing:-.03em;font-weight:540;white-space:nowrap}
 .zeile{padding-bottom:.22em}.zeile-mask{margin-bottom:-.22em}
 .zimmer h1 .unter i{font-style:normal}.zimmer h1 .unter{display:block;margin-top:1em;font-size:clamp(17px,1.3vw,22px);font-weight:480;font-stretch:104%;letter-spacing:-.004em;line-height:1.42;max-width:27em;text-wrap:balance}
@@ -237,7 +239,7 @@ figcaption{margin-top:12px;font-size:16px;color:var(--grau);line-height:1.4;max-
 @media(max-aspect-ratio:1/1) and (max-width:760px){.zimmer{--db:calc(56px + env(safe-area-inset-bottom))}}
 @media(max-aspect-ratio:1/1) and (max-width:600px) and (max-height:730px){.zimmer h1 .vorweg{display:none}}
 @media(max-aspect-ratio:1/1) and (max-width:600px){.zimmer{--tx:184px}.zimmer .reihe{display:none}}
-@media(max-aspect-ratio:1/1) and (max-width:340px){.zimmer{--tx:210px}}
+@media(max-aspect-ratio:1/1) and (max-width:340px){.zimmer{--tx:210px}.zimmer:not(.betrieb) h1 .gross{font-size:min(8.9vw,5.9svh)}}
 @media(max-width:760px){
 body{--leiste:42px}.leiste{justify-content:space-between;font-size:15.5px;gap:12px}.weiche a{padding:0 15px}.weiche{margin-left:calc(var(--rand)*-1)}.leiste .ab-m{display:none}.lob{display:none}
 .daumen{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--firn);opacity:.999;padding-bottom:env(safe-area-inset-bottom);transform:translateY(110%);transition:transform .45s var(--weich)}.daumen.da{transform:none}.daumen a{display:grid;place-items:center;height:56px;text-decoration:none;font-weight:560;font-size:16.5px}.daumen .rot{background:var(--signal);color:#fff}.offen .daumen{transform:translateY(110%)}
@@ -253,7 +255,7 @@ body{--leiste:42px}.leiste{justify-content:space-between;font-size:15.5px;gap:12
 @media(max-width:600px){.leiste i{display:none}}@media(max-width:340px){.leiste{font-size:14px}.weiche a{padding:0 11px}}
 @media(max-height:760px),(max-width:1240px){.lob{display:none}}
 /* Extra breit (ab 15:8, bis 32:9 und weiter): eigenes 4:1-Zimmer, links und rechts kommt Wand dazu, oben fehlt nichts */
-@media(min-aspect-ratio:15/8){.zimmer{--W:max(100vw,var(--H)*4)}.szene{aspect-ratio:4/1;left:calc((100vw - var(--W))*.66);--gx:47.96%}.zimmer-text{width:min(48vw,1090px)}.zimmer h1 .gross{font-size:clamp(34px,min(4vw,8.4vh),110px)}.raum .titel-bild img{object-position:58% 30%}.titel.raum h1{max-width:min(45vw,1000px)}}
+@media(min-aspect-ratio:15/8){.zimmer{--W:max(100vw,var(--H)*4)}.szene{aspect-ratio:4/1;left:calc((100vw - var(--W))*.66);--gx:47.96%}.zimmer-text{width:min(48vw,var(--tw,1090px))}.zimmer h1 .gross{font-size:clamp(34px,min(4vw,8.4vh),110px)}.raum .titel-bild img{object-position:58% 30%}.titel.raum h1{max-width:min(45vw,1000px)}}
 @media(min-width:2200px){.preise-bild img{width:100%}.leute-bild{margin-left:0}.gebiet{padding:0 var(--rand)}.gebiet-text{padding-left:0}.karte{width:100%}.titel.raum h1{max-width:min(45vw,1000px)}}
 /* Handy quer und sehr niedrige Fenster */
 @media(max-height:560px) and (min-aspect-ratio:101/100){.leiste{display:none}body{--leiste:0px}:root{--rand:max(clamp(20px,4.6vw,76px),env(safe-area-inset-left),env(safe-area-inset-right))}.zimmer{--M:390px}.zimmer-text{top:max(33svh,128px)}.zimmer h1 .unter{font-size:16px;margin-top:.7em;max-width:21em}.zimmer h1 .unter i{display:none}.zimmer .reihe{margin-top:14px;flex-wrap:nowrap}.lob{display:none}.zimmer .knopf{min-height:46px;padding:0 20px}.schalter{top:auto;bottom:12px;left:var(--rand);padding:0;background:none}}
